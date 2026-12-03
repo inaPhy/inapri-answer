@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 剛体のつりあい 解答解説</title>
+<meta name="description" content="イナプリ 応用物理09「剛体のつりあい」の例題・練習問題の解答解説">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css?v=b7b17ee0">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/main.js?v=1ba105e6"></script>
+</head>
+<body class="guide">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-ink" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-gray" d="M0,0.5 L10,5 L0,9.5 z"/></marker>
+<marker id="ah-ans" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-ans" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-axis" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-force" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-force" d="M1.5,1.2 L8.6,5 L1.5,8.8"/></marker>
+<marker id="ah-vel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-vel" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-volt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-volt" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-red" d="M0,1 L10,5 L0,9 z"/></marker>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><rect class="dots-bg" width="4" height="4"/><circle class="dots-st" cx="1" cy="1" r=".5"/><circle class="dots-st" cx="3" cy="3" r=".5"/></pattern>
+<pattern id="dots-g" width="3" height="3" patternUnits="userSpaceOnUse"><rect class="dotsg-bg" width="3" height="3"/><circle class="dotsg-st" cx="1" cy="1" r=".45"/></pattern>
+<pattern id="dots-d" width="2" height="2" patternUnits="userSpaceOnUse"><rect class="dotsg-bg" width="2" height="2"/><circle class="dotsd-st" cx="1" cy="1" r=".6"/></pattern>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect class="hatch-bg" width="7" height="7"/><rect class="hatch-st" width="3" height="7"/></pattern>
+</defs>
+</svg>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="dot"></span><span class="brand-sub">応用物理 </span>解答解説 <small>イナプリ 09</small></a>
+    <div class="tools">
+      <button class="btn" id="show-answers" type="button" aria-pressed="false">答えをすべて表示</button>
+      <button class="btn primary" id="toggle-all" type="button">解説をすべて開く</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="目次">
+    <a class="toc-back" href="../index.html">← 一覧に戻る</a>
+    <div class="toc-title">09 剛体のつりあい</div>
+    <ol>
+      <li><a href="#moment">力のモーメント</a></li>
+      <li><a href="#ex1">例題①</a></li>
+      <li><a href="#point">力のモーメントのつり合い</a></li>
+      <li><a href="#ex2">例題②</a></li>
+      <li><a href="#pr1">練習問題①</a></li>
+      <li><a href="#pr2">練習問題②</a></li>
+    </ol>
+  </nav>
+
+<main>
+  <section class="hero">
+    <div class="kicker">イナプリ 応用物理 09</div>
+    <h1>剛体のつりあい</h1>
+  </section>
+
+  <!-- ================= 力のモーメント ================= -->
+  <section class="card" id="moment">
+    <h2 class="bullet-h">力のモーメント</h2>
+    <p>物体を回転させようとするはたらきを<b>力のモーメント</b>という。力のモーメントは，力の大きさと，回転軸からの距離（<b>腕の長さ</b>）の積で表す。ただし，回転に役立つのは腕に垂直な向きの力だけなので，斜めの力は次の2つのどちらかの方法で計算する。</p>
+
+    <div class="mo-pair">
+    <div class="mo-col">
+    <h3 class="mo-h">方法1：力を棒に垂直な向きに分けて，腕の長さをかける</h3>
+    <div class="omega-anim mo-anim" id="mo-anim1">
+      <div class="anim-head"><b>アニメーション：力を分ける</b>
+        <span class="anim-ctrl"><button class="btn primary anim-btn" type="button" data-act="play" data-state="playing" aria-label="一時停止" title="一時停止／再生"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button></span></div>
+      <div class="anim-panel"><svg class="fig" viewBox="0 22 330 200" role="img" aria-label="回転軸から長さLの棒の端に，棒と角θをなす力Fがはたらく。Fを棒に垂直な分力F sinθと棒に沿った分力F cosθに分ける。棒に沿った分力は回転に関係しないので，F sinθに腕の長さLをかける"></svg></div>
+      <ol class="mo-steps">
+        <li data-at="0">棒の端に，棒と角 \(\theta\) をなす力 \(F\) がはたらいている。</li>
+        <li data-at="700">\(F\) を，棒に<b>垂直</b>な分力 \(F\sin\theta\) と，棒に<b>沿った</b>分力 \(F\cos\theta\) に分ける。</li>
+        <li data-at="3000">棒に沿った分力 \(F\cos\theta\) は回転軸に向かう力なので，棒を回転させない。回転させるのは \(F\sin\theta\) だけ。</li>
+        <li data-at="4300">\(F\sin\theta\) の腕の長さは \(L\)。よって \(M = F\sin\theta \times L\)</li>
+      </ol>
+    </div>
+    <div class="answer-box" style="max-width:none">
+      <div><span class="label">力のモーメント（力を分ける）</span><span class="val">\(M = F\sin\theta \times L\)</span></div>
+      <div><span class="label">一般に（\(F_{\perp}\)：腕に垂直な分力）</span><span class="val">\(M = F_{\perp} \times L\)</span></div>
+    </div>
+
+    </div>
+    <div class="mo-col">
+    <h3 class="mo-h">方法2：作用線を引いて腕の長さを出し，力をかける</h3>
+    <div class="omega-anim mo-anim" id="mo-anim2">
+      <div class="anim-head"><b>アニメーション：作用線を引く</b>
+        <span class="anim-ctrl"><button class="btn primary anim-btn" type="button" data-act="play" data-state="playing" aria-label="一時停止" title="一時停止／再生"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button></span></div>
+      <div class="anim-panel"><svg class="fig" viewBox="0 15 330 200" role="img" aria-label="力Fの矢印をまっすぐ延ばした作用線を引き，回転軸から作用線へ垂線を下ろす。力Fを作用線に沿って垂線との交点までずらす。垂線の長さが腕の長さで，直角三角形からL sinθになる。Fに腕の長さL sinθをかける"></svg></div>
+      <ol class="mo-steps">
+        <li data-at="0">方法1と同じ力 \(F\)。</li>
+        <li data-at="700">力の矢印をまっすぐ延ばした線（<b>作用線</b>）を引く。</li>
+        <li data-at="2300">回転軸から作用線へ<b>垂線</b>を下ろす。この長さが腕の長さ \(L_{\perp}\)。</li>
+        <li data-at="3600">力 \(F\) を作用線に沿って，腕（垂線）との交点までずらす。力は作用線の上ならずらしても，回転させるはたらきは変わらない。</li>
+        <li data-at="5200">色をつけた直角三角形で，棒の端の角は \(\theta\)（対頂角）なので，腕の長さは \(L\sin\theta\)。</li>
+        <li data-at="6800">よって \(M = F \times L\sin\theta\)</li>
+      </ol>
+    </div>
+    <div class="answer-box" style="max-width:none">
+      <div><span class="label">力のモーメント（作用線を引く）</span><span class="val">\(M = F \times L\sin\theta\)</span></div>
+      <div><span class="label">一般に（\(L_{\perp}\)：回転軸から作用線までの距離）</span><span class="val">\(M = F \times L_{\perp}\)</span></div>
+    </div>
+    </div>
+    </div>
+    <p class="note" data-pose="b"><b>ポイント</b>　どちらの方法でも \(M = FL\sin\theta\) になる。問題の図に合わせて，計算しやすいほうを選べばよい。例題①の解説では，両方の方法で解いている。</p>
+  </section>
+
+  <!-- ================= 例題① ================= -->
+  <section class="card" id="ex1">
+    <h2><span class="tag">例題①</span></h2>
+    <p class="statement">次の (1)～(6) の図の矢印は力を表している。A 点の回りの力のモーメントはいくらか。</p>
+    <div class="sub-q">
+      <div class="fig-grid3">
+        <div class="figure small"><b class="q-plain">(1)</b><svg class="fig" viewBox="0 0 220 150" role="img" aria-label="長さ3mの棒の端に，棒に垂直に下向き5Nの力"><polygon class="ink body" points="30.0,63.0 150.0,63.0 150.0,57.0 30.0,57.0"/><circle class="dot-ink" cx="32" cy="60" r="2.4"/><text class="lbl" x="26" y="65" text-anchor="end">A</text><path class="ink-thin nofill" d="M30.0,55.0 Q30.0,48.0 36.0,48.0 L84.0,48.0 Q90.0,48.0 90.0,41.0 Q90.0,48.0 96.0,48.0 L144.0,48.0 Q150.0,48.0 150.0,55.0"/><text class="lbl m" x="90" y="36" text-anchor="middle"><tspan font-style="normal">3 </tspan><tspan font-style="normal" class="g">m</tspan></text><line class="force" x1="150" y1="60" x2="150" y2="125" marker-end="url(#ah-force)"/><circle class="dot-force" cx="150" cy="60" r="3"/><text class="lbl m" x="156" y="133" text-anchor="start"><tspan font-style="normal">5 </tspan><tspan font-style="normal" class="g">N</tspan></text><path class="ink-thin nofill" d="M140.0,63.0 L140.0,73.0 L150.0,73.0"/></svg></div>
+        <div class="figure small"><b class="q-plain">(2)</b><svg class="fig" viewBox="0 0 240 150" role="img" aria-label="長さ3mの棒の端に，水平から30°下向きに5Nの力"><polygon class="ink body" points="30.0,63.0 150.0,63.0 150.0,57.0 30.0,57.0"/><circle class="dot-ink" cx="32" cy="60" r="2.4"/><text class="lbl" x="26" y="65" text-anchor="end">A</text><path class="ink-thin nofill" d="M30.0,55.0 Q30.0,48.0 36.0,48.0 L84.0,48.0 Q90.0,48.0 90.0,41.0 Q90.0,48.0 96.0,48.0 L144.0,48.0 Q150.0,48.0 150.0,55.0"/><text class="lbl m" x="90" y="36" text-anchor="middle"><tspan font-style="normal">3 </tspan><tspan font-style="normal" class="g">m</tspan></text><line class="aux-dot" x1="150" y1="60" x2="205" y2="60"/><line class="force" x1="150" y1="60" x2="212.4" y2="96" marker-end="url(#ah-force)"/><circle class="dot-force" cx="150" cy="60" r="3"/><text class="lbl m" x="216.4" y="106" text-anchor="start"><tspan font-style="normal">5 </tspan><tspan font-style="normal" class="g">N</tspan></text><path class="ink-thin nofill" d="M167.3,70 A20,20 0 0 0 170,60"/><text class="lbl small m" x="183.8" y="73.1" text-anchor="middle"><tspan font-style="normal">30°</tspan></text></svg></div>
+        <div class="figure small"><b class="q-plain">(3)</b><svg class="fig" viewBox="0 0 240 165" role="img" aria-label="長さLの棒の端に，水平からθ下向きに大きさFの力"><polygon class="ink body" points="30.0,83.0 150.0,83.0 150.0,77.0 30.0,77.0"/><circle class="dot-ink" cx="32" cy="80" r="2.4"/><text class="lbl" x="26" y="85" text-anchor="end">A</text><path class="ink-thin nofill" d="M150.0,85.0 Q150.0,92.0 144.0,92.0 L96.0,92.0 Q90.0,92.0 90.0,99.0 Q90.0,92.0 84.0,92.0 L36.0,92.0 Q30.0,92.0 30.0,85.0"/><text class="lbl m" x="90" y="112" text-anchor="middle"><tspan>L</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">m</tspan><tspan font-style="normal">〕</tspan></text><line class="aux-dot" x1="150" y1="80" x2="205" y2="80"/><line class="force" x1="150" y1="80" x2="205.2" y2="126.3" marker-end="url(#ah-force)"/><circle class="dot-force" cx="150" cy="80" r="3"/><text class="lbl m" x="191.2" y="144.3" text-anchor="start"><tspan>F</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">N</tspan><tspan font-style="normal">〕</tspan></text><path class="ink-thin nofill" d="M165.3,92.9 A20,20 0 0 0 170,80"/><text class="lbl m" x="179.1" y="95.6" text-anchor="middle"><tspan>θ</tspan></text></svg></div>
+        <div class="figure small"><b class="q-plain">(4)</b><svg class="fig" viewBox="0 0 220 160" role="img" aria-label="なめらかな壁に，床と60°をなす長さLの棒が立てかけてあり，壁との接点に水平右向きの力R。Aは床との接点"><rect class="smooth" x="22" y="15" width="8" height="125"/><line class="ink" x1="30" y1="15" x2="30" y2="140"/><rect class="hatch" x="22" y="140" width="143" height="8" fill="url(#hatch)"/><line class="ink" x1="22" y1="140" x2="165" y2="140"/><polygon class="ink body" points="89.0,135.2 37.0,48.1 31.0,51.7 83.0,138.8"/><circle class="dot-ink" cx="86" cy="140" r="2.4"/><text class="lbl" x="86" y="158" text-anchor="middle">A</text><path class="ink-thin nofill" d="M36.0,140.0 L36.0,134.0 L30.0,134.0"/><path class="ink-thin nofill" d="M76.7,127.9 A14,14 0 0 0 69.7,140"/><path class="ink-thin nofill" d="M75.2,125.3 A17,17 0 0 0 66.7,140"/><text class="lbl small m" x="56.8" y="128.5" text-anchor="middle"><tspan font-style="normal">60°</tspan></text><path class="ink-thin nofill" d="M37.0,49.9 Q43.0,46.3 46.1,51.5 L65.9,84.7 Q69.0,89.9 75.0,86.3 Q69.0,89.9 72.1,95.0 L91.9,128.3 Q95.0,133.4 89.0,137.0"/><text class="lbl m" x="102.7" y="83.7" text-anchor="middle"><tspan>L</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">m</tspan><tspan font-style="normal">〕</tspan></text><line class="force" x1="34" y1="49.9" x2="116" y2="49.9" marker-end="url(#ah-force)"/><circle class="dot-force" cx="34" cy="49.9" r="3"/><text class="lbl m" x="122" y="54.9" text-anchor="start"><tspan>R</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">N</tspan><tspan font-style="normal">〕</tspan></text></svg></div>
+        <div class="figure small"><b class="q-plain">(5)</b><svg class="fig" viewBox="0 0 210 175" role="img" aria-label="あらい壁の点Aから，水平な糸と角θをなす棒が斜め上にのび，棒の中点（Aから L/2）に重力Mgがはたらく"><rect class="hatch" x="22" y="10" width="8" height="160" fill="url(#hatch)"/><line class="ink" x1="30" y1="10" x2="30" y2="170"/><line class="ink" x1="30" y1="62.3" x2="130.2" y2="62.3"/><polygon class="ink body" points="34.6,121.1 133.5,68.5 130.2,62.3 31.4,114.9"/><path class="ink-thin nofill" d="M36.0,62.3 L36.0,68.3 L30.0,68.3"/><path class="ink-thin nofill" d="M114.2,62.3 A16,16 0 0 0 116.1,69.8"/><path class="ink-thin nofill" d="M111.2,62.3 A19,19 0 0 0 113.5,71.2"/><text class="lbl small m" x="100.2" y="73.8" text-anchor="middle"><tspan>θ</tspan></text><circle class="dot-ink" cx="33" cy="118" r="2.4"/><text class="lbl" x="25" y="122" text-anchor="end">A</text><path class="ink-thin nofill" d="M33.0,123.0 Q35.8,128.3 41.1,125.5 L55.2,118.0 Q60.5,115.2 63.4,120.5 Q60.5,115.2 65.8,112.3 L80.0,104.8 Q85.3,102.0 82.4,96.7"/><text class="lbl m" x="70.9" y="130.6" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="65.9" y1="134.6" x2="75.9" y2="134.6"/><text class="lbl m" x="70.9" y="146.6" text-anchor="middle"><tspan font-style="normal">2</tspan></text><line class="force" x1="82.4" y1="91.7" x2="82.4" y2="163.7" marker-end="url(#ah-force)"/><circle class="dot-force" cx="82.4" cy="91.7" r="3"/><text class="lbl m" x="86.4" y="175.7" text-anchor="start"><tspan>Mg</tspan></text></svg></div>
+        <div class="figure small"><b class="q-plain">(6)</b><svg class="fig" viewBox="0 0 220 175" role="img" aria-label="床の点Aに下端がある棒の上端（高さ2L，Aから水平にL左）に水平右向きの力F"><rect class="hatch" x="10" y="140" width="195" height="8" fill="url(#hatch)"/><line class="ink" x1="10" y1="140" x2="205" y2="140"/><polygon class="ink body" points="91.9,31.6 146.9,138.6 153.1,135.4 98.1,28.4"/><line class="aux-dot" x1="95" y1="30" x2="95" y2="140"/><path class="ink-thin nofill" d="M101.0,140.0 L101.0,134.0 L95.0,134.0"/><path class="ink-thin nofill" d="M91.0,140.0 Q84.0,140.0 84.0,134.0 L84.0,91.0 Q84.0,85.0 77.0,85.0 Q84.0,85.0 84.0,79.0 L84.0,36.0 Q84.0,30.0 91.0,30.0"/><text class="lbl m" x="60" y="89" text-anchor="middle"><tspan font-style="normal">2</tspan><tspan>L</tspan></text><path class="ink-thin nofill" d="M150.0,149.0 Q150.0,156.0 144.0,156.0 L128.5,156.0 Q122.5,156.0 122.5,163.0 Q122.5,156.0 116.5,156.0 L101.0,156.0 Q95.0,156.0 95.0,149.0"/><text class="lbl m" x="122.5" y="176" text-anchor="middle"><tspan>L</tspan></text><circle class="dot-ink" cx="150" cy="140" r="2.4"/><text class="lbl" x="155" y="156" text-anchor="start">A</text><line class="force" x1="95" y1="30" x2="177" y2="30" marker-end="url(#ah-force)"/><circle class="dot-force" cx="95" cy="30" r="3"/><text class="lbl m" x="183" y="26" text-anchor="start"><tspan>F</tspan></text></svg></div>
+      </div>
+      <details class="sol"><summary>解説</summary><div class="body">
+        <p>(2)～(6) は，冒頭の「力のモーメント」の<b>方法1（力を棒に垂直な向きに分ける）</b>と<b>方法2（作用線を引いて腕の長さを出す）</b>の2通りで求める。</p>
+        <h4><span class="n">(1)</span>棒に垂直な力</h4>
+        <p>力が棒に垂直なので，そのまま「力 × 腕の長さ」で求まる（方法1でも方法2でも同じ）。</p>
+        <div class="eqwrap"><div class="eq-wide">\[ M = 5 \times 3 = \ans{15\,\unit{N・m}} \]</div><div class="eq-narrow">\[ \begin{aligned} M &= 5 \times 3 \\ &= \ans{15\,\unit{N・m}} \end{aligned} \]</div></div>
+        <h4><span class="n">(2)</span>棒と 30° をなす力</h4>
+        <div class="fig-pair">
+          <div class="figure small"><b class="q-plain">方法1：力を分ける</b><svg class="fig" viewBox="0 0 240 150" role="img" aria-label="5Nの力を棒に垂直な分力5sin30°＝2.5Nと棒に沿った分力に分けた図。腕の長さは3m"><polygon class="ink body" points="30.0,63.0 150.0,63.0 150.0,57.0 30.0,57.0"/><circle class="dot-ink" cx="32" cy="60" r="2.4"/><text class="lbl" x="26" y="65" text-anchor="end">A</text><path class="ink-thin nofill" d="M30.0,55.0 Q30.0,48.0 36.0,48.0 L84.0,48.0 Q90.0,48.0 90.0,41.0 Q90.0,48.0 96.0,48.0 L144.0,48.0 Q150.0,48.0 150.0,55.0"/><text class="lbl m" x="90" y="36" text-anchor="middle"><tspan font-style="normal">3 </tspan><tspan font-style="normal" class="g">m</tspan></text><line class="aux-dot" x1="150" y1="60" x2="205" y2="60"/><line class="aux-ink" x1="212.4" y1="60" x2="212.4" y2="96"/><line class="aux-ink" x1="150" y1="96" x2="212.4" y2="96"/><g opacity="0.45"><line class="aux" x1="150" y1="60" x2="212.4" y2="60" marker-end="url(#ah-ans)"/></g><line class="ans" x1="150" y1="60" x2="150" y2="96" marker-end="url(#ah-ans)"/><text class="lbl small ans-t halo m" x="144" y="92" text-anchor="end"><tspan font-style="normal">2.5 </tspan><tspan font-style="normal" class="g">N</tspan></text><text class="lbl tiny ans-t halo m" x="144" y="106" text-anchor="end"><tspan font-style="normal">(5sin30°)</tspan></text><g opacity="0.3"><line class="force" x1="150" y1="60" x2="212.4" y2="96" marker-end="url(#ah-force)"/><circle class="dot-force" cx="150" cy="60" r="3"/><text class="lbl m" x="216.4" y="106" text-anchor="start"><tspan font-style="normal">5 </tspan><tspan font-style="normal" class="g">N</tspan></text></g><path class="ink-thin nofill" d="M167.3,70 A20,20 0 0 0 170,60"/><text class="lbl small m" x="183.8" y="73.1" text-anchor="middle"><tspan font-style="normal">30°</tspan></text></svg></div>
+          <div class="figure small"><b class="q-plain">方法2：作用線と腕</b><svg class="fig" viewBox="0 0 240 165" role="img" aria-label="5Nの力の作用線を延ばし，Aから作用線へ垂線を下ろした図。垂線の長さ（腕）は3sin30°＝1.5m"><polygon class="ink body" points="30.0,103.0 150.0,103.0 150.0,97.0 30.0,97.0"/><circle class="dot-ink" cx="32" cy="100" r="2.4"/><text class="lbl" x="26" y="105" text-anchor="end">A</text><g opacity="0.35"><path class="ink-thin nofill" d="M150.0,105.0 Q150.0,112.0 144.0,112.0 L96.0,112.0 Q90.0,112.0 90.0,119.0 Q90.0,112.0 84.0,112.0 L36.0,112.0 Q30.0,112.0 30.0,105.0"/><text class="lbl m" x="90" y="132" text-anchor="middle"><tspan font-style="normal">3 </tspan><tspan font-style="normal" class="g">m</tspan></text></g><line class="aux-dot" x1="150" y1="100" x2="205" y2="100"/><line class="mo-brn" x1="45.9" y1="39.9" x2="226.2" y2="144"/><line class="mo-blu" x1="32" y1="100" x2="61.5" y2="48.9"/><path class="mo-ra nofill" d="M67.6,52.4 L64.1,58.5 L58.0,55.0"/><text class="lbl small b-t halo m" x="46.7" y="74.5" text-anchor="end"></text><path class="b-brace" d="M32.0,100.0 Q27.7,97.5 30.2,93.2 L39.9,76.3 Q42.4,72.0 38.1,69.5 Q42.4,72.0 44.9,67.6 L54.7,50.7 Q57.2,46.4 61.5,48.9"/><text class="lbl small b-t halo m" x="28.6" y="62" text-anchor="middle"><tspan font-style="normal">1.5 </tspan><tspan font-style="normal" class="g">m</tspan></text><text class="lbl tiny b-t halo m" x="28.6" y="74" text-anchor="middle"><tspan font-style="normal">(3sin30°)</tspan></text><line class="force" x1="150" y1="100" x2="212.4" y2="136" marker-end="url(#ah-force)"/><circle class="dot-force" cx="150" cy="100" r="3"/><text class="lbl m" x="216.4" y="146" text-anchor="start"><tspan font-style="normal">5 </tspan><tspan font-style="normal" class="g">N</tspan></text><path class="ink-thin nofill" d="M167.3,110 A20,20 0 0 0 170,100"/><text class="lbl small m" x="183.8" y="113.1" text-anchor="middle"><tspan font-style="normal">30°</tspan></text></svg></div>
+        </div>
+        <p><b>方法1</b>　5 N の力を，棒に垂直な分力と棒に沿った分力に分ける。棒に沿った分力は A に向かうので回転に関係しない。棒に垂直な分力は \(5\sin 30^\circ = 2.5\) N，腕の長さは 3 m なので</p>
+        <div class="eqwrap"><div class="eq-wide">\[ M = 2.5 \times 3 = \ans{7.5\,\unit{N・m}} \]</div><div class="eq-narrow">\[ \begin{aligned} M &= 2.5 \times 3 \\ &= \ans{7.5\,\unit{N・m}} \end{aligned} \]</div></div>
+        <p><b>方法2</b>　力の作用線を延ばし，A から垂線を下ろす。A・力の作用点・垂線の足でできる直角三角形より，腕の長さは \(3\sin 30^\circ = 1.5\) m なので</p>
+        <div class="eqwrap"><div class="eq-wide">\[ M = 5 \times 1.5 = 7.5\,\unit{N・m} \]</div><div class="eq-narrow">\[ \begin{aligned} M &= 5 \times 1.5 \\ &= 7.5\,\unit{N・m} \end{aligned} \]</div></div>
+        <h4><span class="n">(3)</span>棒と \(\theta\) をなす力</h4>
+        <div class="fig-pair">
+          <div class="figure small"><b class="q-plain">方法1：力を分ける</b><svg class="fig" viewBox="0 0 240 165" role="img" aria-label="力Fを棒に垂直な分力F sinθと棒に沿った分力に分けた図。腕の長さはL"><polygon class="ink body" points="30.0,83.0 150.0,83.0 150.0,77.0 30.0,77.0"/><circle class="dot-ink" cx="32" cy="80" r="2.4"/><text class="lbl" x="26" y="85" text-anchor="end">A</text><path class="ink-thin nofill" d="M150.0,85.0 Q150.0,92.0 144.0,92.0 L96.0,92.0 Q90.0,92.0 90.0,99.0 Q90.0,92.0 84.0,92.0 L36.0,92.0 Q30.0,92.0 30.0,85.0"/><text class="lbl m" x="90" y="112" text-anchor="middle"><tspan>L</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">m</tspan><tspan font-style="normal">〕</tspan></text><line class="aux-dot" x1="150" y1="80" x2="205" y2="80"/><line class="aux-ink" x1="205.2" y1="80" x2="205.2" y2="126.3"/><line class="aux-ink" x1="150" y1="126.3" x2="205.2" y2="126.3"/><g opacity="0.45"><line class="aux" x1="150" y1="80" x2="205.2" y2="80" marker-end="url(#ah-ans)"/></g><line class="ans" x1="150" y1="80" x2="150" y2="126.3" marker-end="url(#ah-ans)"/><text class="lbl small ans-t halo m" x="144" y="138.3" text-anchor="end"><tspan>F</tspan><tspan font-style="normal"> sin</tspan><tspan>θ</tspan></text><g opacity="0.3"><line class="force" x1="150" y1="80" x2="205.2" y2="126.3" marker-end="url(#ah-force)"/><circle class="dot-force" cx="150" cy="80" r="3"/><text class="lbl m" x="191.2" y="144.3" text-anchor="start"><tspan>F</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">N</tspan><tspan font-style="normal">〕</tspan></text></g><path class="ink-thin nofill" d="M165.3,92.9 A20,20 0 0 0 170,80"/><text class="lbl m" x="179.1" y="95.6" text-anchor="middle"><tspan>θ</tspan></text></svg></div>
+          <div class="figure small"><b class="q-plain">方法2：作用線と腕</b><svg class="fig" viewBox="0 0 240 165" role="img" aria-label="力Fの作用線を延ばし，Aから作用線へ垂線を下ろした図。垂線の長さ（腕）はL sinθ"><polygon class="ink body" points="30.0,83.0 150.0,83.0 150.0,77.0 30.0,77.0"/><circle class="dot-ink" cx="32" cy="80" r="2.4"/><text class="lbl" x="26" y="85" text-anchor="end">A</text><g opacity="0.35"><path class="ink-thin nofill" d="M150.0,85.0 Q150.0,92.0 144.0,92.0 L96.0,92.0 Q90.0,92.0 90.0,99.0 Q90.0,92.0 84.0,92.0 L36.0,92.0 Q30.0,92.0 30.0,85.0"/><text class="lbl m" x="90" y="112" text-anchor="middle"><tspan>L</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">m</tspan><tspan font-style="normal">〕</tspan></text></g><line class="aux-dot" x1="150" y1="80" x2="205" y2="80"/><line class="mo-brn" x1="68.5" y1="11.6" x2="215.9" y2="135.3"/><line class="mo-blu" x1="32" y1="80" x2="80.8" y2="21.9"/><path class="mo-ra nofill" d="M86.1,26.4 L81.6,31.8 L76.3,27.3"/><text class="lbl small b-t halo m" x="56.4" y="50.9" text-anchor="end"></text><path class="b-brace" d="M32.0,80.0 Q28.2,76.8 31.4,73.0 L49.3,51.6 Q52.5,47.7 48.7,44.5 Q52.5,47.7 55.8,43.9 L73.7,22.5 Q76.9,18.7 80.8,21.9"/><text class="lbl small b-t halo m" x="40.3" y="41.4" text-anchor="middle"><tspan>L</tspan><tspan font-style="normal"> sin</tspan><tspan>θ</tspan></text><line class="force" x1="150" y1="80" x2="205.2" y2="126.3" marker-end="url(#ah-force)"/><circle class="dot-force" cx="150" cy="80" r="3"/><text class="lbl m" x="191.2" y="144.3" text-anchor="start"><tspan>F</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">N</tspan><tspan font-style="normal">〕</tspan></text><path class="ink-thin nofill" d="M165.3,92.9 A20,20 0 0 0 170,80"/><text class="lbl m" x="179.1" y="95.6" text-anchor="middle"><tspan>θ</tspan></text></svg></div>
+        </div>
+        <p><b>方法1</b>　棒に垂直な分力は \(F\sin\theta\)，腕の長さは \(L\) なので</p>
+        <div class="eqwrap"><div class="eq-wide">\[ M = F\sin\theta \times L = \ans{FL\sin\theta\,\unit{N・m}} \]</div><div class="eq-narrow">\[ \begin{aligned} M &= F\sin\theta \times L \\ &= \ans{FL\sin\theta\,\unit{N・m}} \end{aligned} \]</div></div>
+        <p><b>方法2</b>　A から作用線に下ろした垂線の長さ（腕）は \(L\sin\theta\) なので</p>
+        <div class="eqwrap"><div class="eq-wide">\[ M = F \times L\sin\theta = FL\sin\theta\,\unit{N・m} \]</div><div class="eq-narrow">\[ \begin{aligned} M &= F \times L\sin\theta \\ &= FL\sin\theta\,\unit{N・m} \end{aligned} \]</div></div>
+        <h4><span class="n">(4)</span>壁に立てかけた棒の上端にはたらく水平な力</h4>
+        <div class="fig-pair">
+          <div class="figure small"><b class="q-plain">方法1：力を分ける</b><svg class="fig" viewBox="0 0 220 160" role="img" aria-label="力Rを棒に垂直な分力R sin60°と棒に沿った分力に分けた図。腕の長さはL"><rect class="smooth" x="22" y="15" width="8" height="125"/><line class="ink" x1="30" y1="15" x2="30" y2="140"/><rect class="hatch" x="22" y="140" width="143" height="8" fill="url(#hatch)"/><line class="ink" x1="22" y1="140" x2="165" y2="140"/><polygon class="ink body" points="89.0,135.2 37.0,48.1 31.0,51.7 83.0,138.8"/><circle class="dot-ink" cx="86" cy="140" r="2.4"/><text class="lbl" x="86" y="158" text-anchor="middle">A</text><path class="ink-thin nofill" d="M36.0,140.0 L36.0,134.0 L30.0,134.0"/><path class="ink-thin nofill" d="M76.7,127.9 A14,14 0 0 0 69.7,140"/><path class="ink-thin nofill" d="M75.2,125.3 A17,17 0 0 0 66.7,140"/><text class="lbl small m" x="56.8" y="128.5" text-anchor="middle"><tspan font-style="normal">60°</tspan></text><path class="ink-thin nofill" d="M37.0,49.9 Q43.0,46.3 46.1,51.5 L65.9,84.7 Q69.0,89.9 75.0,86.3 Q69.0,89.9 72.1,95.0 L91.9,128.3 Q95.0,133.4 89.0,137.0"/><text class="lbl m" x="102.7" y="83.7" text-anchor="middle"><tspan>L</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">m</tspan><tspan font-style="normal">〕</tspan></text><line class="aux-ink" x1="116" y1="49.9" x2="95.5" y2="14.4"/><line class="aux-ink" x1="116" y1="49.9" x2="54.5" y2="85.4"/><g opacity="0.45"><line class="aux" x1="34" y1="49.9" x2="54.5" y2="85.4" marker-end="url(#ah-ans)"/></g><line class="ans" x1="34" y1="49.9" x2="95.5" y2="14.4" marker-end="url(#ah-ans)"/><text class="lbl small ans-t halo m" x="91.5" y="10.4" text-anchor="end"><tspan>R</tspan><tspan font-style="normal"> sin60°</tspan></text><g opacity="0.3"><line class="force" x1="34" y1="49.9" x2="116" y2="49.9" marker-end="url(#ah-force)"/><circle class="dot-force" cx="34" cy="49.9" r="3"/><text class="lbl m" x="122" y="54.9" text-anchor="start"><tspan>R</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">N</tspan><tspan font-style="normal">〕</tspan></text></g></svg></div>
+          <div class="figure small"><b class="q-plain">方法2：作用線と腕</b><svg class="fig" viewBox="0 0 220 160" role="img" aria-label="力Rの作用線（棒の上端を通る水平線）に，Aから垂線を下ろした図。垂線の長さ（腕）はL sin60°"><rect class="smooth" x="22" y="15" width="8" height="125"/><line class="ink" x1="30" y1="15" x2="30" y2="140"/><rect class="hatch" x="22" y="140" width="143" height="8" fill="url(#hatch)"/><line class="ink" x1="22" y1="140" x2="165" y2="140"/><line class="mo-brn" x1="34" y1="49.9" x2="34" y2="49.9"/><polygon class="ink body" points="89.0,135.2 37.0,48.1 31.0,51.7 83.0,138.8"/><circle class="dot-ink" cx="86" cy="140" r="2.4"/><text class="lbl" x="86" y="158" text-anchor="middle">A</text><path class="ink-thin nofill" d="M36.0,140.0 L36.0,134.0 L30.0,134.0"/><path class="ink-thin nofill" d="M76.7,127.9 A14,14 0 0 0 69.7,140"/><path class="ink-thin nofill" d="M75.2,125.3 A17,17 0 0 0 66.7,140"/><text class="lbl small m" x="56.8" y="128.5" text-anchor="middle"><tspan font-style="normal">60°</tspan></text><g opacity="0.35"><path class="ink-thin nofill" d="M37.0,49.9 Q43.0,46.3 46.1,51.5 L65.9,84.7 Q69.0,89.9 75.0,86.3 Q69.0,89.9 72.1,95.0 L91.9,128.3 Q95.0,133.4 89.0,137.0"/><text class="lbl m" x="102" y="73.9" text-anchor="start"><tspan>L</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">m</tspan><tspan font-style="normal">〕</tspan></text></g><line class="mo-blu" x1="86" y1="140" x2="86" y2="49.9"/><path class="mo-ra nofill" d="M79.0,49.9 L79.0,56.9 L86.0,56.9"/><text class="lbl small b-t halo m" x="86" y="95" text-anchor="end"></text><path class="b-brace" d="M86.0,140.0 Q91.0,140.0 91.0,135.0 L91.0,100.0 Q91.0,95.0 96.0,95.0 Q91.0,95.0 91.0,90.0 L91.0,54.9 Q91.0,49.9 86.0,49.9"/><text class="lbl small b-t halo m" x="99" y="101" text-anchor="start"><tspan>L</tspan><tspan font-style="normal"> sin60°</tspan></text><line class="force" x1="34" y1="49.9" x2="116" y2="49.9" marker-end="url(#ah-force)"/><circle class="dot-force" cx="34" cy="49.9" r="3"/><text class="lbl m" x="122" y="54.9" text-anchor="start"><tspan>R</tspan><tspan font-style="normal"> 〔</tspan><tspan font-style="normal" class="g">N</tspan><tspan font-style="normal">〕</tspan></text></svg></div>
+        </div>
+        <p><b>方法1</b>　\(R\)（水平）と棒のなす角は，棒と床のなす角と同じ 60°（錯角）。よって棒に垂直な分力は \(R\sin 60^\circ\)，腕の長さは \(L\) なので</p>
+        <div class="eqwrap"><div class="eq-wide">\[ M = R\sin 60^\circ \times L = \ans{\frac{\sqrt{3}}{2}RL\,\unit{N・m}} \]</div><div class="eq-narrow">\[ \begin{aligned} M &= R\sin 60^\circ \times L \\ &= \ans{\frac{\sqrt{3}}{2}RL\,\unit{N・m}} \end{aligned} \]</div></div>
+        <p><b>方法2</b>　\(R\) の作用線は，棒の上端を通る水平な線。A からこの線に下ろした垂線の長さは，上端の高さ \(L\sin 60^\circ\) なので</p>
+        <div class="eqwrap"><div class="eq-wide">\[ M = R \times L\sin 60^\circ = \frac{\sqrt{3}}{2}RL\,\unit{N・m} \]</div><div class="eq-narrow">\[ \begin{aligned} M &= R \times L\sin 60^\circ \\ &= \frac{\sqrt{3}}{2}RL\,\unit{N・m} \end{aligned} \]</div></div>
+        <h4><span class="n">(5)</span>棒の中点にはたらく重力</h4>
+        <div class="fig-pair">
+          <div class="figure small"><b class="q-plain">方法1：力を分ける</b><svg class="fig" viewBox="0 0 210 175" role="img" aria-label="重力Mgを棒に垂直な分力Mg cosθと棒に沿った分力に分けた図。腕の長さはL/2"><rect class="hatch" x="22" y="10" width="8" height="160" fill="url(#hatch)"/><line class="ink" x1="30" y1="10" x2="30" y2="170"/><line class="ink" x1="30" y1="62.3" x2="130.2" y2="62.3"/><polygon class="ink body" points="34.6,121.1 133.5,68.5 130.2,62.3 31.4,114.9"/><path class="ink-thin nofill" d="M36.0,62.3 L36.0,68.3 L30.0,68.3"/><path class="ink-thin nofill" d="M114.2,62.3 A16,16 0 0 0 116.1,69.8"/><path class="ink-thin nofill" d="M111.2,62.3 A19,19 0 0 0 113.5,71.2"/><text class="lbl small m" x="100.2" y="73.8" text-anchor="middle"><tspan>θ</tspan></text><circle class="dot-ink" cx="33" cy="118" r="2.4"/><text class="lbl" x="25" y="122" text-anchor="end">A</text><path class="ink-thin nofill" d="M33.0,123.0 Q35.8,128.3 41.1,125.5 L55.2,118.0 Q60.5,115.2 63.4,120.5 Q60.5,115.2 65.8,112.3 L80.0,104.8 Q85.3,102.0 82.4,96.7"/><text class="lbl m" x="70.9" y="130.6" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="65.9" y1="134.6" x2="75.9" y2="134.6"/><text class="lbl m" x="70.9" y="146.6" text-anchor="middle"><tspan font-style="normal">2</tspan></text><line class="aux-ink" x1="82.4" y1="163.7" x2="112.3" y2="147.8"/><g opacity="0.45"><line class="aux" x1="82.4" y1="91.7" x2="52.6" y2="107.6" marker-end="url(#ah-ans)"/></g><line class="ans" x1="82.4" y1="91.7" x2="112.3" y2="147.8" marker-end="url(#ah-ans)"/><text class="lbl small ans-t halo m" x="118.3" y="153.8" text-anchor="start"><tspan>Mg</tspan><tspan font-style="normal"> cos</tspan><tspan>θ</tspan></text><g opacity="0.3"><line class="force" x1="82.4" y1="91.7" x2="82.4" y2="163.7" marker-end="url(#ah-force)"/><circle class="dot-force" cx="82.4" cy="91.7" r="3"/><text class="lbl m" x="86.4" y="175.7" text-anchor="start"><tspan>Mg</tspan></text></g></svg></div>
+          <div class="figure small"><b class="q-plain">方法2：作用線と腕</b><svg class="fig" viewBox="0 0 210 175" role="img" aria-label="重力Mgの作用線（中点を通る鉛直線）に，Aから水平に垂線を下ろした図。垂線の長さ（腕）は(L/2)cosθ"><rect class="hatch" x="22" y="10" width="8" height="160" fill="url(#hatch)"/><line class="ink" x1="30" y1="10" x2="30" y2="170"/><line class="mo-brn" x1="82.4" y1="65.7" x2="82.4" y2="171.7"/><line class="ink" x1="30" y1="62.3" x2="130.2" y2="62.3"/><polygon class="ink body" points="34.6,121.1 133.5,68.5 130.2,62.3 31.4,114.9"/><path class="ink-thin nofill" d="M36.0,62.3 L36.0,68.3 L30.0,68.3"/><path class="ink-thin nofill" d="M114.2,62.3 A16,16 0 0 0 116.1,69.8"/><path class="ink-thin nofill" d="M111.2,62.3 A19,19 0 0 0 113.5,71.2"/><text class="lbl small m" x="100.2" y="73.8" text-anchor="middle"><tspan>θ</tspan></text><circle class="dot-ink" cx="33" cy="118" r="2.4"/><text class="lbl" x="25" y="122" text-anchor="end">A</text><g opacity="0.35"><path class="ink-thin nofill" d="M33.0,113.0 Q30.2,107.7 35.5,104.9 L49.6,97.4 Q54.9,94.6 52.1,89.3 Q54.9,94.6 60.2,91.7 L74.3,84.2 Q79.6,81.4 82.4,86.7"/><text class="lbl m" x="47.4" y="76.4" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="42.4" y1="80.4" x2="52.4" y2="80.4"/><text class="lbl m" x="47.4" y="92.4" text-anchor="middle"><tspan font-style="normal">2</tspan></text></g><line class="mo-blu" x1="33" y1="118" x2="82.4" y2="118"/><path class="mo-ra nofill" d="M82.4,111.0 L75.4,111.0 L75.4,118.0"/><text class="lbl small b-t halo m" x="57.7" y="118" text-anchor="end"></text><path class="b-brace" d="M33.0,118.0 Q33.0,123.0 38.0,123.0 L52.7,123.0 Q57.7,123.0 57.7,128.0 Q57.7,123.0 62.7,123.0 L77.4,123.0 Q82.4,123.0 82.4,118.0"/><text class="lbl small b-t halo m" x="45.7" y="132" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="41.2" y1="136" x2="50.2" y2="136"/><text class="lbl small b-t halo m" x="45.7" y="148" text-anchor="middle"><tspan font-style="normal">2</tspan></text><text class="lbl small b-t halo m" x="52.7" y="140" text-anchor="start"><tspan font-style="normal">cos</tspan><tspan>θ</tspan></text><line class="force" x1="82.4" y1="91.7" x2="82.4" y2="163.7" marker-end="url(#ah-force)"/><circle class="dot-force" cx="82.4" cy="91.7" r="3"/><text class="lbl m" x="86.4" y="175.7" text-anchor="start"><tspan>Mg</tspan></text></svg></div>
+        </div>
+        <p>図で，糸と棒のなす角 \(\theta\) は，棒と水平のなす角に等しい（錯角）。</p>
+        <p><b>方法1</b>　棒が水平から \(\theta\) 傾いているので，鉛直な \(Mg\) と「棒に垂直な向き」のなす角も \(\theta\)。よって棒に垂直な分力は \(Mg\cos\theta\)，腕の長さは \(\dfrac{L}{2}\) なので</p>
+        <div class="eqwrap"><div class="eq-wide">\[ M = Mg\cos\theta \times \frac{L}{2} = \ans{\frac{MgL}{2}\cos\theta} \]</div><div class="eq-narrow">\[ \begin{aligned} M &= Mg\cos\theta \times \frac{L}{2} \\ &= \ans{\frac{MgL}{2}\cos\theta} \end{aligned} \]</div></div>
+        <p><b>方法2</b>　重力 \(Mg\) の作用線は，棒の中点を通る鉛直な線。A からこの線に水平に下ろした垂線の長さは \(\dfrac{L}{2}\cos\theta\) なので</p>
+        <div class="eqwrap"><div class="eq-wide">\[ M = Mg \times \frac{L}{2}\cos\theta = \frac{MgL}{2}\cos\theta \]</div><div class="eq-narrow">\[ \begin{aligned} M &= Mg \times \frac{L}{2}\cos\theta \\ &= \frac{MgL}{2}\cos\theta \end{aligned} \]</div></div>
+        <h4><span class="n">(6)</span>棒の上端にはたらく水平な力</h4>
+        <div class="fig-pair">
+          <div class="figure small"><b class="q-plain">方法1：力を分ける</b><svg class="fig" viewBox="0 0 220 195" role="img" aria-label="力Fを棒に垂直な分力（2F/√5）と棒に沿った分力に分けた図。腕の長さは棒の長さ√5 L"><rect class="hatch" x="10" y="160" width="195" height="8" fill="url(#hatch)"/><line class="ink" x1="10" y1="160" x2="205" y2="160"/><polygon class="ink body" points="91.9,51.6 146.9,158.6 153.1,155.4 98.1,48.4"/><line class="aux-dot" x1="95" y1="50" x2="95" y2="160"/><path class="ink-thin nofill" d="M101.0,160.0 L101.0,154.0 L95.0,154.0"/><path class="ink-thin nofill" d="M91.0,160.0 Q84.0,160.0 84.0,154.0 L84.0,111.0 Q84.0,105.0 77.0,105.0 Q84.0,105.0 84.0,99.0 L84.0,56.0 Q84.0,50.0 91.0,50.0"/><text class="lbl m" x="60" y="109" text-anchor="middle"><tspan font-style="normal">2</tspan><tspan>L</tspan></text><path class="ink-thin nofill" d="M150.0,169.0 Q150.0,176.0 144.0,176.0 L128.5,176.0 Q122.5,176.0 122.5,183.0 Q122.5,176.0 116.5,176.0 L101.0,176.0 Q95.0,176.0 95.0,169.0"/><text class="lbl m" x="122.5" y="196" text-anchor="middle"><tspan>L</tspan></text><circle class="dot-ink" cx="150" cy="160" r="2.4"/><text class="lbl" x="155" y="176" text-anchor="start">A</text><line class="aux-ink" x1="177" y1="50" x2="160.6" y2="17.2"/><line class="aux-ink" x1="177" y1="50" x2="111.4" y2="82.8"/><g opacity="0.45"><line class="aux" x1="95" y1="50" x2="111.4" y2="82.8" marker-end="url(#ah-ans)"/></g><line class="ans" x1="95" y1="50" x2="160.6" y2="17.2" marker-end="url(#ah-ans)"/><text class="lbl small ans-t halo m" x="178.6" y="19.2" text-anchor="middle"><tspan font-style="normal">2</tspan><tspan>F</tspan></text><line class="ans-thin" x1="170.6" y1="23.2" x2="186.6" y2="23.2"/><text class="lbl small ans-t halo m" x="178.6" y="35.2" text-anchor="middle"><tspan font-style="normal">√5</tspan></text><text class="lbl small b-t halo m" x="132" y="100" text-anchor="start"><tspan font-style="normal">√5</tspan><tspan>L</tspan></text><g opacity="0.3"><line class="force" x1="95" y1="50" x2="177" y2="50" marker-end="url(#ah-force)"/><circle class="dot-force" cx="95" cy="50" r="3"/><text class="lbl m" x="183" y="46" text-anchor="start"><tspan>F</tspan></text></g></svg></div>
+          <div class="figure small"><b class="q-plain">方法2：作用線と腕</b><svg class="fig" viewBox="0 0 220 175" role="img" aria-label="力Fの作用線（棒の上端を通る水平線）に，Aから鉛直に垂線を下ろした図。垂線の長さ（腕）は2L"><rect class="hatch" x="10" y="140" width="195" height="8" fill="url(#hatch)"/><line class="ink" x1="10" y1="140" x2="205" y2="140"/><line class="mo-brn" x1="95" y1="30" x2="95" y2="30"/><polygon class="ink body" points="91.9,31.6 146.9,138.6 153.1,135.4 98.1,28.4"/><line class="aux-dot" x1="95" y1="30" x2="95" y2="140"/><path class="ink-thin nofill" d="M101.0,140.0 L101.0,134.0 L95.0,134.0"/><g opacity="0.35"><path class="ink-thin nofill" d="M91.0,140.0 Q84.0,140.0 84.0,134.0 L84.0,91.0 Q84.0,85.0 77.0,85.0 Q84.0,85.0 84.0,79.0 L84.0,36.0 Q84.0,30.0 91.0,30.0"/><text class="lbl m" x="60" y="89" text-anchor="middle"><tspan font-style="normal">2</tspan><tspan>L</tspan></text><path class="ink-thin nofill" d="M150.0,149.0 Q150.0,156.0 144.0,156.0 L128.5,156.0 Q122.5,156.0 122.5,163.0 Q122.5,156.0 116.5,156.0 L101.0,156.0 Q95.0,156.0 95.0,149.0"/><text class="lbl m" x="122.5" y="176" text-anchor="middle"><tspan>L</tspan></text></g><circle class="dot-ink" cx="150" cy="140" r="2.4"/><text class="lbl" x="155" y="156" text-anchor="start">A</text><line class="mo-blu" x1="150" y1="140" x2="150" y2="30"/><path class="mo-ra nofill" d="M143.0,30.0 L143.0,37.0 L150.0,37.0"/><text class="lbl small b-t halo m" x="150" y="85" text-anchor="end"></text><path class="b-brace" d="M150.0,140.0 Q155.0,140.0 155.0,135.0 L155.0,90.0 Q155.0,85.0 160.0,85.0 Q155.0,85.0 155.0,80.0 L155.0,35.0 Q155.0,30.0 150.0,30.0"/><text class="lbl small b-t halo m" x="163" y="89" text-anchor="start"><tspan font-style="normal">2</tspan><tspan>L</tspan></text><line class="force" x1="95" y1="30" x2="177" y2="30" marker-end="url(#ah-force)"/><circle class="dot-force" cx="95" cy="30" r="3"/><text class="lbl m" x="183" y="26" text-anchor="start"><tspan>F</tspan></text></svg></div>
+        </div>
+        <p><b>方法1</b>　棒の長さは，三平方の定理より \(\sqrt{L^2 + (2L)^2} = \sqrt{5}L\)。\(F\)（水平）と棒のなす角を \(\alpha\) とすると，\(\sin\alpha = \dfrac{2L}{\sqrt{5}L} = \dfrac{2}{\sqrt{5}}\)（高さ ÷ 棒の長さ）。棒に垂直な分力は \(F\sin\alpha = \dfrac{2F}{\sqrt{5}}\)，腕の長さは棒の長さ \(\sqrt{5}L\) なので</p>
+        <div class="eqwrap"><div class="eq-wide">\[ M = \frac{2F}{\sqrt{5}} \times \sqrt{5}L = \ans{2FL} \]</div><div class="eq-narrow">\[ \begin{aligned} M &= \frac{2F}{\sqrt{5}} \times \sqrt{5}L \\ &= \ans{2FL} \end{aligned} \]</div></div>
+        <p><b>方法2</b>　\(F\) の作用線は，棒の上端を通る水平な線。A からこの線に下ろした垂線の長さは，上端の高さ \(2L\) なので</p>
+        <div class="eqwrap"><div class="eq-wide">\[ M = F \times 2L = 2FL \]</div><div class="eq-narrow">\[ \begin{aligned} M &= F \times 2L \\ &= 2FL \end{aligned} \]</div></div>
+        <p class="note" data-pose="b"><b>ポイント</b>　(6) は方法2のほうがずっと簡単。図の \(L\)（水平な距離）は腕の長さではない。水平な力なら高さ，鉛直な力なら水平な距離が腕の長さになる（(4)(5)(6)）。どちらの方法が楽かは図によって変わるので，両方使えるようにしておこう。</p>
+      </div></details>
+      <div class="answer-grid cols3 hide-ans">
+        <div><span class="label">(1)</span><span class="val">15〔N・m〕</span></div>
+        <div><span class="label">(2)</span><span class="val">7.5〔N・m〕</span></div>
+        <div><span class="label">(3)</span><span class="val">\(FL\sin\theta\)〔N・m〕</span></div>
+        <div><span class="label">(4)</span><span class="val">\(\dfrac{\sqrt{3}}{2}RL\)〔N・m〕</span></div>
+        <div><span class="label">(5)</span><span class="val">\(\dfrac{MgL}{2}\cos\theta\)</span></div>
+        <div><span class="label">(6)</span><span class="val">\(2FL\)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 力のモーメントのつり合い ================= -->
+  <section class="card" id="point">
+    <p><b>剛体</b>とは，<b>大きさのある</b>，<b>変形しない</b>物体のこと。大きさがあるので，力がはたらく場所によっては物体が回転する。剛体が静止し続けるには，力のつり合いに加えて，回転しないこと（力のモーメントのつり合い）が必要になる。</p>
+    <h2 class="bullet-h">力のモーメントのつり合い<span class="sub">左回りの力のモーメント＝右回りの力のモーメント</span></h2>
+    <div class="figure" style="max-width:360px;margin:0 auto"><svg class="fig" viewBox="0 0 330 215" role="img" aria-label="棒の点Aを回転軸とし，左にF1（腕の長さL1），右にF2（腕の長さL2）が下向きにはたらく。F1は棒を左回りに，F2は右回りに回転させようとする"><rect class="ink body" x="40" y="80" width="250" height="12"/><line class="ink" x1="165" y1="18" x2="165" y2="86"/><circle class="dot-ink" cx="165" cy="86" r="3.4"/><text class="lbl" x="165" y="107" text-anchor="middle">A</text><text class="jp small" x="165" y="121" text-anchor="middle">回転軸</text><line class="aux-ink" x1="95" y1="38" x2="95" y2="82"/><line class="aux-ink" x1="230" y1="38" x2="230" y2="82"/><line class="ink-thin" x1="95" y1="46" x2="165" y2="46" marker-end="url(#ah-ink)" marker-start="url(#ah-ink)"/><line class="ink-thin" x1="165" y1="46" x2="230" y2="46" marker-end="url(#ah-ink)" marker-start="url(#ah-ink)"/><text class="lbl m" x="130" y="40" text-anchor="middle"><tspan>L</tspan><tspan dy="4" font-size="70%" font-style="normal">1</tspan></text><text class="lbl m" x="197" y="40" text-anchor="middle"><tspan>L</tspan><tspan dy="4" font-size="70%" font-style="normal">2</tspan></text><line class="force" x1="95" y1="86" x2="95" y2="146" marker-end="url(#ah-force)"/><circle class="dot-force" cx="95" cy="86" r="3"/><line class="force" x1="230" y1="86" x2="230" y2="172" marker-end="url(#ah-force)"/><circle class="dot-force" cx="230" cy="86" r="3"/><path class="ink-thin nofill" d="M101.0,92.0 L101.0,98.0 L95.0,98.0"/><path class="ink-thin nofill" d="M236.0,92.0 L236.0,98.0 L230.0,98.0"/><text class="lbl m" x="95" y="162" text-anchor="middle"><tspan>F</tspan><tspan dy="4" font-size="70%" font-style="normal">1</tspan></text><text class="jp small" x="95" y="177" text-anchor="middle">左に回転させようとする力</text><text class="lbl m" x="230" y="188" text-anchor="middle"><tspan>F</tspan><tspan dy="4" font-size="70%" font-style="normal">2</tspan></text><text class="jp small" x="230" y="203" text-anchor="middle">右に回転させようとする力</text></svg></div>
+    <p>A 点を中心とした力のモーメントのつり合いの式は，次のようになる。</p>
+    <div class="yellow-box" style="text-align:center">
+      <div class="eqwrap">\[ \underbrace{F_1L_1}_{\text{左回りの力のモーメント}} = \underbrace{F_2L_2}_{\text{右回りの力のモーメント}} \]</div>
+    </div>
+    <p class="note" data-pose="b"><b>解き方の手順</b>　剛体のつり合いの問題は，次の3つの式を立てれば解ける。</p>
+    <ol class="steps-list">
+      <li>物体にはたらく力をすべて描く（重力は重心から，垂直抗力・摩擦力は接触点から，張力は糸の付け根から）。</li>
+      <li>力のつり合いの式を2つ（鉛直方向・水平方向，または斜面に垂直・平行）立てる。</li>
+      <li>力のモーメントのつり合いの式を立てる。<b>回転軸（中心）は好きな点を選んでよい</b>。わからない力がたくさん通る点を選ぶと，その力のモーメントが 0 になって式が簡単になる。</li>
+    </ol>
+  </section>
+
+  <!-- ================= 例題② ================= -->
+  <section class="card" id="ex2">
+    <h2><span class="tag">例題②</span></h2>
+    <div class="fig-row">
+      <div style="flex:1 1 300px;min-width:0">
+        <p class="statement">図のように，あらい床面から \(\theta\) の角度で，なめらかな壁に，質量 \(M\)，長さ \(L\) の一様な棒がもたれかけている。重力加速度の大きさを \(g\) とする。</p>
+        <ol class="qs">
+          <li>壁からの垂直抗力 \(R\)，床からの摩擦力 \(f\)，床からの垂直効力 \(N\) とし，次の ①～③ の式を示せ。<br>① 鉛直方向のつり合いの式<br>② 水平方向のつり合いの式<br>③ 点 A を中心とした力のモーメントのつり合いの式</li>
+          <li>\(f\)，\(N\) の大きさをそれぞれ \(M\)，\(g\)，\(\theta\) の中から必要なものを用いて表せ。</li>
+          <li>棒が床からすべり出さないためには，棒と床との間の静止摩擦係数がある値 \(\mu_0\) 以上でなければならない。この \(\mu_0\) を \(\theta\) を用いて表せ。</li>
+        </ol>
+      </div>
+      <div class="figure small" style="max-width:230px" data-draw="分力"><svg class="fig" viewBox="0 0 190 250" role="img" aria-label="なめらかな壁に，あらい床から角θで立てかけた棒。壁から水平右向きの垂直抗力R，棒の中点に重力Mg，床の点Aに上向きの垂直抗力Nと壁向き（左）の摩擦力f"><rect class="smooth" x="18" y="30" width="8" height="198"/><line class="ink" x1="26" y1="30" x2="26" y2="228"/><rect class="hatch" x="18" y="228" width="162" height="8" fill="url(#hatch)"/><line class="ink" x1="18" y1="228" x2="180" y2="228"/><polygon class="ink nofill" points="120.0,223.0 34.0,45.5 26.0,49.4 112.0,227.0"/><path class="ink-thin nofill" d="M105.6,213.6 A16,16 0 0 0 96.4,228"/><path class="ink-thin nofill" d="M104.3,210.8 A19,19 0 0 0 93.4,228"/><text class="lbl small m" x="85.4" y="214.9" text-anchor="middle"><tspan>θ</tspan></text><text class="lbl" x="116" y="246" text-anchor="middle">A</text><g class="ans-layer"><line class="aux" x1="30" y1="47.4" x2="62.6" y2="31.9" marker-end="url(#ah-ans)"/><line class="aux-ink" x1="70" y1="47.4" x2="62.6" y2="31.9"/><text class="lbl ans-t halo m" x="68.6" y="29.9" text-anchor="start"><tspan>R</tspan><tspan font-style="normal"> sin</tspan><tspan>θ</tspan></text><line class="aux" x1="73" y1="137.7" x2="51.6" y2="147.9" marker-end="url(#ah-ans)"/><line class="aux-ink" x1="73" y1="192.7" x2="51.6" y2="147.9"/><text class="lbl ans-t halo m" x="45.6" y="151.9" text-anchor="end"><tspan>Mg</tspan><tspan font-style="normal"> cos</tspan><tspan>θ</tspan></text></g><line class="force" x1="30" y1="47.4" x2="70" y2="47.4" marker-end="url(#ah-force)"/><circle class="dot-force" cx="30" cy="47.4" r="3"/><text class="lbl m" x="76" y="52.4" text-anchor="start"><tspan>R</tspan></text><line class="force" x1="73" y1="137.7" x2="73" y2="192.7" marker-end="url(#ah-force)"/><circle class="dot-force" cx="73" cy="137.7" r="3"/><text class="lbl m" x="67" y="196.7" text-anchor="end"><tspan>Mg</tspan></text><line class="force" x1="118" y1="228" x2="118" y2="166" marker-end="url(#ah-force)"/><circle class="dot-force" cx="118" cy="228" r="3"/><text class="lbl m" x="123" y="172" text-anchor="start"><tspan>N</tspan></text><line class="force" x1="116" y1="227" x2="74" y2="227" marker-end="url(#ah-force)"/><circle class="dot-force" cx="116" cy="227" r="3"/><text class="lbl m" x="69" y="231" text-anchor="end"><tspan>f</tspan></text></svg></div>
+    </div>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <h4><span class="n">(1)</span>つり合いの式</h4>
+      <p>棒にはたらく力は，重力 \(Mg\)（棒の中点），壁からの垂直抗力 \(R\)（壁は<b>なめらか</b>なので摩擦はなく，壁に垂直な右向き），床からの垂直抗力 \(N\)（上向き）と摩擦力 \(f\)（棒の下端が壁から離れる向き（右）にすべろうとするので，左向き）の4つ。</p>
+      <p>① 鉛直方向：上向きの力は \(N\)，下向きの力は \(Mg\)。</p>
+      <div class="eqwrap">\[ \ans{N = Mg} \]</div>
+      <p>② 水平方向：右向きの力は \(R\)，左向きの力は \(f\)。</p>
+      <div class="eqwrap">\[ \ans{R = f} \]</div>
+      <p>③ 点 A のまわり：\(N\) と \(f\) は A を通るので，力のモーメントは 0。残る \(Mg\) と \(R\) について，腕の長さは図の破線のように力を棒に垂直な成分に分けて考える。\(Mg\) の棒に垂直な成分は \(Mg\cos\theta\)（腕の長さ \(\dfrac{L}{2}\)）で，棒を左回りに倒そうとする。\(R\) の棒に垂直な成分は \(R\sin\theta\)（腕の長さ \(L\)）で，棒を右回りに起こそうとする。</p>
+      <div class="eqwrap">\[ \ans{Mg\cos\theta \times \frac{L}{2} = R\sin\theta \times L} \]</div>
+      <div class="note" data-pose="c">
+        <p><b>方法2で考えると</b>　図のように，\(R\) と \(Mg\) の作用線を引き，A から垂線を下ろす（\(N\) と \(f\) は A を通るので考えなくてよい）。\(R\) の作用線までの距離（腕）は上端の高さ \(L\sin\theta\)，\(Mg\) の作用線までの距離（腕）は \(\dfrac{L}{2}\cos\theta\)。\(Mg \times \dfrac{L}{2}\cos\theta = R \times L\sin\theta\) で，同じ式になる。</p>
+        <div class="figure small" style="max-width:300px"><b class="q-plain">方法2：作用線と腕</b><svg class="fig" viewBox="0 0 210 285" role="img" aria-label="例題②を方法2で考える図。Rの作用線（上端を通る水平線）までのAからの距離（腕）は上端の高さL sinθ，Mgの作用線（中点を通る鉛直線）までの距離（腕）は(L/2)cosθ。NとfはAを通るので描いていない"><rect class="smooth" x="18" y="30" width="8" height="198"/><line class="ink" x1="26" y1="30" x2="26" y2="228"/><rect class="hatch" x="18" y="228" width="172" height="8" fill="url(#hatch)"/><line class="ink" x1="18" y1="228" x2="190" y2="228"/><line class="mo-brn" x1="30" y1="47.4" x2="138" y2="47.4"/><line class="mo-brn" x1="73" y1="113.7" x2="73" y2="228"/><polygon class="ink nofill" points="120.0,223.0 34.0,45.5 26.0,49.4 112.0,227.0"/><path class="ink-thin nofill" d="M105.6,213.6 A16,16 0 0 0 96.4,228"/><path class="ink-thin nofill" d="M104.3,210.8 A19,19 0 0 0 93.4,228"/><text class="lbl small m" x="85.4" y="214.9" text-anchor="middle"><tspan>θ</tspan></text><text class="lbl" x="123" y="246" text-anchor="start">A</text><line class="mo-blu" x1="116" y1="228" x2="116" y2="47.4"/><path class="mo-ra nofill" d="M109.0,47.4 L109.0,54.4 L116.0,54.4"/><text class="lbl small b-t halo m" x="116" y="137.7" text-anchor="end"></text><path class="b-brace" d="M116.0,228.0 Q121.0,228.0 121.0,223.0 L121.0,142.7 Q121.0,137.7 126.0,137.7 Q121.0,137.7 121.0,132.7 L121.0,52.4 Q121.0,47.4 116.0,47.4"/><text class="lbl small b-t halo m" x="129" y="142.7" text-anchor="start"><tspan>L</tspan><tspan font-style="normal"> sin</tspan><tspan>θ</tspan></text><line class="mo-blu" x1="116" y1="228" x2="73" y2="228"/><path class="mo-ra nofill" d="M73.0,221.0 L80.0,221.0 L80.0,228.0"/><text class="lbl small b-t halo m" x="94.5" y="228" text-anchor="end"></text><path class="b-brace" d="M116.0,240.0 Q116.0,245.0 111.0,245.0 L99.5,245.0 Q94.5,245.0 94.5,250.0 Q94.5,245.0 89.5,245.0 L78.0,245.0 Q73.0,245.0 73.0,240.0"/><text class="lbl small b-t halo m" x="80.5" y="256" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="76" y1="260" x2="85" y2="260"/><text class="lbl small b-t halo m" x="80.5" y="272" text-anchor="middle"><tspan font-style="normal">2</tspan></text><text class="lbl small b-t halo m" x="87.5" y="264" text-anchor="start"><tspan font-style="normal">cos</tspan><tspan>θ</tspan></text><line class="force" x1="30" y1="47.4" x2="70" y2="47.4" marker-end="url(#ah-force)"/><circle class="dot-force" cx="30" cy="47.4" r="3"/><text class="lbl m" x="74" y="40.4" text-anchor="start"><tspan>R</tspan></text><line class="force" x1="73" y1="137.7" x2="73" y2="192.7" marker-end="url(#ah-force)"/><circle class="dot-force" cx="73" cy="137.7" r="3"/><text class="lbl m" x="67" y="196.7" text-anchor="end"><tspan>Mg</tspan></text></svg></div>
+      </div>
+      <h4><span class="n">(2)</span>\(f\) と \(N\)</h4>
+      <p>③ を \(R\) について解く（両辺を \(L\sin\theta\) でわる）。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ R = \frac{Mg\cos\theta}{2\sin\theta} = \frac{Mg}{2\tan\theta} \]</div><div class="eq-narrow">\[ \begin{aligned} R &= \frac{Mg\cos\theta}{2\sin\theta} \\ &= \frac{Mg}{2\tan\theta} \end{aligned} \]</div></div>
+      <p>② より \(f = R\)，① より \(N = Mg\)。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ f = \ans{\frac{Mg}{2\tan\theta}}, \qquad N = \ans{Mg} \]</div><div class="eq-narrow">\[ \begin{aligned} f &= \ans{\frac{Mg}{2\tan\theta}} \\ N &= \ans{Mg} \end{aligned} \]</div></div>
+      <h4><span class="n">(3)</span>すべり出さない条件</h4>
+      <p>すべり出さないためには，必要な摩擦力 \(f\) が最大摩擦力 \(\mu_0 N\) 以下であればよい。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ f \leqq \mu_0 N \qquad\Rightarrow\qquad \frac{Mg}{2\tan\theta} \leqq \mu_0 Mg \]</div><div class="eq-narrow">\[ \begin{aligned} &f \leqq \mu_0 N \\ \Rightarrow\ \frac{Mg}{2\tan\theta} \leqq \mu_0 Mg& \end{aligned} \]</div></div>
+      <p>両辺を \(Mg\) でわると</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \mu_0 \geqq \frac{1}{2\tan\theta} \qquad\text{より}\qquad \mu_0 = \ans{\frac{1}{2\tan\theta}} \]</div><div class="eq-narrow">\[ \begin{aligned} &\mu_0 \geqq \frac{1}{2\tan\theta} \\ &\text{より} \\ \mu_0 &= \ans{\frac{1}{2\tan\theta}} \end{aligned} \]</div></div>
+      <p class="note" data-pose="b"><b>ポイント</b>　\(\theta\) が小さい（棒を寝かせる）ほど \(\tan\theta\) が小さくなり，必要な \(\mu_0\) は大きくなる。はしごを寝かせて立てかけるとすべりやすいのはこのため。</p>
+    </div></details>
+    <div class="answer-grid eqs hide-ans">
+      <div><span class="label">(1) ①</span><span class="val">\(N = Mg\)</span></div>
+      <div><span class="label">(1) ②</span><span class="val">\(R = f\)</span></div>
+      <div><span class="label">(1) ③ 点 A</span><span class="val">\(\dfrac{MgL}{2}\cos\theta = RL\sin\theta\)</span></div>
+    </div>
+    <div class="answer-grid cols3 hide-ans">
+      <div><span class="label">(2)</span><span class="val">\(f = \dfrac{Mg}{2\tan\theta}\)</span></div>
+      <div><span class="label">(2)</span><span class="val">\(N = Mg\)</span></div>
+      <div><span class="label">(3)</span><span class="val">\(\mu_0 = \dfrac{1}{2\tan\theta}\)</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 練習問題① ================= -->
+  <section class="card" id="pr1">
+    <h2><span class="tag practice">練習問題①</span></h2>
+    <div class="fig-row">
+      <div style="flex:1 1 300px;min-width:0">
+        <p class="statement">図のように，質量 \(M\)，長さ \(L\) の一様な棒の一端 A をあらい面の壁にあて，もう一端 B に糸をつけ，糸を水平に引き，壁の点 C につけたしたところ，棒と糸がなす角度が \(\theta\) となった。重力加速度の大きさを \(g\) とする。</p>
+        <ol class="qs">
+          <li>壁から受ける摩擦力 \(f\)，壁から受ける垂直抗力 \(R\)，糸の張力 \(T\) とし，次の ①～③ の式を示せ。ただし，③ の（　）には右図の記号を示すこと。<br>① 鉛直方向のつり合いの式<br>② 水平方向のつり合いの式<br>③ 点（　）を中心とした力のモーメントのつり合いの式</li>
+          <li>\(f\)，\(R\) の大きさをそれぞれ \(M\)，\(g\)，\(\theta\) の中から必要なものを用いて表せ。</li>
+          <li>棒が壁からすべり出さないためには，棒と壁との間の静止摩擦係数がある値 \(\mu_0\) 以上でなければならない。この \(\mu_0\) を \(\theta\) を用いて表せ。</li>
+        </ol>
+      </div>
+      <div class="figure small" style="max-width:250px"><svg class="fig" viewBox="0 0 240 205" role="img" aria-label="あらい壁の点Aに棒の下端，上端Bから水平な糸を壁の点Cへ。糸と棒のなす角θ，棒の長さL。描き込み：Bに糸の張力T（壁向き），中点に重力Mg，Aに垂直抗力R（右向き）と摩擦力f（上向き）"><rect class="hatch" x="18" y="28" width="8" height="170" fill="url(#hatch)"/><line class="ink" x1="26" y1="28" x2="26" y2="198"/><line class="ink-thin" x1="26" y1="48.9" x2="196.7" y2="48.9"/><polygon class="ball" points="30.6,141.4 199.9,55.1 196.7,48.9 27.4,135.1"/><text class="lbl" x="15" y="56" text-anchor="end">C</text><text class="lbl" x="15" y="142.3" text-anchor="end">A</text><text class="lbl" x="202.3" y="47" text-anchor="start">B</text><path class="ink-thin nofill" d="M181.7,48.9 A15,15 0 0 0 183.3,55.7"/><path class="ink-thin nofill" d="M178.7,48.9 A18,18 0 0 0 180.7,57.1"/><text class="lbl small m" x="167.5" y="59.9" text-anchor="middle"><tspan>θ</tspan></text><line class="aux-ink" x1="30.8" y1="141.8" x2="35.8" y2="151.6"/><line class="aux-ink" x1="200.1" y1="55.6" x2="205.1" y2="65.4"/><line class="ink-thin" x1="34.4" y1="149" x2="203.7" y2="62.7" marker-end="url(#ah-ink)" marker-start="url(#ah-ink)"/><text class="lbl m" x="125.1" y="119.8" text-anchor="middle"><tspan>L</tspan></text><g class="ans-layer"><line class="ans" x1="196.7" y1="48.9" x2="144.7" y2="48.9" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="196.7" cy="48.9" r="2.6"/><text class="lbl ans-t halo m" x="144.7" y="41.9" text-anchor="middle"><tspan>T</tspan></text><line class="ans" x1="113.6" y1="95.1" x2="113.6" y2="155.1" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="113.6" cy="95.1" r="2.6"/><text class="lbl ans-t halo m" x="118.6" y="159.1" text-anchor="start"><tspan>Mg</tspan></text><line class="ans" x1="29" y1="140.3" x2="71" y2="140.3" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="29" cy="140.3" r="2.6"/><text class="lbl ans-t halo m" x="76" y="145.3" text-anchor="start"><tspan>R</tspan></text><line class="ans" x1="29" y1="138.3" x2="29" y2="90.3" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="29" cy="138.3" r="2.6"/><text class="lbl ans-t halo m" x="35" y="98.3" text-anchor="start"><tspan>f</tspan></text></g></svg></div>
+    </div>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <h4><span class="n">(1)</span>つり合いの式</h4>
+      <p>棒にはたらく力は，重力 \(Mg\)（中点），糸の張力 \(T\)（B から糸にそって壁の向き），壁からの垂直抗力 \(R\)（A から右向き），壁からの摩擦力 \(f\) の4つ。A の端は重力で下にすべろうとするので，摩擦力 \(f\) は<b>上向き</b>。</p>
+      <p>① 鉛直方向：上向きは \(f\)，下向きは \(Mg\)。</p>
+      <div class="eqwrap">\[ \ans{f = Mg} \]</div>
+      <p>② 水平方向：右向きは \(R\)，左向きは \(T\)。</p>
+      <div class="eqwrap">\[ \ans{R = T} \]</div>
+      <p>③ 中心はどの点を選んでもよい（どれも正解）。わからない力 \(R\) と \(f\) が通る<b>点 A</b> を選ぶと式が簡単になるが，点 B，点 C を選んだときも示す。図の茶色の一点鎖線が作用線，青い破線が腕（中心から作用線までの距離），青い丸が中心。</p>
+      <div class="fig-grid3">
+        <div class="figure small"><b class="q-plain">点 A のまわり</b><svg class="fig" viewBox="0 0 270 232" role="img" aria-label="点Aを中心とした図。RとfはAを通る。Tの腕はBの高さL sinθ，Mgの腕は(L/2)cosθ"><rect class="hatch" x="18" y="66" width="8" height="160" fill="url(#hatch)"/><line class="ink" x1="26" y1="66" x2="26" y2="226"/><line class="ink-thin" x1="26" y1="88.9" x2="196.7" y2="88.9"/><polygon class="ball" points="30.6,181.4 199.9,95.1 196.7,88.9 27.4,175.1"/><text class="lbl" x="15" y="92.9" text-anchor="end">C</text><text class="lbl" x="15" y="182.3" text-anchor="end">A</text><text class="lbl" x="203.3" y="96" text-anchor="start">B</text><path class="ink-thin nofill" d="M181.7,88.9 A15,15 0 0 0 183.3,95.7"/><path class="ink-thin nofill" d="M178.7,88.9 A18,18 0 0 0 180.7,97.1"/><text class="lbl small m" x="167.5" y="99.9" text-anchor="middle"><tspan>θ</tspan></text><line class="mo-blu" x1="29" y1="178.3" x2="29" y2="88.9"/><text class="lbl small b-t halo m" x="29" y="133.6" text-anchor="end"></text><path class="b-brace" d="M29.0,178.3 Q34.0,178.3 34.0,173.3 L34.0,138.6 Q34.0,133.6 39.0,133.6 Q34.0,133.6 34.0,128.6 L34.0,93.9 Q34.0,88.9 29.0,88.9"/><text class="lbl small b-t halo m" x="42" y="137.6" text-anchor="start"><tspan>L</tspan><tspan font-style="normal"> sin</tspan><tspan>θ</tspan></text><line class="mo-brn" x1="113.6" y1="121.1" x2="113.6" y2="184.3"/><line class="mo-blu" x1="29" y1="178.3" x2="113.6" y2="178.3"/><path class="mo-ra nofill" d="M113.6,171.3 L106.6,171.3 L106.6,178.3"/><text class="lbl small b-t halo m" x="71.3" y="178.3" text-anchor="end"></text><path class="b-brace" d="M29.0,178.3 Q29.0,183.3 34.0,183.3 L66.3,183.3 Q71.3,183.3 71.3,188.3 Q71.3,183.3 76.3,183.3 L108.6,183.3 Q113.6,183.3 113.6,178.3"/><text class="lbl small b-t halo m" x="58.3" y="194.3" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="53.8" y1="198.3" x2="62.8" y2="198.3"/><text class="lbl small b-t halo m" x="58.3" y="210.3" text-anchor="middle"><tspan font-style="normal">2</tspan></text><text class="lbl small b-t halo m" x="65.3" y="202.3" text-anchor="start"><tspan font-style="normal">cos</tspan><tspan>θ</tspan></text><line class="ans" x1="196.7" y1="88.9" x2="144.7" y2="88.9" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="196.7" cy="88.9" r="2.6"/><text class="lbl ans-t halo m" x="144.7" y="81.9" text-anchor="middle"><tspan>T</tspan></text><line class="ans" x1="113.6" y1="135.1" x2="113.6" y2="185.1" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="113.6" cy="135.1" r="2.6"/><text class="lbl ans-t halo m" x="118.6" y="189.1" text-anchor="start"><tspan>Mg</tspan></text><circle class="pivot-mk" cx="29.0" cy="178.3" r="6"/></svg></div>
+        <div class="figure small"><b class="q-plain">点 B のまわり</b><svg class="fig" viewBox="0 0 270 232" role="img" aria-label="点Bを中心とした図。TはBを通る。fの腕はL cosθ，Mgの腕は(L/2)cosθ，Rの腕はL sinθ"><rect class="hatch" x="18" y="66" width="8" height="160" fill="url(#hatch)"/><line class="ink" x1="26" y1="66" x2="26" y2="226"/><line class="ink-thin" x1="26" y1="88.9" x2="196.7" y2="88.9"/><polygon class="ball" points="30.6,181.4 199.9,95.1 196.7,88.9 27.4,175.1"/><text class="lbl" x="15" y="92.9" text-anchor="end">C</text><text class="lbl" x="15" y="182.3" text-anchor="end">A</text><text class="lbl" x="203.3" y="96" text-anchor="start">B</text><path class="ink-thin nofill" d="M181.7,88.9 A15,15 0 0 0 183.3,95.7"/><path class="ink-thin nofill" d="M178.7,88.9 A18,18 0 0 0 180.7,97.1"/><text class="lbl small m" x="167.5" y="99.9" text-anchor="middle"><tspan>θ</tspan></text><line class="mo-brn" x1="113.6" y1="80.9" x2="113.6" y2="143.1"/><line class="mo-blu" x1="196.7" y1="88.9" x2="113.6" y2="88.9"/><path class="mo-ra nofill" d="M113.6,95.9 L120.6,95.9 L120.6,88.9"/><text class="lbl small b-t halo m" x="155.2" y="88.9" text-anchor="end"></text><path class="b-brace" d="M196.7,85.9 Q196.7,80.9 191.7,80.9 L160.2,80.9 Q155.2,80.9 155.2,75.9 Q155.2,80.9 150.2,80.9 L118.6,80.9 Q113.6,80.9 113.6,85.9"/><text class="lbl small b-t halo m" x="142.2" y="62.9" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="137.7" y1="66.9" x2="146.7" y2="66.9"/><text class="lbl small b-t halo m" x="142.2" y="78.9" text-anchor="middle"><tspan font-style="normal">2</tspan></text><text class="lbl small b-t halo m" x="149.2" y="70.9" text-anchor="start"><tspan font-style="normal">cos</tspan><tspan>θ</tspan></text><line class="mo-brn" x1="29" y1="178.3" x2="29" y2="80.9"/><line class="mo-blu" x1="196.7" y1="88.9" x2="29" y2="88.9"/><path class="mo-ra nofill" d="M29.0,95.9 L36.0,95.9 L36.0,88.9"/><text class="lbl small b-t halo m" x="112.9" y="88.9" text-anchor="end"></text><path class="b-brace" d="M196.7,91.9 Q196.7,96.9 191.7,96.9 L117.9,96.9 Q112.9,96.9 112.9,101.9 Q112.9,96.9 107.9,96.9 L34.0,96.9 Q29.0,96.9 29.0,91.9"/><text class="lbl small b-t halo m" x="112.9" y="111.9" text-anchor="middle"><tspan>L</tspan><tspan font-style="normal"> cos</tspan><tspan>θ</tspan></text><line class="mo-brn" x1="29" y1="178.3" x2="210.7" y2="178.3"/><line class="mo-blu" x1="196.7" y1="88.9" x2="196.7" y2="178.3"/><path class="mo-ra nofill" d="M189.7,178.3 L189.7,171.3 L196.7,171.3"/><text class="lbl small b-t halo m" x="196.7" y="133.6" text-anchor="end"></text><path class="b-brace" d="M196.7,88.9 Q201.7,88.9 201.7,93.9 L201.7,128.6 Q201.7,133.6 206.7,133.6 Q201.7,133.6 201.7,138.6 L201.7,173.3 Q201.7,178.3 196.7,178.3"/><text class="lbl small b-t halo m" x="209.7" y="137.6" text-anchor="start"><tspan>L</tspan><tspan font-style="normal"> sin</tspan><tspan>θ</tspan></text><line class="ans" x1="113.6" y1="135.1" x2="113.6" y2="185.1" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="113.6" cy="135.1" r="2.6"/><text class="lbl ans-t halo m" x="118.6" y="189.1" text-anchor="start"><tspan>Mg</tspan></text><line class="ans" x1="29" y1="180.3" x2="71" y2="180.3" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="29" cy="180.3" r="2.6"/><text class="lbl ans-t halo m" x="69" y="196.3" text-anchor="start"><tspan>R</tspan></text><line class="ans" x1="31" y1="178.3" x2="31" y2="134.3" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="31" cy="178.3" r="2.6"/><text class="lbl ans-t halo m" x="37" y="144.3" text-anchor="start"><tspan>f</tspan></text><circle class="pivot-mk" cx="196.7" cy="88.9" r="6"/></svg></div>
+        <div class="figure small"><b class="q-plain">点 C のまわり</b><svg class="fig" viewBox="0 0 270 232" role="img" aria-label="点Cを中心とした図。Tとf（壁にそった鉛直線）はCを通る。Rの腕はAまでの高さL sinθ，Mgの腕は(L/2)cosθ"><rect class="hatch" x="18" y="66" width="8" height="160" fill="url(#hatch)"/><line class="ink" x1="26" y1="66" x2="26" y2="226"/><line class="ink-thin" x1="26" y1="88.9" x2="196.7" y2="88.9"/><polygon class="ball" points="30.6,181.4 199.9,95.1 196.7,88.9 27.4,175.1"/><text class="lbl" x="15" y="92.9" text-anchor="end">C</text><text class="lbl" x="15" y="182.3" text-anchor="end">A</text><text class="lbl" x="203.3" y="96" text-anchor="start">B</text><path class="ink-thin nofill" d="M181.7,88.9 A15,15 0 0 0 183.3,95.7"/><path class="ink-thin nofill" d="M178.7,88.9 A18,18 0 0 0 180.7,97.1"/><text class="lbl small m" x="167.5" y="99.9" text-anchor="middle"><tspan>θ</tspan></text><line class="mo-brn" x1="29" y1="178.3" x2="99" y2="178.3"/><line class="mo-blu" x1="26" y1="88.9" x2="26" y2="178.3"/><text class="lbl small b-t halo m" x="26" y="133.6" text-anchor="end"></text><path class="b-brace" d="M30.0,88.9 Q35.0,88.9 35.0,93.9 L35.0,128.6 Q35.0,133.6 40.0,133.6 Q35.0,133.6 35.0,138.6 L35.0,173.3 Q35.0,178.3 30.0,178.3"/><text class="lbl small b-t halo m" x="43" y="137.6" text-anchor="start"><tspan>L</tspan><tspan font-style="normal"> sin</tspan><tspan>θ</tspan></text><line class="mo-brn" x1="113.6" y1="80.9" x2="113.6" y2="143.1"/><line class="mo-blu" x1="26" y1="88.9" x2="113.6" y2="88.9"/><path class="mo-ra nofill" d="M113.6,95.9 L106.6,95.9 L106.6,88.9"/><text class="lbl small b-t halo m" x="69.8" y="88.9" text-anchor="end"></text><path class="b-brace" d="M26.0,85.9 Q26.0,80.9 31.0,80.9 L64.8,80.9 Q69.8,80.9 69.8,75.9 Q69.8,80.9 74.8,80.9 L108.6,80.9 Q113.6,80.9 113.6,85.9"/><text class="lbl small b-t halo m" x="56.8" y="62.9" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="52.3" y1="66.9" x2="61.3" y2="66.9"/><text class="lbl small b-t halo m" x="56.8" y="78.9" text-anchor="middle"><tspan font-style="normal">2</tspan></text><text class="lbl small b-t halo m" x="63.8" y="70.9" text-anchor="start"><tspan font-style="normal">cos</tspan><tspan>θ</tspan></text><line class="ans" x1="113.6" y1="135.1" x2="113.6" y2="185.1" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="113.6" cy="135.1" r="2.6"/><text class="lbl ans-t halo m" x="118.6" y="189.1" text-anchor="start"><tspan>Mg</tspan></text><line class="ans" x1="29" y1="180.3" x2="71" y2="180.3" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="29" cy="180.3" r="2.6"/><text class="lbl ans-t halo m" x="69" y="196.3" text-anchor="start"><tspan>R</tspan></text><circle class="pivot-mk" cx="26.0" cy="88.9" r="6"/></svg></div>
+      </div>
+      <p><b>点 A</b>　\(R\) と \(f\) は A を通るので，力のモーメントは 0。\(Mg\) の腕は \(\dfrac{L}{2}\cos\theta\)（右回り），\(T\) の作用線（糸）までの腕は B の高さ \(L\sin\theta\)（左回り）。</p>
+      <div class="eqwrap">\[ \text{点 A：}\quad \ans{Mg \times \frac{L}{2}\cos\theta = T \times L\sin\theta} \]</div>
+      <p><b>点 B</b>　\(T\)（糸）は B を通るので 0。\(f\) の作用線（A を通る鉛直線）までの腕は \(L\cos\theta\)（右回り），\(Mg\) の腕は \(\dfrac{L}{2}\cos\theta\)（左回り），\(R\) の作用線（A を通る水平線）までの腕は \(L\sin\theta\)（左回り）。</p>
+      <div class="eqwrap">\[ \text{点 B：}\quad \ans{fL\cos\theta} = \ans{\frac{MgL}{2}\cos\theta + RL\sin\theta} \]</div>
+      <p><b>点 C</b>　\(T\)（糸）と \(f\)（作用線は壁にそった鉛直線）は C を通るので 0。\(Mg\) の腕は \(\dfrac{L}{2}\cos\theta\)（右回り），\(R\) の作用線までの腕は C と A の高さの差 \(L\sin\theta\)（左回り）。</p>
+      <div class="eqwrap">\[ \text{点 C：}\quad \ans{Mg \times \frac{L}{2}\cos\theta = R \times L\sin\theta} \]</div>
+      <p class="note" data-pose="b"><b>ポイント</b>　どの点を選んでも，①② と組み合わせると (2) の答えは同じになる。点 C を選ぶと，わからない力 \(T\) と \(f\) が両方消えて，\(R\) が直接求まる。</p>
+      <h4><span class="n">(2)</span>\(f\) と \(R\)</h4>
+      <p>③ を \(T\) について解く（両辺を \(L\sin\theta\) でわる）と \(T = \dfrac{Mg\cos\theta}{2\sin\theta} = \dfrac{Mg}{2\tan\theta}\)。② より \(R = T\)，① より \(f = Mg\)。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ f = \ans{Mg}, \qquad R = \ans{\frac{Mg}{2\tan\theta}} \]</div><div class="eq-narrow">\[ \begin{aligned} f &= \ans{Mg} \\ R &= \ans{\frac{Mg}{2\tan\theta}} \end{aligned} \]</div></div>
+      <h4><span class="n">(3)</span>すべり出さない条件</h4>
+      <p>壁との間の最大摩擦力は \(\mu_0 R\)（垂直抗力は壁からの \(R\)）。必要な摩擦力 \(f\) がこれ以下であればよい。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ f \leqq \mu_0 R \qquad\Rightarrow\qquad Mg \leqq \mu_0 \frac{Mg}{2\tan\theta} \]</div><div class="eq-narrow">\[ \begin{aligned} &f \leqq \mu_0 R \\ \Rightarrow\ Mg \leqq \mu_0 \frac{Mg}{2\tan\theta}& \end{aligned} \]</div></div>
+      <p>両辺に \(\dfrac{2\tan\theta}{Mg}\) をかけると</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \mu_0 \geqq 2\tan\theta \qquad\text{より}\qquad \mu_0 = \ans{2\tan\theta} \]</div><div class="eq-narrow">\[ \begin{aligned} &\mu_0 \geqq 2\tan\theta \\ &\text{より} \\ \mu_0 &= \ans{2\tan\theta} \end{aligned} \]</div></div>
+      <p class="note" data-pose="b"><b>注意</b>　例題②（床との摩擦）では \(\mu_0 = \dfrac{1}{2\tan\theta}\) だったが，ここでは壁との摩擦なので，垂直抗力は \(R\)，摩擦力は鉛直方向になる。どの面の摩擦か，その面の垂直抗力はどれかを確かめよう。</p>
+    </div></details>
+    <div class="answer-grid eqs hide-ans">
+      <div><span class="label">(1) ①</span><span class="val">\(f = Mg\)</span></div>
+      <div><span class="label">(1) ②</span><span class="val">\(R = T\)</span></div>
+      <div><span class="label">(1) ③ 点（A）</span><span class="val">\(\dfrac{MgL}{2}\cos\theta = TL\sin\theta\)</span></div>
+      <div><span class="label">(1) ③ 点（B）のとき</span><span class="val">\(fL\cos\theta = \dfrac{MgL}{2}\cos\theta + RL\sin\theta\)</span></div>
+      <div><span class="label">(1) ③ 点（C）のとき</span><span class="val">\(\dfrac{MgL}{2}\cos\theta = RL\sin\theta\)</span></div>
+    </div>
+    <div class="answer-grid cols3 hide-ans">
+      <div><span class="label">(2)</span><span class="val">\(f = Mg\)</span></div>
+      <div><span class="label">(2)</span><span class="val">\(R = \dfrac{Mg}{2\tan\theta}\)</span></div>
+      <div><span class="label">(3)</span><span class="val">\(\mu_0 = 2\tan\theta\)</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 練習問題② ================= -->
+  <section class="card" id="pr2">
+    <h2><span class="tag practice">練習問題②</span></h2>
+    <div class="fig-row">
+      <div style="flex:1 1 300px;min-width:0">
+        <p class="statement">図のように，あらい床面に置かれた辺 AB の長さが \(L\)，辺 AD の長さが \(h\) の面 ABCD をもつ質量 \(M\) の一様な直方体の A 点に糸をつけ，水平に引いた。糸を引く力を徐々に大きくしていくと，大きさが \(F\) を超えた直後，点 C は床面からわずかに離れた。あらい床面と直方体の底面との静止摩擦係数を \(\mu\) とし，重力加速度の大きさを \(g\) とする。また，直方体の奥行きは考えなくてもよい。</p>
+      </div>
+      <div class="figure small" style="max-width:250px"><svg class="fig" viewBox="0 0 240 175" role="img" aria-label="あらい床に置いた直方体ABCD（AB＝L，AD＝h）。上の角Aに水平右向きの力F。描き込み：中心に重力Mg，Cが浮いた直後は角Dに垂直抗力N（上向き）と摩擦力f（左向き）"><rect class="hatch" x="10" y="140" width="220" height="8" fill="url(#hatch)"/><line class="ink" x1="10" y1="140" x2="230" y2="140"/><rect class="ball" x="62" y="60" width="100" height="80"/><path class="ink-thin nofill" d="M62.0,58.0 Q62.0,51.0 68.0,51.0 L106.0,51.0 Q112.0,51.0 112.0,44.0 Q112.0,51.0 118.0,51.0 L156.0,51.0 Q162.0,51.0 162.0,58.0"/><text class="lbl m" x="112" y="39" text-anchor="middle"><tspan>L</tspan></text><path class="ink-thin nofill" d="M59.0,140.0 Q52.0,140.0 52.0,134.0 L52.0,106.0 Q52.0,100.0 45.0,100.0 Q52.0,100.0 52.0,94.0 L52.0,66.0 Q52.0,60.0 59.0,60.0"/><text class="lbl m" x="30" y="104" text-anchor="middle"><tspan>h</tspan></text><text class="lbl small" x="59" y="57" text-anchor="end">B</text><text class="lbl small" x="163" y="56" text-anchor="start">A</text><text class="lbl small" x="63" y="159" text-anchor="middle">C</text><text class="lbl small" x="161" y="159" text-anchor="middle">D</text><line class="force" x1="162" y1="60" x2="214" y2="60" marker-end="url(#ah-force)"/><circle class="dot-force" cx="162" cy="60" r="3"/><text class="lbl m" x="218" y="55" text-anchor="start"><tspan>F</tspan></text><g class="ans-layer"><line class="ans" x1="112" y1="100" x2="112" y2="136" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="112" cy="100" r="2.6"/><text class="lbl ans-t halo m" x="107" y="132" text-anchor="end"><tspan>Mg</tspan></text><line class="ans" x1="159" y1="140" x2="159" y2="88" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="159" cy="140" r="2.6"/><text class="lbl ans-t halo m" x="153" y="98" text-anchor="end"><tspan>N</tspan></text><line class="ans" x1="161" y1="139" x2="130" y2="139" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="161" cy="139" r="2.6"/><text class="lbl ans-t halo m" x="127" y="145" text-anchor="end"><tspan>f</tspan></text><circle class="dot-ans" cx="112" cy="100" r="2.6"/></g></svg></div>
+    </div>
+    <ol class="qs">
+      <li>点 C が離れた直後について，床から受ける垂直抗力の大きさを \(N\)，摩擦力の大きさを \(f\) として，次の ①～③ の式を示せ。ただし，③ の（　）には右上図の記号を示すこと。<br>① 鉛直方向のつり合いの式<br>② 水平方向のつり合いの式<br>③ 点（　）を中心とした力のモーメントのつり合いの式</li>
+      <li>\(f\) を \(M\)，\(g\)，\(L\)，\(h\) を用いて表せ。</li>
+      <li>直方体が床面から滑らずに，D 点を中心に回転するための静止摩擦係数 \(\mu\) の条件を答えよ。</li>
+    </ol>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <h4><span class="n">(1)</span>つり合いの式</h4>
+      <p>点 C が床から離れた直後は，直方体は D の角だけで床に触れている。そのため，床からの垂直抗力 \(N\)（上向き）と摩擦力 \(f\)（\(F\) と逆の左向き）は，どちらも <b>D</b> にはたらく。ほかに，重力 \(Mg\)（中心）と糸の力 \(F\)（A から右向き）がある。</p>
+      <p>① 鉛直方向：</p>
+      <div class="eqwrap">\[ \ans{N = Mg} \]</div>
+      <p>② 水平方向：</p>
+      <div class="eqwrap">\[ \ans{f = F} \]</div>
+      <p>③ 中心はどの点を選んでもよい（どれも正解）。わからない力 \(N\) と \(f\) が通る<b>点 D</b> を選ぶと式が簡単になるが，点 A，B，C を選んだときも示す（図の見方は練習問題①と同じ）。</p>
+      <div class="fig-pair">
+        <div class="figure small"><b class="q-plain">点 D のまわり</b><svg class="fig" viewBox="0 0 250 236" role="img" aria-label="点Dを中心とした図。NとfはDを通る。Fの腕はh，Mgの腕はL/2"><rect class="hatch" x="10" y="170" width="230" height="8" fill="url(#hatch)"/><line class="ink" x1="10" y1="170" x2="240" y2="170"/><rect class="ball" x="62" y="90" width="100" height="80"/><text class="lbl small" x="57" y="87" text-anchor="end">B</text><text class="lbl small" x="166" y="105" text-anchor="start">A</text><text class="lbl small" x="57" y="166" text-anchor="end">C</text><text class="lbl small" x="167" y="166" text-anchor="start">D</text><line class="mo-blu" x1="162" y1="170" x2="162" y2="90"/><text class="lbl small b-t halo m" x="162" y="130" text-anchor="end"></text><path class="b-brace" d="M165.0,170.0 Q170.0,170.0 170.0,165.0 L170.0,135.0 Q170.0,130.0 175.0,130.0 Q170.0,130.0 170.0,125.0 L170.0,95.0 Q170.0,90.0 165.0,90.0"/><text class="lbl small b-t halo m" x="178" y="135" text-anchor="start"><tspan>h</tspan></text><line class="mo-brn" x1="112" y1="130" x2="112" y2="170"/><line class="mo-blu" x1="162" y1="170" x2="112" y2="170"/><text class="lbl small b-t halo m" x="137" y="170" text-anchor="end"></text><path class="b-brace" d="M162.0,181.0 Q162.0,186.0 157.0,186.0 L142.0,186.0 Q137.0,186.0 137.0,191.0 Q137.0,186.0 132.0,186.0 L117.0,186.0 Q112.0,186.0 112.0,181.0"/><text class="lbl small b-t halo m" x="137" y="198" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="132.5" y1="202" x2="141.5" y2="202"/><text class="lbl small b-t halo m" x="137" y="214" text-anchor="middle"><tspan font-style="normal">2</tspan></text><line class="force" x1="162" y1="90" x2="214" y2="90" marker-end="url(#ah-force)"/><circle class="dot-force" cx="162" cy="90" r="3"/><text class="lbl m" x="218" y="85" text-anchor="start"><tspan>F</tspan></text><line class="ans" x1="112" y1="130" x2="112" y2="160" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="112" cy="130" r="2.6"/><text class="lbl ans-t halo m" x="107" y="158" text-anchor="end"><tspan>Mg</tspan></text><circle class="pivot-mk" cx="162.0" cy="170.0" r="6"/></svg></div>
+        <div class="figure small"><b class="q-plain">点 A のまわり</b><svg class="fig" viewBox="0 0 250 236" role="img" aria-label="点Aを中心とした図。FとN（作用線は辺AD）はAを通る。Mgの腕はL/2，fの腕はh"><rect class="hatch" x="10" y="170" width="230" height="8" fill="url(#hatch)"/><line class="ink" x1="10" y1="170" x2="240" y2="170"/><rect class="ball" x="62" y="90" width="100" height="80"/><text class="lbl small" x="57" y="87" text-anchor="end">B</text><text class="lbl small" x="166" y="105" text-anchor="start">A</text><text class="lbl small" x="57" y="166" text-anchor="end">C</text><text class="lbl small" x="167" y="166" text-anchor="start">D</text><line class="mo-brn" x1="112" y1="130" x2="112" y2="90"/><line class="mo-blu" x1="162" y1="90" x2="112" y2="90"/><text class="lbl small b-t halo m" x="137" y="90" text-anchor="end"></text><path class="b-brace" d="M162.0,87.0 Q162.0,82.0 157.0,82.0 L142.0,82.0 Q137.0,82.0 137.0,77.0 Q137.0,82.0 132.0,82.0 L117.0,82.0 Q112.0,82.0 112.0,87.0"/><text class="lbl small b-t halo m" x="137" y="62" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="132.5" y1="66" x2="141.5" y2="66"/><text class="lbl small b-t halo m" x="137" y="78" text-anchor="middle"><tspan font-style="normal">2</tspan></text><line class="mo-blu" x1="162" y1="90" x2="162" y2="170"/><text class="lbl small b-t halo m" x="162" y="130" text-anchor="end"></text><path class="b-brace" d="M165.0,90.0 Q170.0,90.0 170.0,95.0 L170.0,125.0 Q170.0,130.0 175.0,130.0 Q170.0,130.0 170.0,135.0 L170.0,165.0 Q170.0,170.0 165.0,170.0"/><text class="lbl small b-t halo m" x="178" y="135" text-anchor="start"><tspan>h</tspan></text><line class="ans" x1="112" y1="130" x2="112" y2="160" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="112" cy="130" r="2.6"/><text class="lbl ans-t halo m" x="107" y="158" text-anchor="end"><tspan>Mg</tspan></text><line class="ans" x1="161" y1="169" x2="130" y2="169" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="161" cy="169" r="2.6"/><text class="lbl ans-t halo m" x="144" y="163" text-anchor="middle"><tspan>f</tspan></text><circle class="pivot-mk" cx="162.0" cy="90.0" r="6"/></svg></div>
+        <div class="figure small"><b class="q-plain">点 B のまわり</b><svg class="fig" viewBox="0 0 250 236" role="img" aria-label="点Bを中心とした図。FはBを通る。Nの腕はL，Mgの腕はL/2，fの腕はh"><rect class="hatch" x="10" y="170" width="230" height="8" fill="url(#hatch)"/><line class="ink" x1="10" y1="170" x2="240" y2="170"/><rect class="ball" x="62" y="90" width="100" height="80"/><text class="lbl small" x="57" y="87" text-anchor="end">B</text><text class="lbl small" x="166" y="105" text-anchor="start">A</text><text class="lbl small" x="57" y="166" text-anchor="end">C</text><text class="lbl small" x="167" y="166" text-anchor="start">D</text><line class="mo-brn" x1="112" y1="130" x2="112" y2="90"/><line class="mo-blu" x1="62" y1="90" x2="162" y2="90"/><text class="lbl small b-t halo m" x="112" y="90" text-anchor="end"></text><path class="b-brace" d="M62.0,87.0 Q62.0,82.0 67.0,82.0 L82.0,82.0 Q87.0,82.0 87.0,77.0 Q87.0,82.0 92.0,82.0 L107.0,82.0 Q112.0,82.0 112.0,87.0"/><text class="lbl small b-t halo m" x="87" y="62" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="82.5" y1="66" x2="91.5" y2="66"/><text class="lbl small b-t halo m" x="87" y="78" text-anchor="middle"><tspan font-style="normal">2</tspan></text><line class="mo-brn" x1="162" y1="170" x2="162" y2="80"/><path class="b-brace" d="M62.0,56.0 Q62.0,51.0 67.0,51.0 L107.0,51.0 Q112.0,51.0 112.0,46.0 Q112.0,51.0 117.0,51.0 L157.0,51.0 Q162.0,51.0 162.0,56.0"/><text class="lbl small b-t halo m" x="112" y="40" text-anchor="middle"><tspan>L</tspan></text><line class="mo-blu" x1="62" y1="90" x2="62" y2="170"/><text class="lbl small b-t halo m" x="62" y="130" text-anchor="end"></text><path class="b-brace" d="M59.0,90.0 Q54.0,90.0 54.0,95.0 L54.0,125.0 Q54.0,130.0 49.0,130.0 Q54.0,130.0 54.0,135.0 L54.0,165.0 Q54.0,170.0 59.0,170.0"/><text class="lbl small b-t halo m" x="46" y="135" text-anchor="end"><tspan>h</tspan></text><line class="ans" x1="112" y1="130" x2="112" y2="160" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="112" cy="130" r="2.6"/><text class="lbl ans-t halo m" x="107" y="158" text-anchor="end"><tspan>Mg</tspan></text><line class="ans" x1="159" y1="170" x2="159" y2="126" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="159" cy="170" r="2.6"/><text class="lbl ans-t halo m" x="153" y="136" text-anchor="end"><tspan>N</tspan></text><line class="ans" x1="161" y1="169" x2="130" y2="169" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="161" cy="169" r="2.6"/><text class="lbl ans-t halo m" x="144" y="163" text-anchor="middle"><tspan>f</tspan></text><circle class="pivot-mk" cx="62.0" cy="90.0" r="6"/></svg></div>
+        <div class="figure small"><b class="q-plain">点 C のまわり</b><svg class="fig" viewBox="0 0 250 236" role="img" aria-label="点Cを中心とした図。f（作用線は床の線）はCを通る。Nの腕はL，Mgの腕はL/2，Fの腕はh"><rect class="hatch" x="10" y="170" width="230" height="8" fill="url(#hatch)"/><line class="ink" x1="10" y1="170" x2="240" y2="170"/><rect class="ball" x="62" y="90" width="100" height="80"/><text class="lbl small" x="57" y="87" text-anchor="end">B</text><text class="lbl small" x="166" y="105" text-anchor="start">A</text><text class="lbl small" x="57" y="166" text-anchor="end">C</text><text class="lbl small" x="167" y="166" text-anchor="start">D</text><line class="mo-brn" x1="112" y1="130" x2="112" y2="170"/><line class="mo-brn" x1="162" y1="176" x2="162" y2="80"/><line class="mo-blu" x1="62" y1="170" x2="162" y2="170"/><text class="lbl small b-t halo m" x="112" y="170" text-anchor="end"></text><path class="b-brace" d="M62.0,181.0 Q62.0,186.0 67.0,186.0 L82.0,186.0 Q87.0,186.0 87.0,191.0 Q87.0,186.0 92.0,186.0 L107.0,186.0 Q112.0,186.0 112.0,181.0"/><text class="lbl small b-t halo m" x="87" y="198" text-anchor="middle"><tspan>L</tspan></text><line class="ink-thin" x1="82.5" y1="202" x2="91.5" y2="202"/><text class="lbl small b-t halo m" x="87" y="214" text-anchor="middle"><tspan font-style="normal">2</tspan></text><path class="b-brace" d="M62.0,208.0 Q62.0,213.0 67.0,213.0 L107.0,213.0 Q112.0,213.0 112.0,218.0 Q112.0,213.0 117.0,213.0 L157.0,213.0 Q162.0,213.0 162.0,208.0"/><text class="lbl small b-t halo m" x="112" y="230" text-anchor="middle"><tspan>L</tspan></text><line class="mo-blu" x1="62" y1="170" x2="62" y2="90"/><text class="lbl small b-t halo m" x="62" y="130" text-anchor="end"></text><path class="b-brace" d="M59.0,170.0 Q54.0,170.0 54.0,165.0 L54.0,135.0 Q54.0,130.0 49.0,130.0 Q54.0,130.0 54.0,125.0 L54.0,95.0 Q54.0,90.0 59.0,90.0"/><text class="lbl small b-t halo m" x="46" y="135" text-anchor="end"><tspan>h</tspan></text><line class="force" x1="162" y1="90" x2="214" y2="90" marker-end="url(#ah-force)"/><circle class="dot-force" cx="162" cy="90" r="3"/><text class="lbl m" x="218" y="85" text-anchor="start"><tspan>F</tspan></text><line class="ans" x1="112" y1="130" x2="112" y2="160" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="112" cy="130" r="2.6"/><text class="lbl ans-t halo m" x="107" y="158" text-anchor="end"><tspan>Mg</tspan></text><line class="ans" x1="159" y1="170" x2="159" y2="126" marker-end="url(#ah-ans)"/><circle class="dot-ans" cx="159" cy="170" r="2.6"/><text class="lbl ans-t halo m" x="153" y="136" text-anchor="end"><tspan>N</tspan></text><circle class="pivot-mk" cx="62.0" cy="170.0" r="6"/></svg></div>
+      </div>
+      <p><b>点 D</b>　\(N\) と \(f\) は D を通るので 0。\(F\) の作用線（高さ \(h\) の水平線）までの腕は \(h\) で，直方体を右回りに倒そうとする。\(Mg\) の腕は \(\dfrac{L}{2}\) で，左回りにもとに戻そうとする。</p>
+      <div class="eqwrap">\[ \text{点 D：}\quad \ans{Mg \times \frac{L}{2} = F \times h} \]</div>
+      <p><b>点 A</b>　\(F\) と \(N\)（作用線は辺 AD）は A を通るので 0。\(Mg\) の腕は \(\dfrac{L}{2}\)（左回り），\(f\) の作用線（床の線）までの腕は \(h\)（右回り）。</p>
+      <div class="eqwrap">\[ \text{点 A：}\quad \ans{Mg \times \frac{L}{2} = f \times h} \]</div>
+      <p><b>点 B</b>　\(F\)（作用線は辺 BA）は B を通るので 0。\(N\) の腕は \(L\)（左回り），\(Mg\) の腕は \(\dfrac{L}{2}\)（右回り），\(f\) の腕は \(h\)（右回り）。</p>
+      <div class="eqwrap">\[ \text{点 B：}\quad \ans{N \times L = Mg \times \frac{L}{2} + f \times h} \]</div>
+      <p><b>点 C</b>　\(f\)（作用線は床の線）は C を通るので 0。\(N\) の腕は \(L\)（左回り），\(Mg\) の腕は \(\dfrac{L}{2}\)（右回り），\(F\) の腕は \(h\)（右回り）。</p>
+      <div class="eqwrap">\[ \text{点 C：}\quad \ans{N \times L = Mg \times \frac{L}{2} + F \times h} \]</div>
+      <p class="note" data-pose="b"><b>ポイント</b>　どの点を選んでも，①② と組み合わせると (2) の答え \(f = \dfrac{MgL}{2h}\) は同じになる。わからない力 \(N\) と \(f\) が両方通る D を選ぶのがいちばん簡単。</p>
+      <h4><span class="n">(2)</span>\(f\)</h4>
+      <p>③ より \(F = \dfrac{MgL}{2h}\)。② より \(f = F\) なので</p>
+      <div class="eqwrap">\[ f = \ans{\frac{MgL}{2h}} \]</div>
+      <h4><span class="n">(3)</span>滑らずに回転する条件</h4>
+      <p>滑らないためには，必要な摩擦力 \(f\) が最大摩擦力 \(\mu N\) 以下であればよい。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ f \leqq \mu N \qquad\Rightarrow\qquad \frac{MgL}{2h} \leqq \mu Mg \qquad\Rightarrow\qquad \ans{\mu \geqq \frac{L}{2h}} \]</div><div class="eq-narrow">\[ \begin{aligned} &f \leqq \mu N \\ \Rightarrow\ \frac{MgL}{2h} \leqq \mu Mg& \\ \Rightarrow\ \ans{\mu \geqq \frac{L}{2h}}& \end{aligned} \]</div></div>
+      <p class="note" data-pose="b"><b>ポイント</b>　\(\mu\) がこれより小さいと，C が浮く前に（\(F\) が \(\mu Mg\) に達した時点で）直方体は床をすべり出す。背が高い（\(h\) が大きい）ほど，小さい \(\mu\) でも倒れやすい。</p>
+    </div></details>
+    <div class="answer-grid eqs hide-ans">
+      <div><span class="label">(1) ①</span><span class="val">\(N = Mg\)</span></div>
+      <div><span class="label">(1) ②</span><span class="val">\(f = F\)</span></div>
+      <div><span class="label">(1) ③ 点（D）</span><span class="val">\(\dfrac{MgL}{2} = Fh\)</span></div>
+      <div><span class="label">(1) ③ 点（A）のとき</span><span class="val">\(\dfrac{MgL}{2} = fh\)</span></div>
+      <div><span class="label">(1) ③ 点（B）のとき</span><span class="val">\(NL = \dfrac{MgL}{2} + fh\)</span></div>
+      <div><span class="label">(1) ③ 点（C）のとき</span><span class="val">\(NL = \dfrac{MgL}{2} + Fh\)</span></div>
+    </div>
+    <div class="answer-grid hide-ans">
+      <div><span class="label">(2)</span><span class="val">\(f = \dfrac{MgL}{2h}\)</span></div>
+      <div><span class="label">(3)</span><span class="val">\(\mu \geqq \dfrac{L}{2h}\)</span></div>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+// 力のモーメントのアニメーション：方法1（力を分ける）・方法2（作用線を引く）
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (p, tag, attr = {}) => { const e = document.createElementNS(NS, tag); for (const k in attr) e.setAttribute(k, attr[k]); p.appendChild(e); return e; };
+  const cl = x => Math.max(0, Math.min(1, x));
+  const ease = x => { x = cl(x); return x * x * (3 - 2 * x); };
+  const prog = (t, a, b) => ease((t - a) / (b - a));
+  const TH = 35 * Math.PI / 180, C = Math.cos(TH), S = Math.sin(TH);
+  // 矢印（線＋三角の頭）。set(x1,y1,x2,y2) で更新
+  const arrow = (p, cls, head = 11) => {
+    const g = el(p, "g", { class: cls });
+    const ln = el(g, "line", {}), hd = el(g, "polygon", {});
+    return (x1, y1, x2, y2, op = 1) => {
+      const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+      g.setAttribute("opacity", L < 2 ? 0 : op);
+      if (L < 2) return;
+      const ux = dx / L, uy = dy / L, h = Math.min(head, L * .6), w = h * .45;
+      const bx = x2 - ux * h, by = y2 - uy * h;
+      ln.setAttribute("x1", x1); ln.setAttribute("y1", y1); ln.setAttribute("x2", bx); ln.setAttribute("y2", by);
+      hd.setAttribute("points", `${x2},${y2} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`);
+    };
+  };
+  const line = (p, cls) => { const e = el(p, "line", { class: cls }); return (x1, y1, x2, y2, op = 1) => { e.setAttribute("x1", x1); e.setAttribute("y1", y1); e.setAttribute("x2", x2); e.setAttribute("y2", y2); e.setAttribute("opacity", op); }; };
+  // 数式ラベル：parts = [["F"], ["sin", true], ["θ"]]（true は立体）
+  const label = (p, x, y, parts, attr = {}) => {
+    const t = el(p, "text", Object.assign({ x, y, class: "m mo-lbl" }, attr));
+    parts.forEach(([s, up, sub]) => { const sp = el(t, "tspan", up ? { "font-style": "normal" } : {}); if (sub) { sp.setAttribute("baseline-shift", "sub"); sp.setAttribute("font-size", "11"); } sp.textContent = s; });
+    return t;
+  };
+  const rod = (p, ox, y, x2) => {
+    el(p, "rect", { x: ox, y: y - 4, width: x2 - ox, height: 8, class: "mo-rod" });
+    el(p, "circle", { cx: ox, cy: y, r: 7, class: "mo-pivot" });
+    const d = 4.5;
+    el(p, "line", { x1: ox - d, y1: y - d, x2: ox + d, y2: y + d, class: "ink" });
+    el(p, "line", { x1: ox + d, y1: y - d, x2: ox - d, y2: y + d, class: "ink" });
+  };
+  const arcPath = (cx, cy, r, a1, a2) => { // 角度は数学の向き（反時計回り，y は上向き）
+    const p1 = [cx + r * Math.cos(a1), cy - r * Math.sin(a1)], p2 = [cx + r * Math.cos(a2), cy - r * Math.sin(a2)];
+    return `M${p1[0].toFixed(1)},${p1[1].toFixed(1)} A${r},${r} 0 0 ${a2 > a1 ? 0 : 1} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  };
+  const fade = (e, op) => e.setAttribute("opacity", op);
+
+  // ---------- 方法1 ----------
+  const anim1 = svg => {
+    const O = [30, 92], P = [220, 92], FL = 100, E = [P[0] + FL * C, P[1] + FL * S];
+    const X = [E[0], P[1]], Y = [P[0], E[1]];
+    el(svg, "line", { x1: P[0], y1: P[1], x2: 318, y2: P[1], class: "mo-ext" });
+    rod(svg, O[0], O[1], P[0] + 10);
+    label(svg, 252, P[1] + 15, [["θ"]], { "font-size": 13 });
+    el(svg, "path", { d: arcPath(P[0], P[1], 24, 0, -TH), class: "ink-thin", fill: "none" });
+    const armG = el(svg, "g", {});
+    const arm = arrow(armG, "mo-arm", 9), arm2 = arrow(armG, "mo-arm", 9);
+    const Lt = label(svg, (O[0] + P[0]) / 2, O[1] + 30, [["L"]], { "text-anchor": "middle" });
+    const dX = line(svg, "mo-dash"), dY = line(svg, "mo-dash");
+    const ra = el(svg, "path", { d: `M${P[0] - 9},${P[1]} v9 h9`, class: "mo-ra" });
+    const cX = arrow(svg, "mo-red"), cY = arrow(svg, "mo-red");
+    const tC = label(svg, X[0] - 2, X[1] - 10, [["F"], ["cos", true], ["θ"]], { "text-anchor": "middle" });
+    const tS = label(svg, Y[0] - 6, Y[1] + 4, [["F"], ["sin", true], ["θ"]], { "text-anchor": "end" });
+    const tN = el(svg, "text", { x: 322, y: 20, class: "jp mo-note", "text-anchor": "end" }); tN.textContent = "回転に関係しない";
+    const fF = arrow(svg, "mo-red");
+    el(svg, "circle", { cx: P[0], cy: P[1], r: 5, class: "mo-red-f" });
+    label(svg, E[0] - 4, E[1] + 22, [["F"]], { "text-anchor": "middle" });
+    return t => {
+      fF(P[0], P[1], E[0], E[1], 1 - .7 * prog(t, 2500, 3000));
+      const a = prog(t, 700, 1500);
+      dX(E[0], E[1], E[0], E[1] - (E[1] - X[1]) * a, a ? 1 : 0);
+      dY(E[0], E[1], E[0] - (E[0] - Y[0]) * a, E[1], a ? 1 : 0);
+      const b = prog(t, 1500, 2500), f = 1 - .75 * prog(t, 3000, 3600);
+      cX(P[0], P[1], P[0] + (X[0] - P[0]) * b, P[1], f);
+      cY(P[0], P[1], P[0], P[1] + (Y[1] - P[1]) * b);
+      fade(tC, b * f); fade(tS, b); fade(ra, b);
+      fade(tN, prog(t, 3000, 3600) * (1 - prog(t, 4300, 4700)));
+      tN.setAttribute("x", 322); tN.setAttribute("y", X[1] - 26);
+      const c = prog(t, 4300, 5300), mx = (O[0] + P[0]) / 2, ay = O[1] + 14;
+      arm(mx, ay, mx - (mx - O[0]) * c, ay, c ? 1 : 0); arm2(mx, ay, mx + (P[0] - mx) * c, ay, c ? 1 : 0);
+      Lt.setAttribute("class", "m mo-lbl" + (c > .99 ? " mo-hl" : ""));
+    };
+  };
+
+  // ---------- 方法2 ----------
+  const anim2 = svg => {
+    const O = [30, 130], P = [220, 130], FL = 100, d = [C, S], E = [P[0] + FL * C, P[1] + FL * S];
+    const tH = -(P[0] - O[0]) * C, H = [P[0] + tH * d[0], P[1] + tH * d[1]];
+    const back = tH - 30, fwd = FL + 28;
+    el(svg, "line", { x1: P[0], y1: P[1], x2: 318, y2: P[1], class: "mo-ext" });
+    const tri = el(svg, "polygon", { points: `${O} ${P} ${H}`, class: "mo-tri" });
+    const act = line(svg, "mo-brn");
+    rod(svg, O[0], O[1], P[0] + 10);
+    label(svg, (O[0] + P[0]) / 2 + 20, O[1] + 24, [["L"]], { "text-anchor": "middle" });
+    label(svg, 252, P[1] + 15, [["θ"]], { "font-size": 13 });
+    el(svg, "path", { d: arcPath(P[0], P[1], 24, 0, -TH), class: "ink-thin", fill: "none" });
+    const th2 = el(svg, "g", {});
+    el(th2, "path", { d: arcPath(P[0], P[1], 26, Math.PI - TH, Math.PI), class: "mo-hl-l", fill: "none" });
+    label(th2, P[0] - 44, P[1] - 7, [["θ"]], { "font-size": 13, class: "m mo-lbl mo-hl" });
+    const perp = line(svg, "mo-blu");
+    const u = 8, n = [-d[0], -d[1]], q = [O[0] - H[0], O[1] - H[1]], ql = Math.hypot(...q), qn = [q[0] / ql, q[1] / ql];
+    const ra = el(svg, "path", { d: `M${H[0] + n[0] * -u},${H[1] + n[1] * -u} l${qn[0] * u},${qn[1] * u} l${n[0] * u},${n[1] * u}`, class: "mo-ra" });
+    const ang = Math.atan2(H[1] - O[1], H[0] - O[0]) * 180 / Math.PI, M = [(O[0] + H[0]) / 2, (O[1] + H[1]) / 2];
+    const tL = label(svg, M[0] - 12, M[1], [["L"], ["sin", true], ["θ"]], { "text-anchor": "middle", transform: `rotate(${ang.toFixed(1)} ${M[0] - 12} ${M[1]})` });
+    const tA = el(svg, "text", { x: M[0] + 8, y: M[1] + 18, class: "jp mo-note2", transform: `rotate(${ang.toFixed(1)} ${M[0] + 8} ${M[1] + 18})`, "text-anchor": "middle" }); tA.textContent = "うで";
+    const fG = el(svg, "g", {});
+    const fF = arrow(fG, "mo-red");
+    el(fG, "circle", { cx: P[0], cy: P[1], r: 5, class: "mo-red-f" });
+    label(fG, E[0] - 4, E[1] + 22, [["F"]], { "text-anchor": "middle" });
+    fF(P[0], P[1], E[0], E[1]);
+    const sG = el(svg, "g", {});
+    const fS = arrow(sG, "mo-red");
+    const sD = el(sG, "circle", { r: 5, class: "mo-red-f" });
+    const sT = label(sG, 0, 0, [["F"]], { "text-anchor": "start" });
+    return t => {
+      fade(fG, 1 - .7 * prog(t, 3600, 4100));
+      const k = prog(t, 3700, 4900), A = [P[0] + (H[0] - P[0]) * k, P[1] + (H[1] - P[1]) * k];
+      fade(sG, t >= 3600 ? 1 : 0);
+      fS(A[0], A[1], A[0] + FL * C, A[1] + FL * S);
+      sD.setAttribute("cx", A[0]); sD.setAttribute("cy", A[1]);
+      sT.setAttribute("x", A[0] + FL * C + 6); sT.setAttribute("y", A[1] + FL * S - 6);
+      const a = prog(t, 700, 2000), s1 = FL + (fwd - FL) * a, s0 = back * a;
+      act(P[0] + s0 * d[0], P[1] + s0 * d[1], P[0] + s1 * d[0], P[1] + s1 * d[1], a ? 1 : 0);
+      const b = prog(t, 2300, 3300);
+      perp(O[0], O[1], O[0] + (H[0] - O[0]) * b, O[1] + (H[1] - O[1]) * b, b ? 1 : 0);
+      fade(ra, prog(t, 3200, 3500));
+      const c = prog(t, 5200, 5800); fade(tri, c); fade(th2, c);
+      const e = prog(t, 6000, 6600); fade(tL, e); fade(tA, e);
+    };
+  };
+
+  const setup = (id, build, DUR) => {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const draw = build(box.querySelector(".anim-panel svg"));
+    const steps = [...box.querySelectorAll(".mo-steps li")];
+    const HOLD = 3000, btn = box.querySelector('[data-act="play"]');
+    let t0 = null, elapsed = 0, playing = false, raf = 0;
+    const render = () => { const t = Math.min(elapsed, DUR); draw(t); steps.forEach(li => li.classList.toggle("on", t >= +li.dataset.at)); };
+    const loop = now => {
+      if (t0 === null) t0 = now - elapsed;
+      elapsed = now - t0;
+      if (elapsed > DUR + HOLD) { t0 = now; elapsed = 0; }
+      render();
+      if (playing) raf = requestAnimationFrame(loop);
+    };
+    const play = () => { if (playing) return; playing = true; t0 = null; btn.dataset.state = "playing"; btn.setAttribute("aria-label", "一時停止"); raf = requestAnimationFrame(loop); };
+    const pause = () => { playing = false; cancelAnimationFrame(raf); btn.dataset.state = "paused"; btn.setAttribute("aria-label", "再生"); };
+    btn.addEventListener("click", () => playing ? pause() : play());
+    box.querySelector('[data-act="reset"]').addEventListener("click", () => { elapsed = 0; t0 = null; render(); if (!playing) play(); });
+    elapsed = DUR; render(); pause();          // 最初は完成形を見せておく
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && "IntersectionObserver" in window) {
+      let started = false;
+      new IntersectionObserver(es => { if (!started && es[0].isIntersecting) { started = true; elapsed = 0; render(); play(); } }, { threshold: .5 }).observe(box);
+    }
+  };
+  setup("mo-anim1", anim1, 6000);
+  setup("mo-anim2", anim2, 7400);
+})();
+</script>
+</body>
+</html>
