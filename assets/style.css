@@ -880,3 +880,49 @@ svg.fig .vh-k { fill: #333; }
 .dir-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
 .dir-btns .btn { min-width: 74px; font-family: var(--serif), serif; }
 .dir-btns .btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* 10 回転運動の基礎 */
+svg.fig .ball.red { fill: #ff7c80; }
+svg.fig .rad-g { stroke: #a9d18e; stroke-width: 1.8; }
+svg.fig .omega-arc { stroke: #1f6fd1; stroke-width: 3; fill: none; }
+svg.fig .vel-t { fill: #00a0e0; }
+svg.fig .disk { stroke-width: 2.2; }
+svg.fig .rod { stroke-width: 2.4; }
+/* パワーポイントを再現したアニメーション（pptx-animation.md）の文字 */
+svg.slide { width: 100%; height: auto; display: block; background: #fff; }
+svg.slide text.sm { font-family: var(--math); font-style: italic; }
+svg.slide text.sm tspan.up { font-family: var(--serif); font-style: normal; }
+svg.slide text.sj { font-family: var(--font); font-weight: 700; }
+.omega-anim.wide { max-width: none; }
+/* アニメーションの進み具合に合わせてプリントに書き込む（data-write="キー:段階"。10 回転運動の基礎） */
+.hide-ans .val.has-write { filter: none; }
+.has-write [data-write]:not(.written) { filter: blur(7px); }   /* 書き込まれる前は，ほかの答えと同じスモーク */
+svg [data-write]:not(.written) { visibility: hidden; }
+body.ans-all [data-write], .val.shown [data-write] { visibility: visible; filter: none; }
+span[data-write], [data-write].katex { display: inline-block; }
+span[data-write].written { animation: pen-write 1s .5s ease-out both; }
+svg [data-write].written { animation: pen-fade .7s .5s ease-out both; }
+@keyframes pen-write { from { clip-path: inset(-30% 100% -30% -5%); } to { clip-path: inset(-30% -5% -30% -5%); } }
+@keyframes pen-fade { from { opacity: 0; } to { opacity: 1; } }
+.lesson-lead { margin: 4px 0 10px; color: var(--muted, #666); font-size: .92rem; }
+.print-part { margin: 6px 0 22px; }
+/* スライドを再現した解説アニメーション（.slide-anim）：枠で囲まず，題名の下に太い線。再生ボタンは題名のすぐ右（先生の指示，2026-12-09） */
+.omega-anim.slide-anim { border: none; border-radius: 0; background: none; padding: 0; margin: 22px 0 12px; }
+.omega-anim.slide-anim .anim-head { justify-content: flex-start; gap: 6px 18px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 5px solid var(--line); font-size: 1rem; }
+.omega-anim.slide-anim .anim-panel { padding: 0; border-radius: 0; background: none; margin-bottom: 4px; }
+@media (max-width: 560px) { .omega-anim.slide-anim .anim-head { flex-wrap: wrap; } .omega-anim.slide-anim .anim-head > b { flex: 1 1 100%; } }
+svg.slide text.sjn { font-family: var(--font); font-weight: 400; }
+
+/* ===== 単元の概要（ここを読むとわかること・キーワード）：主題のすぐ下 ===== */
+.hero .overview { margin: 10px 0 0; display: flex; align-items: center; gap: 14px; color: var(--ink); }
+.hero .overview .ov-chara { height: 76px; width: auto; flex: none; align-self: center; }   /* 解説アニメーションのキャラクター（PC 1000px で高さ約 76px）と同じくらい */
+.hero .overview .ov-body { min-width: 0; }
+.hero .overview .ov-title { margin: 0 0 4px; font-weight: 700; color: var(--ink); font-size: .95rem; }
+.hero .overview .ov-q { margin: 0 0 8px; padding: 0; list-style: none; }
+.hero .overview .ov-q li { position: relative; padding-left: 1.1em; margin: 2px 0; line-height: 1.7; }
+.hero .overview .ov-q li::before { content: "・"; position: absolute; left: 0; }
+.hero .overview .ov-kw { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--ink); font-size: .92rem; }
+.hero .overview .ov-kw-h { font-weight: 700; margin-right: 2px; }
+.hero .overview .ov-kw-h::after { content: "："; }
+.hero .overview .kw { padding: 1px 10px; border-radius: 999px; border: 1px solid var(--line, #ddd); }
+@media (max-width: 560px) { .hero .overview { gap: 10px; } .hero .overview .ov-chara { height: 42px; } }

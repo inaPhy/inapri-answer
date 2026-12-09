@@ -6,10 +6,10 @@
 <title>09 剛体のつりあい 解答解説</title>
 <meta name="description" content="イナプリ 応用物理09「剛体のつりあい」の例題・練習問題の解答解説">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=fd4cc507">
+<link rel="stylesheet" href="../assets/style.css?v=53220754">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script defer src="../assets/main.js?v=582c0b68"></script>
+<script defer src="../assets/main.js?v=95b3abd2"></script>
 </head>
 <body class="guide">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -68,7 +68,7 @@
     <h3 class="mo-h">方法1：力を棒に垂直な向きに分けて，腕の長さをかける</h3>
     <div class="omega-anim mo-anim" id="mo-anim1">
       <div class="anim-head"><b>アニメーション：力を分ける</b>
-        <span class="anim-ctrl"><button class="btn primary anim-btn" type="button" data-act="play" data-state="playing" aria-label="一時停止" title="一時停止／再生"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button></span></div>
+        <span class="anim-ctrl"><button class="btn primary anim-btn" type="button" data-act="play" data-state="paused" aria-label="再生" title="一時停止／再生"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button></span></div>
       <div class="anim-panel"><svg class="fig" viewBox="0 22 330 200" role="img" aria-label="回転軸から長さLの棒の端に，棒と角θをなす力Fがはたらく。Fを棒に垂直な分力F sinθと棒に沿った分力F cosθに分ける。棒に沿った分力は回転に関係しないので，F sinθに腕の長さLをかける"></svg></div>
       <ol class="mo-steps">
         <li data-at="0">棒の端に，棒と角 \(\theta\) をなす力 \(F\) がはたらいている。</li>
@@ -87,7 +87,7 @@
     <h3 class="mo-h">方法2：作用線を引いて腕の長さを出し，力をかける</h3>
     <div class="omega-anim mo-anim" id="mo-anim2">
       <div class="anim-head"><b>アニメーション：作用線を引く</b>
-        <span class="anim-ctrl"><button class="btn primary anim-btn" type="button" data-act="play" data-state="playing" aria-label="一時停止" title="一時停止／再生"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button></span></div>
+        <span class="anim-ctrl"><button class="btn primary anim-btn" type="button" data-act="play" data-state="paused" aria-label="再生" title="一時停止／再生"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button></span></div>
       <div class="anim-panel"><svg class="fig" viewBox="0 15 330 200" role="img" aria-label="力Fの矢印をまっすぐ延ばした作用線を引き，回転軸から作用線へ垂線を下ろす。力Fを作用線に沿って垂線との交点までずらす。垂線の長さが腕の長さで，直角三角形からL sinθになる。Fに腕の長さL sinθをかける"></svg></div>
       <ol class="mo-steps">
         <li data-at="0">方法1と同じ力 \(F\)。</li>
@@ -512,16 +512,12 @@
       render();
       if (playing) raf = requestAnimationFrame(loop);
     };
-    const play = () => { if (playing) return; playing = true; t0 = null; btn.dataset.state = "playing"; btn.setAttribute("aria-label", "一時停止"); raf = requestAnimationFrame(loop); };
+    const play = () => { if (playing) return; playing = true; if (elapsed >= DUR) elapsed = 0; t0 = null; btn.dataset.state = "playing"; btn.setAttribute("aria-label", "一時停止"); raf = requestAnimationFrame(loop); };
     const pause = () => { playing = false; cancelAnimationFrame(raf); btn.dataset.state = "paused"; btn.setAttribute("aria-label", "再生"); };
     btn.addEventListener("click", () => playing ? pause() : play());
     box.querySelector('[data-act="reset"]').addEventListener("click", () => { elapsed = 0; t0 = null; render(); if (!playing) play(); });
     elapsed = DUR; render(); pause();          // 最初は完成形を見せておく
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce && "IntersectionObserver" in window) {
-      let started = false;
-      new IntersectionObserver(es => { if (!started && es[0].isIntersecting) { started = true; elapsed = 0; render(); play(); } }, { threshold: .5 }).observe(box);
-    }
   };
   setup("mo-anim1", anim1, 6000);
   setup("mo-anim2", anim2, 7400);

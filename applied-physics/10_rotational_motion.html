@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 回転運動の基礎 解答解説</title>
+<meta name="description" content="イナプリ 応用物理10「回転運動の基礎」の例題・練習問題の解答解説">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css?v=ef51ed6a">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/anim-player.js?v=e5d9c174"></script>
+<script defer src="../assets/main.js?v=95b3abd2"></script>
+</head>
+<body class="guide">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-ink" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-gray" d="M0,0.5 L10,5 L0,9.5 z"/></marker>
+<marker id="ah-ans" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-ans" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-axis" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-force" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-force" d="M1.5,1.2 L8.6,5 L1.5,8.8"/></marker>
+<marker id="ah-vel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-vel" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-volt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-volt" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-red" d="M0,1 L10,5 L0,9 z"/></marker>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><rect class="dots-bg" width="4" height="4"/><circle class="dots-st" cx="1" cy="1" r=".5"/><circle class="dots-st" cx="3" cy="3" r=".5"/></pattern>
+<pattern id="dots-g" width="3" height="3" patternUnits="userSpaceOnUse"><rect class="dotsg-bg" width="3" height="3"/><circle class="dotsg-st" cx="1" cy="1" r=".45"/></pattern>
+<pattern id="dots-d" width="2" height="2" patternUnits="userSpaceOnUse"><rect class="dotsg-bg" width="2" height="2"/><circle class="dotsd-st" cx="1" cy="1" r=".6"/></pattern>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect class="hatch-bg" width="7" height="7"/><rect class="hatch-st" width="3" height="7"/></pattern>
+</defs>
+</svg>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="dot"></span><span class="brand-sub">応用物理 </span>解答解説 <small>イナプリ 10</small></a>
+    <div class="tools">
+      <button class="btn" id="show-answers" type="button" aria-pressed="false">答えをすべて表示</button>
+      <button class="btn primary" id="toggle-all" type="button">解説をすべて開く</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="目次">
+    <a class="toc-back" href="../index.html">← 一覧に戻る</a>
+    <div class="toc-title">10 回転運動の基礎</div>
+    <ol>
+      <li><a href="#omega">角速度・角加速度</a></li>
+      <li><a href="#ex1">例題①</a></li>
+      <li><a href="#eom">回転の運動方程式</a></li>
+      <li><a href="#ex2">例題②</a></li>
+      <li><a href="#ex3">例題③</a></li>
+      <li><a href="#pr1">練習問題①</a></li>
+      <li><a href="#pr2">練習問題②</a></li>
+      <li><a href="#pr3">練習問題③</a></li>
+      <li><a href="#corr">直線と回転の対応</a></li>
+    </ol>
+  </nav>
+
+<main>
+  <section class="hero">
+    <div class="kicker">イナプリ 応用物理 10</div>
+    <h1>回転運動の基礎</h1>
+    <div class="overview">
+      <img class="ov-chara" src="../assets/chara/b.png" alt="" aria-hidden="true">
+      <div class="ov-body">
+      <p class="ov-title">こんなことが学べる</p>
+      <ul class="ov-q">
+        <li>そもそも回転の度合いってなに？どう表すの？</li>
+        <li>回転運動でも運動方程式を立てられるの？</li>
+      </ul>
+      <p class="ov-kw"><span class="ov-kw-h">キーワード</span><span class="kw">回転運動</span><span class="kw">角速度</span><span class="kw">角加速度</span><span class="kw">慣性モーメント</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 角速度・角加速度 ================= -->
+  <section class="card" id="omega">
+    <h2 class="bullet-h">角速度 \(\omega\)・角加速度 \(\alpha\)</h2>
+    <div class="omega-anim wide slide-anim" id="anim-w">
+    <div class="anim-head"><b>角速度の解説</b><span class="anim-ctrl"><span class="anim-count">0 / 0</span><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button><button class="btn anim-btn" type="button" data-act="prev" aria-label="戻る" title="戻る（←キー・右へスワイプ）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2 5 8l5.8 5.8 1.5-1.5L7.9 8l4.4-4.3z"/></svg></button><button class="btn primary anim-btn" type="button" data-act="play" data-state="paused" aria-label="再生" title="自動で再生／一時停止"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="next" aria-label="進む" title="進む（→キー・クリック・左へスワイプ）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.2 11 8l-5.8 5.8-1.5-1.5L8.1 8 3.7 3.7z"/></svg></button></span></div>
+    <div class="anim-panel"><svg class="slide" viewBox="0 45 1320 675" role="img" aria-label="回転軸のまわりの赤い小球と青い小球を同時に1回転させ，棒でつないで回す。角度θだけ回る図と，角速度ω＝Δθ/Δt＝dθ/dt の式。">
+<circle cx="337.5" cy="360.0" r="226.8" fill="none" stroke="#969696" stroke-width="1.3" stroke-dasharray="8 6" />
+<g id="w-small"><circle cx="337.5" cy="360.0" r="90.7" fill="none" stroke="#969696" stroke-width="1.3" stroke-dasharray="8 6" /></g>
+<line x1="337.5" y1="662.4" x2="337.5" y2="66.7" stroke="#333" stroke-width="1.3" /><polygon fill="#333" points="337.5,57.7 342.5,69.7 337.5,65.7 332.5,69.7"/><line x1="35.2" y1="360.0" x2="630.9" y2="360.0" stroke="#333" stroke-width="1.3" /><polygon fill="#333" points="639.9,360.0 627.9,365.0 631.9,360.0 627.9,355.0"/>
+<g id="w-rod"><line x1="337.5" y1="360" x2="564.3" y2="360" stroke="#000" stroke-width="4"/></g>
+<g id="w-red"><circle cx="564.3" cy="360.0" r="22.6" fill="#ff0000" stroke="none" stroke-width="1.3" fill-opacity=".73"/></g>
+<g id="w-blue"><circle cx="428.2" cy="360.0" r="22.6" fill="#0000ff" stroke="none" stroke-width="1.3" fill-opacity=".73"/></g>
+<circle cx="337.5" cy="360.0" r="7.6" fill="#333" stroke="none" stroke-width="1.3" />
+<g id="w-right"><circle cx="984.0" cy="360.0" r="226.8" fill="none" stroke="#969696" stroke-width="1.3" stroke-dasharray="8 6" /><line x1="984.0" y1="360.0" x2="1161.4" y2="258.9" stroke="#92d050" stroke-width="1.6" /><line x1="984.0" y1="360.0" x2="1090.8" y2="186.0" stroke="#92d050" stroke-width="1.6" /><circle cx="1102.5" cy="166.7" r="22.6" fill="#ff0000" stroke="none" stroke-width="1.3" fill-opacity=".73"/><circle cx="1181.0" cy="247.7" r="22.6" fill="none" stroke="#ff0000" stroke-width="1.2" stroke-dasharray="3 3" /><path d="M1083.8,303.9 A117.0,117.0 0 0 0 1043.3,262.1" fill="none" stroke="#000" stroke-width="1.4"/><path d="M1088.1,301.4 A122.0,122.0 0 0 0 1045.9,257.8" fill="none" stroke="#000" stroke-width="1.4"/><text class="sm" x="1100" y="280" font-size="60" text-anchor="middle" ><tspan>θ</tspan></text><circle cx="984.0" cy="360.0" r="15.1" fill="#fff" stroke="#333" stroke-width="2" /><circle cx="984.0" cy="360.0" r="7.6" fill="#333" stroke="none" stroke-width="1.3" /></g>
+<g id="w-warc"><path d="M1077.8,304.5 A111.5,111.5 0 0 0 961.7,252.3" fill="none" stroke="#0070c0" stroke-width="4.0"/><polygon fill="#0070c0" points="947.7,255.9 962.7,241.8 967.6,261.0"/></g>
+<g id="w-wlab"><text class="sj" x="933" y="160" font-size="44" text-anchor="middle">角速度</text><text class="sm" x="933" y="236" font-size="70" text-anchor="middle" ><tspan>ω</tspan></text></g>
+<g id="w-box"><rect x="776.1" y="465.8" width="412.0" height="230.6" rx="22" fill="#ffffcc" fill-opacity=".7"/><text class="sj" x="868" y="532" font-size="44" text-anchor="middle">角速度</text><text class="sm" x="985" y="610" font-size="64" text-anchor="end" ><tspan>ω</tspan><tspan font-style="normal" class="up"> =</tspan></text><g id="w-dD"><text class="sm" x="1086" y="568.8" font-size="62" text-anchor="middle" ><tspan font-style="normal" class="up">Δ</tspan><tspan>θ</tspan></text><line x1="1021.8" y1="586.8" x2="1150.2" y2="586.8" stroke="var(--ink)" stroke-width="4.8" /><text class="sm" x="1086" y="645.6999999999999" font-size="62" text-anchor="middle" ><tspan font-style="normal" class="up">Δ</tspan><tspan>t</tspan></text></g></g>
+<g id="w-dd"><rect x="1012" y="492" width="146" height="196" fill="#ffffdb"/><text class="sm" x="1086" y="568.8" font-size="62" text-anchor="middle" ><tspan>d</tspan><tspan>θ</tspan></text><line x1="1021.8" y1="586.8" x2="1150.2" y2="586.8" stroke="var(--ink)" stroke-width="4.8" /><text class="sm" x="1086" y="645.6999999999999" font-size="62" text-anchor="middle" ><tspan>d</tspan><tspan>t</tspan></text></g>
+<g id="chara-wFx"><image id="chara-w" href="../assets/chara/c.png" width="80" height="150" preserveAspectRatio="none"/></g>
+    </svg></div>
+    <div class="anim-narr below">
+      <div class="note narr-bubble" aria-live="polite">
+        <div class="narr-say" data-step="0" data-pose="c"><b>角速度</b>について考えていきましょう。<br>› ボタン（→キー・図のクリック・スワイプでも進みます）で，1つずつ進めてください。</div>
+        <div class="narr-say" data-step="1" data-pose="b">回転軸のまわりに，赤い小球と，その内側に青い小球を置きました。</div>
+        <div class="narr-say" data-step="2" data-pose="b">どちらの小球の方が速く回っていますか？</div>
+        <div class="narr-say" data-step="3" data-pose="b">小球をいったん止めて，回転軸から小球までを棒でつないでみます。</div>
+        <div class="narr-say" data-step="4" data-pose="b">速さに注目すると，確かに赤い小球が速いです。<br>回っている角度に注目するとどうでしょう？<br>これだと同じですよね。<br>棒の上のどの点も，同じ時間に同じ角度だけ回っています。<br>この回る度合いを<b>角速度</b>といいます。</div>
+        <div class="narr-say" data-step="5" data-pose="b">小球が角度 \(\theta\) だけ回ったところです。<br>角度の単位は rad（ラジアン）です。</div>
+        <div class="narr-say" data-step="6" data-pose="b">1秒間に何 rad 回るか，それが角速度 \(\omega\)（オメガ）です。<br>単位は rad/s です。</div>
+        <div class="narr-say" data-step="7" data-pose="b">例えば，この回転は，2秒で1回転するので，1秒で180°まわる。<br>つまり，1秒で \(\pi\) まわる。<br>式にすると \(\omega = \dfrac{2\pi}{2}\) だね。</div>
+        <div class="narr-say" data-step="8" data-pose="b">式で書くと，回った角度 \(\Delta\theta\) を，かかった時間 \(\Delta t\) で割ったものになりますね。</div>
+        <div class="narr-say" data-step="9" data-pose="b">\(\Delta t\) を限りなく短くすると，微分の形で \(\omega = \dfrac{d\theta}{dt}\) とも書けますね。<br>角速度は，角度を時間で微分したものです。</div>
+        <div class="narr-say" data-step="10" data-pose="e">ここの解説は終わり<br>次に進んでね</div>
+      </div>
+    </div>
+  </div>
+<script>(window.ROT_ANIMS = window.ROT_ANIMS || []).push({"key": "w", "tracks": [{"el": "w-blue", "fx": "fade", "at": 0, "dur": 500, "t0": 0}, {"el": "w-small", "fx": "fade", "at": 0, "dur": 500, "t0": 0}, {"el": "w-red", "fx": "spin", "deg": -360, "cx": 337.5, "cy": 360.0, "at": 0, "dur": 2000, "repeat": true, "t0": 1400}, {"el": "w-blue", "fx": "spin", "deg": -360, "cx": 337.5, "cy": 360.0, "at": 0, "dur": 2000, "repeat": true, "t0": 1400}, {"el": "w-red", "fx": "settle", "at": 0, "dur": 2000, "t0": 4200}, {"el": "w-blue", "fx": "settle", "at": 0, "dur": 2000, "t0": 4200}, {"el": "w-rod", "fx": "wipe", "dir": "left", "at": 2000, "dur": 1500, "t0": 6200}, {"el": "w-rod", "fx": "spin", "deg": -360, "cx": 337.5, "cy": 360.0, "at": 0, "dur": 2000, "repeat": true, "t0": 8500}, {"el": "w-red", "fx": "spin", "deg": -360, "cx": 337.5, "cy": 360.0, "at": 0, "dur": 2000, "repeat": true, "t0": 8500}, {"el": "w-blue", "fx": "spin", "deg": -360, "cx": 337.5, "cy": 360.0, "at": 0, "dur": 2000, "repeat": true, "t0": 8500}, {"el": "w-right", "fx": "fade", "at": 0, "dur": 500, "t0": 11300}, {"el": "w-warc", "fx": "wipe", "dir": "right", "at": 0, "dur": 500, "t0": 12700}, {"el": "w-wlab", "fx": "appear", "at": 500, "t0": 13200, "dur": 0}, {"el": "w-box", "fx": "appear", "at": 0, "t0": 15500, "dur": 0}, {"el": "w-dd", "fx": "fade", "at": 0, "dur": 500, "t0": 16900}], "dur": 19100, "chara": [{"pose": "c", "flip": false, "x": 24, "y": 58, "w": 80.2, "idle": "sway"}, {"pose": "b", "flip": true, "x": 587.2, "y": 364.5, "w": 91.5}, {"pose": "b", "flip": true, "x": 587.2, "y": 364.5, "w": 91.5}, {"pose": "b", "flip": true, "x": 587.2, "y": 364.5, "w": 91.5}, {"pose": "b", "flip": true, "x": 587.2, "y": 364.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 824.2, "y": 262.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 824.2, "y": 262.5, "w": 91.5}, {"pose": "b", "flip": true, "x": 599.2, "y": 244.5, "w": 91.5}, {"pose": "a", "flip": false, "x": 689.2, "y": 521.0, "w": 98.2}, {"pose": "a", "flip": false, "x": 689.2, "y": 521.0, "w": 98.2}, {"pose": "e", "flip": false, "x": 40, "y": 530, "w": 97.5, "idle": "sway2"}], "starts": [0, 1400, 4200, 8500, 11300, 12700, 14100, 15500, 16900, 18300], "speak": [600, 0, 0, 0, 600, 0, 600, 600, 0, 600], "steps": [{"start": 0, "end": 600}, {"start": 1400, "end": 3400}, {"start": 4200, "end": 7700}, {"start": 8500, "end": 10500}, {"start": 11300, "end": 11900}, {"start": 12700, "end": 13300}, {"start": 14100, "end": 14700}, {"start": 15500, "end": 16100}, {"start": 16900, "end": 17500}, {"start": 18300, "end": 18900}], "chH": 150});</script>
+    <div class="print-part">
+      <p class="bullet-h" style="font-size:1rem">角速度 \(\omega\)　⇒ 1秒間で何 rad（ラジアン）回るのか</p>
+      <div class="eq-blank hide-ans"><span class="eq-q">\(\omega =\)</span><span class="val fill"><span data-write="w:9">\(\dfrac{d\theta}{dt}\)</span></span></div>
+    </div>
+    <div class="omega-anim wide slide-anim" id="anim-a">
+    <div class="anim-head"><b>角加速度の解説</b><span class="anim-ctrl"><span class="anim-count">0 / 0</span><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button><button class="btn anim-btn" type="button" data-act="prev" aria-label="戻る" title="戻る（←キー・右へスワイプ）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2 5 8l5.8 5.8 1.5-1.5L7.9 8l4.4-4.3z"/></svg></button><button class="btn primary anim-btn" type="button" data-act="play" data-state="paused" aria-label="再生" title="自動で再生／一時停止"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="next" aria-label="進む" title="進む（→キー・クリック・左へスワイプ）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.2 11 8l-5.8 5.8-1.5-1.5L8.1 8 3.7 3.7z"/></svg></button></span></div>
+    <div class="anim-panel"><svg class="slide" viewBox="0 45 1380 675" role="img" aria-label="赤い小球がだんだん速く回ってから止まる。角速度がω1からω2に変わる図と，角加速度α＝dω/dt＝d²θ/dt² の式">
+<circle cx="337.5" cy="360.0" r="226.8" fill="none" stroke="#969696" stroke-width="1.3" stroke-dasharray="8 6" />
+<line x1="337.5" y1="662.4" x2="337.5" y2="66.7" stroke="#333" stroke-width="1.3" /><polygon fill="#333" points="337.5,57.7 342.5,69.7 337.5,65.7 332.5,69.7"/><line x1="35.2" y1="360.0" x2="630.9" y2="360.0" stroke="#333" stroke-width="1.3" /><polygon fill="#333" points="639.9,360.0 627.9,365.0 631.9,360.0 627.9,355.0"/>
+<g id="a-red"><circle cx="564.3" cy="360.0" r="22.6" fill="#ff0000" stroke="none" stroke-width="1.3" fill-opacity=".73"/></g>
+<circle cx="337.5" cy="360.0" r="7.6" fill="#333" stroke="none" stroke-width="1.3" />
+<g id="a-right"><circle cx="984.0" cy="360.0" r="226.8" fill="none" stroke="#969696" stroke-width="1.3" stroke-dasharray="8 6" /><line x1="984.0" y1="360.0" x2="1161.4" y2="258.9" stroke="#92d050" stroke-width="1.6" /><line x1="984.0" y1="360.0" x2="1090.8" y2="186.0" stroke="#92d050" stroke-width="1.6" /><circle cx="1102.5" cy="166.7" r="22.6" fill="#ff0000" stroke="none" stroke-width="1.3" fill-opacity=".73"/><circle cx="1181.0" cy="247.7" r="22.6" fill="none" stroke="#ff0000" stroke-width="1.2" stroke-dasharray="3 3" /><circle cx="984.0" cy="360.0" r="15.1" fill="#fff" stroke="#333" stroke-width="2" /><circle cx="984.0" cy="360.0" r="7.6" fill="#333" stroke="none" stroke-width="1.3" /></g>
+<g id="a-w1"><path d="M1135.8,276.7 A175.7,175.7 0 0 0 1035.5,194.5" fill="none" stroke="#0070c0" stroke-width="4.0"/><polygon fill="#0070c0" points="1021.7,190.7 1041.6,185.9 1036.4,205.0"/><text class="sm" x="1037" y="245" font-size="60" text-anchor="middle" ><tspan>ω</tspan></text><text class="sm" x="1060" y="258" font-size="36" text-anchor="middle" ><tspan font-style="normal" class="up">1</tspan></text></g>
+<g id="a-w2"><path d="M1089.4,191.9 A200.3,200.3 0 0 0 959.7,160.6" fill="none" stroke="#0070c0" stroke-width="4.0"/><polygon fill="#0070c0" points="945.5,162.6 961.9,150.3 964.7,169.9"/><text class="sm" x="906" y="195" font-size="60" text-anchor="middle" ><tspan>ω</tspan></text><text class="sm" x="930" y="208" font-size="36" text-anchor="middle" ><tspan font-style="normal" class="up">2</tspan></text></g>
+<g id="a-parr"><path d="M1061.9,328.5 A84,84 0 0 0 919.7,306.0 L908.9,297.0 L915.1,342.8 L950.3,331.7 L939.6,322.7 A58,58 0 0 1 1037.8,338.3 Z" fill="#ff9999" stroke="#595959" stroke-width="1.6" stroke-linejoin="round"/><line x1="1025.0" y1="319.0" x2="1043.4" y2="300.6" stroke="#595959" stroke-width="1.4" /><line x1="1005.7" y1="306.2" x2="1015.5" y2="282.1" stroke="#595959" stroke-width="1.4" /><line x1="983.0" y1="302.0" x2="982.5" y2="276.0" stroke="#595959" stroke-width="1.4" /><line x1="960.4" y1="307.0" x2="949.8" y2="283.3" stroke="#595959" stroke-width="1.4" /></g>
+<g id="a-alab"><text class="sj" x="843" y="284" font-size="44" text-anchor="middle">角加速度</text><text class="sm" x="870" y="360" font-size="76" text-anchor="middle" ><tspan>α</tspan></text></g>
+<g id="a-box"><rect x="590.9" y="465.8" width="680.4" height="230.6" rx="22" fill="#ffffcc" fill-opacity=".7"/><text class="sj" x="702" y="532" font-size="44" text-anchor="middle">角加速度</text><text class="sm" x="820" y="610" font-size="64" text-anchor="end" ><tspan>α</tspan><tspan font-style="normal" class="up"> =</tspan></text><text class="sm" x="919.8" y="568.8" font-size="62" text-anchor="middle" ><tspan>d</tspan><tspan>ω</tspan></text><line x1="855.5" y1="586.8" x2="984.0" y2="586.8" stroke="var(--ink)" stroke-width="4.8" /><text class="sm" x="919.8" y="645.6999999999999" font-size="62" text-anchor="middle" ><tspan>d</tspan><tspan>t</tspan></text></g>
+<g id="a-dd2"><text class="sm" x="1053" y="610" font-size="64" text-anchor="middle" ><tspan font-style="normal" class="up">=</tspan></text><text class="sm" x="1173" y="568.8" font-size="62" text-anchor="middle" ><tspan>d</tspan><tspan font-style="normal" class="up" dy="-26.0" font-size="38.4">2</tspan><tspan dy="26.0">θ</tspan></text><line x1="1097.4" y1="586.8" x2="1248.6" y2="586.8" stroke="var(--ink)" stroke-width="4.8" /><text class="sm" x="1173" y="645.6999999999999" font-size="62" text-anchor="middle" ><tspan>d</tspan><tspan>t</tspan><tspan font-style="normal" class="up" dy="-26.0" font-size="38.4">2</tspan></text></g>
+<g id="chara-aFx"><image id="chara-a" href="../assets/chara/c.png" width="80" height="150" preserveAspectRatio="none"/></g>
+    </svg></div>
+    <div class="anim-narr below">
+      <div class="note narr-bubble" aria-live="polite">
+        <div class="narr-say" data-step="0" data-pose="c">次は<b>角加速度</b>です。<br>› で進めてください。</div>
+        <div class="narr-say" data-step="1" data-pose="b">回り方に注目してください。<br>今回のまわり方は，だんだん速くなって，最後はゆっくり止まりますね。<br>回る速さ，つまり角速度が変わっています。</div>
+        <div class="narr-say" data-step="2" data-pose="b">角度 \(\theta\) だけ回る図にもどって，角速度の変わり方を考えます。</div>
+        <div class="narr-say" data-step="3" data-pose="b">例えば，角速度が \(\omega_1\) から \(\omega_2\) に変化したとする。</div>
+        <div class="narr-say" data-step="4" data-pose="b">この間を \(\Delta t\) とすると，角加速度は \(\dfrac{\omega_2 - \omega_1}{\Delta t}\) となる。<br>このように，1秒あたりの角速度の変化量を<b>角加速度</b> \(\alpha\)（アルファ）という。<br>単位は rad/s² です。</div>
+        <div class="narr-say" data-step="5" data-pose="b">\(\Delta t\) を限りなく短くすると，角速度 \(\omega\) を時間で微分した形で \(\alpha = \dfrac{d\omega}{dt}\) となりますね。</div>
+        <div class="narr-say" data-step="6" data-pose="b">\(\omega\) は \(\theta\) を時間で微分したものなので，\(\alpha = \dfrac{d^2\theta}{dt^2}\) とも書けますね。<br>角加速度は，角度を時間で2回微分したものです。</div>
+        <div class="narr-say" data-step="7" data-pose="e">ここの解説は終わり<br>次に進んでね</div>
+      </div>
+    </div>
+  </div>
+<script>(window.ROT_ANIMS = window.ROT_ANIMS || []).push({"key": "a", "tracks": [{"el": "a-red", "fx": "spin", "deg": -360, "cx": 337.5, "cy": 360.0, "at": 0, "dur": 2000, "ease": "accdec", "repeat": true, "t0": 0}, {"el": "a-right", "fx": "fade", "at": 0, "dur": 500, "t0": 2800}, {"el": "a-w1", "fx": "wipe", "dir": "right", "at": 0, "dur": 500, "t0": 4200}, {"el": "a-w2", "fx": "wipe", "dir": "right", "at": 500, "dur": 500, "t0": 4700}, {"el": "a-parr", "fx": "wipe", "dir": "right", "at": 0, "dur": 500, "t0": 6000}, {"el": "a-alab", "fx": "appear", "at": 500, "t0": 6500, "dur": 0}, {"el": "a-box", "fx": "appear", "at": 0, "t0": 7400, "dur": 0}, {"el": "a-dd2", "fx": "wipe", "dir": "left", "at": 0, "dur": 500, "t0": 8800}], "dur": 11000, "chara": [{"pose": "c", "flip": false, "x": 24, "y": 58, "w": 80.2, "idle": "sway"}, {"pose": "b", "flip": true, "x": 587.2, "y": 364.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 824.2, "y": 262.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 824.2, "y": 262.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 699.2, "y": 364.5, "w": 91.5}, {"pose": "a", "flip": false, "x": 503.2, "y": 523.0, "w": 98.2}, {"pose": "a", "flip": false, "x": 503.2, "y": 523.0, "w": 98.2}, {"pose": "e", "flip": false, "x": 40, "y": 530, "w": 97.5, "idle": "sway2"}], "starts": [0, 2800, 4200, 6000, 7400, 8800, 10200], "speak": [600, 600, 0, 600, 600, 0, 600], "steps": [{"start": 0, "end": 2000}, {"start": 2800, "end": 3400}, {"start": 4200, "end": 5200}, {"start": 6000, "end": 6600}, {"start": 7400, "end": 8000}, {"start": 8800, "end": 9400}, {"start": 10200, "end": 10800}], "chH": 150});</script>
+    <div class="print-part">
+      <p class="bullet-h" style="font-size:1rem">角加速度 \(\alpha\)　⇒ 1秒間で何 rad/s 変化するか</p>
+      <div class="eq-blank hide-ans"><span class="eq-q">\(\alpha =\)</span><span class="val fill"><span data-write="a:5">\(\dfrac{d\omega}{dt}\)</span><span data-write="a:6">\(\;= \dfrac{d^2\theta}{dt^2}\)</span></span></div>
+    </div>
+    <div class="omega-anim wide slide-anim" id="anim-rel">
+    <div class="anim-head"><b>角度・角速度・角加速度の関係の解説</b><span class="anim-ctrl"><span class="anim-count">0 / 0</span><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button><button class="btn anim-btn" type="button" data-act="prev" aria-label="戻る" title="戻る（←キー・右へスワイプ）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2 5 8l5.8 5.8 1.5-1.5L7.9 8l4.4-4.3z"/></svg></button><button class="btn primary anim-btn" type="button" data-act="play" data-state="paused" aria-label="再生" title="自動で再生／一時停止"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="next" aria-label="進む" title="進む（→キー・クリック・左へスワイプ）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.2 11 8l-5.8 5.8-1.5-1.5L8.1 8 3.7 3.7z"/></svg></button></span></div>
+    <div class="anim-panel"><svg class="slide" viewBox="0 100 1280 790" role="img" aria-label="角度θをtで微分すると角速度ω，ωをtで微分すると角加速度α。逆にαをtで積分するとω，ωをtで積分するとθ">
+<text class="sj" x="201.5" y="352" font-size="56" text-anchor="middle">角度</text>
+<text class="sm" x="201.5" y="442" font-size="84" text-anchor="middle" ><tspan>θ</tspan></text>
+<text class="sj" x="628.6" y="352" font-size="56" text-anchor="middle">角速度</text>
+<text class="sm" x="628.6" y="442" font-size="84" text-anchor="middle" ><tspan>ω</tspan></text>
+<text class="sj" x="1055.8" y="352" font-size="56" text-anchor="middle">角加速度</text>
+<text class="sm" x="1055.8" y="442" font-size="84" text-anchor="middle" ><tspan>α</tspan></text>
+<g id="rel-d1"><path d="M199,283 L199,257 Q199,215 241,215 L551,215 Q593,215 593,257 L593,257" fill="none" stroke="#00b0f0" stroke-width="13" stroke-linejoin="round"/><polygon fill="#00b0f0" points="573,257 613,257 593,283"/><text class="sm" x="330" y="192" font-size="78" fill="#0070c0" text-anchor="end">t</text><text class="sj" x="344" y="192" font-size="50" text-anchor="start" fill="#0070c0">で微分</text></g>
+<g id="rel-d2"><path d="M653,283 L653,257 Q653,215 695,215 L1010,215 Q1052,215 1052,257 L1052,257" fill="none" stroke="#00b0f0" stroke-width="13" stroke-linejoin="round"/><polygon fill="#00b0f0" points="1032,257 1072,257 1052,283"/><text class="sm" x="785" y="192" font-size="78" fill="#0070c0" text-anchor="end">t</text><text class="sj" x="799" y="192" font-size="50" text-anchor="start" fill="#0070c0">で微分</text></g>
+<g id="rel-i2"><path d="M1053,478 L1053,493 Q1053,535 1011,535 L690,535 Q648,535 648,493 L648,504" fill="none" stroke="#00b050" stroke-width="13" stroke-linejoin="round"/><polygon fill="#00b050" points="628,504 668,504 648,478"/><text class="sm" x="785" y="660" font-size="78" fill="#00873c" text-anchor="end">t</text><text class="sj" x="799" y="660" font-size="50" text-anchor="start" fill="#00873c">で積分</text></g>
+<g id="rel-i1"><path d="M606,482 L606,498 Q606,540 564,540 L244,540 Q202,540 202,498 L202,508" fill="none" stroke="#00b050" stroke-width="13" stroke-linejoin="round"/><polygon fill="#00b050" points="182,508 222,508 202,482"/><text class="sm" x="330" y="666" font-size="78" fill="#00873c" text-anchor="end">t</text><text class="sj" x="344" y="666" font-size="50" text-anchor="start" fill="#00873c">で積分</text></g>
+<g id="chara-relFx"><image id="chara-rel" href="../assets/chara/c.png" width="80" height="150" preserveAspectRatio="none"/></g>
+    </svg></div>
+    <div class="anim-narr below">
+      <div class="note narr-bubble" aria-live="polite">
+        <div class="narr-say" data-step="0" data-pose="c">角度・角速度・角加速度の関係をまとめましょう。</div>
+        <div class="narr-say" data-step="1" data-pose="b">角度 \(\theta\) を \(t\) で微分すると，角速度 \(\omega\) になります。</div>
+        <div class="narr-say" data-step="2" data-pose="b">角速度 \(\omega\) を \(t\) で微分すると，角加速度 \(\alpha\) になります。</div>
+        <div class="narr-say" data-step="3" data-pose="b">逆に，角加速度 \(\alpha\) を \(t\) で積分すると，角速度 \(\omega\) にもどります。<br>積分定数は，\(t = 0\) のときの値から決めます。</div>
+        <div class="narr-say" data-step="4" data-pose="b">\(\omega\) を \(t\) で積分すると，角度 \(\theta\) になります。<br>直線の運動の \(x \to v \to a\) と同じ関係ですね。</div>
+        <div class="narr-say" data-step="5" data-pose="e">ここの解説は終わり<br>次に進んでね</div>
+      </div>
+    </div>
+  </div>
+<script>(window.ROT_ANIMS = window.ROT_ANIMS || []).push({"key": "rel", "tracks": [{"el": "rel-d1", "fx": "wipe", "dir": "left", "at": 0, "dur": 500, "t0": 0}, {"el": "rel-d2", "fx": "wipe", "dir": "left", "at": 0, "dur": 500, "t0": 1400}, {"el": "rel-i2", "fx": "wipe", "dir": "right", "at": 0, "dur": 500, "t0": 2800}, {"el": "rel-i1", "fx": "wipe", "dir": "right", "at": 0, "dur": 500, "t0": 4200}], "dur": 6400, "chara": [{"pose": "c", "flip": false, "x": 24, "y": 112, "w": 80.2, "idle": "sway"}, {"pose": "b", "flip": false, "x": 239.2, "y": 692.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 699.2, "y": 692.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 699.2, "y": 692.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 239.2, "y": 692.5, "w": 91.5}, {"pose": "e", "flip": false, "x": 40, "y": 700, "w": 97.5, "idle": "sway2"}], "starts": [0, 1400, 2800, 4200, 5600], "speak": [600, 600, 0, 600, 600], "steps": [{"start": 0, "end": 600}, {"start": 1400, "end": 2000}, {"start": 2800, "end": 3400}, {"start": 4200, "end": 4800}, {"start": 5600, "end": 6200}], "chH": 150});</script>
+    <div class="print-part">
+      <p class="bullet-h" style="font-size:1rem">角度・角速度・角加速度</p>
+      <div class="figure small" style="max-width:320px"><svg class="fig" viewBox="0 0 300 112" role="img" aria-label="角度θをtで微分すると角速度ω，ωをtで微分すると角加速度α。逆にαをtで積分するとω，ωをtで積分するとθ"><text class="jp small" x="40" y="46" text-anchor="middle">角度</text><text class="lbl m" x="40" y="66" text-anchor="middle" font-size="20"><tspan>θ</tspan></text><text class="jp small" x="150" y="46" text-anchor="middle">角速度</text><text class="lbl m" x="150" y="66" text-anchor="middle" font-size="20"><tspan>ω</tspan></text><text class="jp small" x="260" y="46" text-anchor="middle">角加速度</text><text class="lbl m" x="260" y="66" text-anchor="middle" font-size="20"><tspan>α</tspan></text><g data-write="rel:1"><path class="ans-thin" d="M54,34 Q95.0,2 136,34" marker-end="url(#ah-ans)"/><text class="lbl small ans-t m" x="95" y="14" text-anchor="middle"><tspan>t</tspan><tspan font-style="normal"> で微分</tspan></text></g><g data-write="rel:4"><path class="ans-thin" d="M136,74 Q95.0,106 54,74" marker-end="url(#ah-ans)"/><text class="lbl small ans-t m" x="95" y="104" text-anchor="middle"><tspan>t</tspan><tspan font-style="normal"> で積分</tspan></text></g><g data-write="rel:2"><path class="ans-thin" d="M164,34 Q205.0,2 246,34" marker-end="url(#ah-ans)"/><text class="lbl small ans-t m" x="205" y="14" text-anchor="middle"><tspan>t</tspan><tspan font-style="normal"> で微分</tspan></text></g><g data-write="rel:3"><path class="ans-thin" d="M246,74 Q205.0,106 164,74" marker-end="url(#ah-ans)"/><text class="lbl small ans-t m" x="205" y="104" text-anchor="middle"><tspan>t</tspan><tspan font-style="normal"> で積分</tspan></text></g></svg></div>
+    </div>
+  </section>
+
+  <!-- ================= 例題① ================= -->
+  <section class="card" id="ex1">
+    <h2><span class="tag">例題①</span></h2>
+    <div class="fig-row">
+      <div style="flex:1 1 300px;min-width:0">
+        <p class="statement">図のように，半径 0.50 m の円板の外周に，点 P を描いた。円板を正面から見て，反時計回りを正とする。</p>
+        <ol class="qs">
+          <li>円板が一定の角速度で反時計回りに回転し，2.0 s の間に 6.0 rad 回った。このときの円板の角速度を求めよ。</li>
+          <li>続いて円板の回転を速めると，角速度は (1) の値から 4.0 s の間に 11 rad/s まで一様に増加した。この間の角加速度を求めよ。</li>
+          <li>角速度が 11 rad/s に達した瞬間，点 P は円板の右端（時計の3時の位置）にあった。この瞬間の点 P の速度の向きと大きさを求めよ。</li>
+        </ol>
+      </div>
+      <div class="figure small" style="max-width:210px"><svg class="fig" viewBox="0 0 190 170" role="img" aria-label="半径0.50 mの円板の外周の点P（右上）。円板は反時計回りに回る。12時・3時・6時・9時の位置に目印"><circle class="ink nofill disk" cx="95" cy="88" r="50"/><polygon fill="#aaa" points="95.0,29.0 99.0,22.0 91.0,22.0"/><text class="lbl small m" x="95" y="13" text-anchor="middle"><tspan font-style="normal">12 </tspan><tspan font-style="normal" class="g">時</tspan></text><polygon fill="#aaa" points="95.0,147.0 91.0,154.0 99.0,154.0"/><text class="lbl small m" x="95" y="173" text-anchor="middle"><tspan font-style="normal">6 </tspan><tspan font-style="normal" class="g">時</tspan></text><polygon fill="#aaa" points="154.0,88.0 161.0,92.0 161.0,84.0"/><text class="lbl small m" x="172" y="92" text-anchor="start"><tspan font-style="normal">3 </tspan><tspan font-style="normal" class="g">時</tspan></text><polygon fill="#aaa" points="36.0,88.0 29.0,84.0 29.0,92.0"/><text class="lbl small m" x="18" y="92" text-anchor="end"><tspan font-style="normal">9 </tspan><tspan font-style="normal" class="g">時</tspan></text><path class="ink-thin nofill" d="M119.0,88.0 A24,24 0 1 0 78.0,105.0" marker-end="url(#ah-ink)"/><circle cx="95" cy="88" r="1.8" fill="#000"/><text class="jp small" x="95" y="131" text-anchor="middle">円板</text><circle cx="134.4" cy="57.2" r="4.5" fill="#000"/><text class="lbl m" x="142.4" y="49.2" text-anchor="start"><tspan font-style="normal" class="g">P</tspan></text></svg></div>
+    </div>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <h4><span class="n">(1)</span>角速度</h4>
+      <p>角速度は「1秒間に何 rad 回るか」。一定の角速度なので，回った角度を時間でわる。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \omega = \frac{6.0}{2.0} = \ans{3.0\,\unit{rad/s}} \]</div><div class="eq-narrow">\[ \begin{aligned} \omega &= \frac{6.0}{2.0} \\ &= \ans{3.0\,\unit{rad/s}} \end{aligned} \]</div></div>
+      <h4><span class="n">(2)</span>角加速度</h4>
+      <p>角加速度は「1秒間に角速度が何 rad/s 変化するか」。一様に増加したので，角速度の変化を時間でわる。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \alpha = \frac{11 - 3.0}{4.0} = \frac{8.0}{4.0} = \ans{2.0\,\unit{rad/s²}} \]</div><div class="eq-narrow">\[ \begin{aligned} \alpha &= \frac{11 - 3.0}{4.0} \\ &= \frac{8.0}{4.0} \\ &= \ans{2.0\,\unit{rad/s²}} \end{aligned} \]</div></div>
+      <h4><span class="n">(3)</span>点 P の速度</h4>
+      <p>速さは \(v = r\omega\) に，半径 \(r = 0.50\) m，角速度 \(\omega = 11\) rad/s を代入する。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ v = r\omega = 0.50 \times 11 = \ans{5.5\,\unit{m/s}} \]</div><div class="eq-narrow">\[ \begin{aligned} v &= r\omega \\ &= 0.50 \times 11 \\ &= \ans{5.5\,\unit{m/s}} \end{aligned} \]</div></div>
+      <p>速度の向きは円の接線の向き（半径に垂直）。3時の位置の点 P が反時計回りに回るので，向きは<span class="ans-mark">上向き（12時の向き）</span>。</p>
+      <div class="figure small step-fig" style="max-width:210px;margin:0 auto"><svg class="fig" viewBox="0 0 190 170" role="img" aria-label="角速度11 rad/sのとき，3時の位置にある点Pの速度は，半径に垂直で12時の向き（上向き），大きさ5.5 m/s"><circle class="ink nofill disk" cx="95" cy="88" r="50"/><polygon fill="#aaa" points="95.0,29.0 99.0,22.0 91.0,22.0"/><text class="lbl small m" x="95" y="13" text-anchor="middle"><tspan font-style="normal">12 </tspan><tspan font-style="normal" class="g">時</tspan></text><polygon fill="#aaa" points="95.0,147.0 91.0,154.0 99.0,154.0"/><text class="lbl small m" x="95" y="173" text-anchor="middle"><tspan font-style="normal">6 </tspan><tspan font-style="normal" class="g">時</tspan></text><polygon fill="#aaa" points="154.0,88.0 161.0,92.0 161.0,84.0"/><text class="lbl small m" x="172" y="92" text-anchor="start"><tspan font-style="normal">3 </tspan><tspan font-style="normal" class="g">時</tspan></text><polygon fill="#aaa" points="36.0,88.0 29.0,84.0 29.0,92.0"/><text class="lbl small m" x="18" y="92" text-anchor="end"><tspan font-style="normal">9 </tspan><tspan font-style="normal" class="g">時</tspan></text><path class="ink-thin nofill" d="M119.0,88.0 A24,24 0 1 0 78.0,105.0" marker-end="url(#ah-ink)"/><circle cx="95" cy="88" r="1.8" fill="#000"/><text class="jp small" x="95" y="131" text-anchor="middle">円板</text><circle cx="145.0" cy="88.0" r="4.5" fill="#000"/><text class="lbl m" x="153" y="80" text-anchor="start"><tspan font-style="normal" class="g">P</tspan></text><g class="ans-layer"><line class="vel" x1="145" y1="88" x2="145" y2="54" marker-end="url(#ah-vel)"/><text class="lbl small vel-t m" x="151" y="62" text-anchor="start"><tspan font-style="normal">5.5 </tspan><tspan font-style="normal" class="g">m/s</tspan></text><line class="aux-ink" x1="95" y1="88" x2="145" y2="88"/><text class="lbl small m" x="120" y="102" text-anchor="middle"><tspan font-style="normal">0.50 </tspan><tspan font-style="normal" class="g">m</tspan></text></g></svg></div>
+    </div></details>
+    <div class="answer-grid cols4 hide-ans">
+      <div><span class="label">(1)</span><span class="val">3.0〔rad/s〕</span></div>
+      <div><span class="label">(2)</span><span class="val">2.0〔rad/s²〕</span></div>
+      <div><span class="label">(3) 向き</span><span class="val">12時の向き（上向き）</span></div>
+      <div><span class="label">(3) 速さ</span><span class="val">5.5〔m/s〕</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 回転の運動方程式 ================= -->
+  <section class="card" id="eom">
+    <h2 class="bullet-h">回転の運動方程式</h2>
+    <div class="omega-anim wide slide-anim" id="anim-v">
+    <div class="anim-head"><b>速度と角速度の解説</b><span class="anim-ctrl"><span class="anim-count">0 / 0</span><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button><button class="btn anim-btn" type="button" data-act="prev" aria-label="戻る" title="戻る（←キー・右へスワイプ）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2 5 8l5.8 5.8 1.5-1.5L7.9 8l4.4-4.3z"/></svg></button><button class="btn primary anim-btn" type="button" data-act="play" data-state="paused" aria-label="再生" title="自動で再生／一時停止"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="next" aria-label="進む" title="進む（→キー・クリック・左へスワイプ）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.2 11 8l-5.8 5.8-1.5-1.5L8.1 8 3.7 3.7z"/></svg></button></span></div>
+    <div class="anim-panel"><svg class="slide" viewBox="-125 0 1405 1020" role="img" aria-label="小球が半径rの円周上を周期Tで1回転する。速度v＝2πr/T，角速度ω＝2π/T なので v＝ωr">
+<circle cx="292.3" cy="378.9" r="226.8" fill="none" stroke="#969696" stroke-width="1.3" stroke-dasharray="8 6" />
+<path d="M72,378 Q72,360 90,360 L163,360 Q180,360 182,343 Q184,360 201,360 L274,360 Q292,360 292,378" fill="none" stroke="#a6a6a6" stroke-width="2"/>
+<text class="sm" x="180" y="330" font-size="70" text-anchor="middle" ><tspan>r</tspan></text>
+<circle cx="292.3" cy="378.9" r="15.1" fill="#fff" stroke="#333" stroke-width="2" /><circle cx="292.3" cy="378.9" r="7.6" fill="#333" stroke="none" stroke-width="1.3" />
+<g id="v-spin"><circle cx="519.0" cy="378.9" r="22.6" fill="#ff0000" stroke="none" stroke-width="1.3" fill-opacity=".73"/></g>
+<g id="v-g0"><line x1="307.4" y1="378.9" x2="496.4" y2="378.9" stroke="#92d050" stroke-width="1.3" /><circle cx="519.0" cy="378.9" r="22.6" fill="none" stroke="#ff0000" stroke-width="1.2" stroke-dasharray="3 3" /></g>
+<g id="v-sw"><circle cx="488.8" cy="439.5" r="26.5" fill="#fff" stroke="#333" stroke-width="2.7" /><circle cx="488.8" cy="439.5" r="18.0" fill="none" stroke="#ff0000" stroke-width="8" /><circle cx="488.8" cy="439.5" r="22.5" fill="none" stroke="#333" stroke-width="1.2" /><line x1="488.8" y1="439.5" x2="500.8" y2="453.5" stroke="#333" stroke-width="2.7" /><text class="sm" x="548" y="463.5" font-size="64" text-anchor="middle" ><tspan>T</tspan></text></g>
+<g id="v-g1"><line x1="292.3" y1="378.9" x2="399.1" y2="204.9" stroke="#92d050" stroke-width="1.3" /></g>
+<g id="v-varr"><line x1="476.6" y1="177.8" x2="398.1" y2="131.2" stroke="#00b0f0" stroke-width="8" /><polygon fill="#00b0f0" points="380.6,120.8 406.4,121.2 393.3,143.2"/></g>
+<g id="v-vbox"><rect x="386.7" y="27.4" width="370.4" height="155.0" rx="22" fill="#ffffcc" fill-opacity=".7"/></g>
+<g id="v-vlab"><text class="sj" x="467" y="66" font-size="40" text-anchor="middle">速度</text><text class="sm" x="463" y="148" font-size="84" text-anchor="middle" ><tspan>v</tspan></text></g>
+<g id="v-vwr"><text class="sm" x="500" y="148" font-size="84" text-anchor="start" ><tspan font-style="normal" class="up">=</tspan><tspan> ω</tspan><tspan>r</tspan></text></g>
+<g id="v-lbox"><rect x="84.4" y="496.1" width="423.4" height="207.9" rx="20" fill="#fff" fill-opacity=".7"/><text class="sj" x="166" y="548" font-size="40" text-anchor="middle">速度</text><text class="sm" x="135" y="632" font-size="80" text-anchor="start" ><tspan>v</tspan><tspan font-style="normal" class="up"> =</tspan></text></g>
+<g id="v-lfr"><text class="sm" x="390.6" y="587.7" font-size="80" text-anchor="middle" ><tspan font-style="normal" class="up">2</tspan><tspan>π</tspan><tspan>r</tspan></text><line x1="307.5" y1="605.7" x2="473.8" y2="605.7" stroke="var(--ink)" stroke-width="4.8" /><text class="sm" x="390.6" y="681.7" font-size="80" text-anchor="middle" ><tspan>T</tspan></text></g>
+<g id="v-right"><circle cx="943.6" cy="378.9" r="226.8" fill="none" stroke="#969696" stroke-width="1.3" stroke-dasharray="8 6" /><line x1="958.7" y1="378.9" x2="1147.7" y2="378.9" stroke="#92d050" stroke-width="1.3" /><line x1="943.6" y1="378.9" x2="1050.4" y2="204.9" stroke="#92d050" stroke-width="1.3" /><circle cx="1062.2" cy="185.6" r="22.6" fill="#ff0000" stroke="none" stroke-width="1.3" fill-opacity=".73"/><circle cx="1170.3" cy="378.9" r="22.6" fill="none" stroke="#ff0000" stroke-width="1.2" stroke-dasharray="3 3" /><circle cx="943.6" cy="378.9" r="15.1" fill="#fff" stroke="#333" stroke-width="2" /><circle cx="943.6" cy="378.9" r="7.6" fill="#333" stroke="none" stroke-width="1.3" /><circle cx="1139.4" cy="439.6" r="26.5" fill="#fff" stroke="#333" stroke-width="2.7" /><circle cx="1139.4" cy="439.6" r="18.0" fill="none" stroke="#ff0000" stroke-width="8" /><circle cx="1139.4" cy="439.6" r="22.5" fill="none" stroke="#333" stroke-width="1.2" /><line x1="1139.4" y1="439.6" x2="1151.4" y2="453.6" stroke="#333" stroke-width="2.7" /><text class="sm" x="1198" y="463.6" font-size="64" text-anchor="middle" ><tspan>T</tspan></text></g>
+<g id="v-warc"><path d="M1037.3,323.4 A111.5,111.5 0 0 0 921.2,271.2" fill="none" stroke="#0070c0" stroke-width="4.0"/><polygon fill="#0070c0" points="907.2,274.8 922.2,260.7 927.1,279.9"/></g>
+<g id="v-wlab"><text class="sj" x="893" y="172" font-size="44" text-anchor="middle">角速度</text><text class="sm" x="893" y="240" font-size="70" text-anchor="middle" ><tspan>ω</tspan></text></g>
+<g id="v-rbox"><rect x="735.6" y="496.1" width="412.0" height="207.9" rx="20" fill="#fff" fill-opacity=".7"/><text class="sj" x="828" y="548" font-size="40" text-anchor="middle">角速度</text><text class="sm" x="790" y="632" font-size="80" text-anchor="start" ><tspan>ω</tspan><tspan font-style="normal" class="up"> =</tspan></text></g>
+<g id="v-rfr"><text class="sm" x="1043.6" y="587.7" font-size="80" text-anchor="middle" ><tspan font-style="normal" class="up">2</tspan><tspan>π</tspan></text><line x1="979.3" y1="605.7" x2="1107.8" y2="605.7" stroke="var(--ink)" stroke-width="4.8" /><text class="sm" x="1043.6" y="681.7" font-size="80" text-anchor="middle" ><tspan>T</tspan></text></g>
+<g id="v-lasso"><path d="M318,520 C298,545 305,585 335,598 C362,612 352,650 362,690 C372,714 432,714 442,680 C452,640 425,612 420,590 C416,560 428,530 402,514 C380,503 336,504 318,520 Z" fill="none" stroke="#ffc000" stroke-width="3.5" stroke-dasharray="10 7"/></g>
+<g id="chara-vFx"><image id="chara-v" href="../assets/chara/c.png" width="80" height="150" preserveAspectRatio="none"/></g>
+    </svg></div>
+    <div class="anim-narr below">
+      <div class="note narr-bubble" aria-live="polite">
+        <div class="narr-say" data-step="0" data-pose="c">回転の運動方程式に入る前に，<b>速度と角速度</b>の関係を考えましょう。<br>› で進めてください。</div>
+        <div class="narr-say" data-step="1" data-pose="b">半径 \(r\) の円周上を，小球が回ります。<br>1回転にかかる時間（周期）を \(T\) とします。</div>
+        <div class="narr-say" data-step="2" data-pose="b">小球を止めて，ある瞬間のようすを見ます。<br>この瞬間の小球の速さが<b>速度</b> \(v\) です。<br>向きは円の接線の方向ですね。</div>
+        <div class="narr-say" data-step="3" data-pose="c">速度は，進んだ道のりをかかった時間で割ったものです。<br>1回転で進む道のりは円周の \(2\pi r\)，かかる時間は \(T\) なので，\(v = \dfrac{2\pi r}{T}\) となりますね。</div>
+        <div class="narr-say" data-step="4" data-pose="b">同じ回転を，角度で見てみます。<br>回る速さが角速度 \(\omega\) でしたね。</div>
+        <div class="narr-say" data-step="5" data-pose="c">1回転で回る角度は \(2\pi\) rad，かかる時間は \(T\) なので，\(\omega = \dfrac{2\pi}{T}\) となりますね。</div>
+        <div class="narr-say" data-step="6" data-pose="c">\(v\) の式の中に，\(\omega\) と同じ \(\dfrac{2\pi}{T}\) が入っていますね。</div>
+        <div class="narr-say" data-step="7" data-pose="c">なので，\(v = \omega r\) とも書けますね。<br>速度は，角速度に半径 \(r\) をかけたものです。</div>
+        <div class="narr-say" data-step="8" data-pose="e">ここの解説は終わり<br>次に進んでね</div>
+      </div>
+    </div>
+  </div>
+<script>(window.ROT_ANIMS = window.ROT_ANIMS || []).push({"key": "v", "tracks": [{"el": "v-spin", "fx": "spin", "deg": -360, "cx": 292.3, "cy": 378.9, "at": 0, "dur": 2000, "repeat": true, "t0": 0}, {"el": "v-sw", "fx": "appear", "at": 2000, "t0": 2000, "dur": 0}, {"el": "v-g0", "fx": "appear", "at": 2000, "t0": 2000, "dur": 0}, {"el": "v-spin", "fx": "settle", "stop": 58.5, "at": 0, "dur": 2000, "t0": 2800}, {"el": "v-g1", "fx": "fade", "at": 2000, "dur": 300, "t0": 4800}, {"el": "v-varr", "fx": "wipe", "dir": "down", "at": 2300, "dur": 500, "t0": 5100}, {"el": "v-vlab", "fx": "appear", "at": 2800, "t0": 5600, "dur": 0}, {"el": "v-lbox", "fx": "appear", "at": 0, "t0": 6400, "dur": 0}, {"el": "v-lfr", "fx": "appear", "at": 600, "t0": 7000, "dur": 0}, {"el": "v-right", "fx": "fade", "at": 0, "dur": 500, "t0": 7800}, {"el": "v-warc", "fx": "wipe", "dir": "right", "at": 500, "dur": 500, "t0": 8300}, {"el": "v-wlab", "fx": "appear", "at": 1000, "t0": 8800, "dur": 0}, {"el": "v-rbox", "fx": "appear", "at": 0, "t0": 9600, "dur": 0}, {"el": "v-rfr", "fx": "appear", "at": 600, "t0": 10200, "dur": 0}, {"el": "v-lasso", "fx": "fade", "at": 0, "dur": 1000, "t0": 11000}, {"el": "v-vbox", "fx": "fade", "at": 0, "dur": 500, "t0": 12800}, {"el": "v-vwr", "fx": "wipe", "dir": "left", "at": 500, "dur": 500, "t0": 13300}], "dur": 15400, "chara": [{"pose": "c", "flip": false, "x": -100, "y": 13, "w": 80.2, "idle": "sway"}, {"pose": "b", "flip": true, "x": 599.2, "y": 244.5, "w": 91.5}, {"pose": "b", "flip": true, "x": 599.2, "y": 244.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 239.2, "y": 794.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 899.2, "y": 794.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 899.2, "y": 794.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 239.2, "y": 794.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 294.2, "y": 14.5, "w": 91.5}, {"pose": "e", "flip": false, "x": -110, "y": 830, "w": 97.5, "idle": "sway2"}], "starts": [0, 2800, 6400, 7800, 9600, 11000, 12800, 14600], "speak": [600, 0, 600, 600, 0, 600, 600, 600], "steps": [{"start": 0, "end": 2000}, {"start": 2800, "end": 5600}, {"start": 6400, "end": 7000}, {"start": 7800, "end": 8800}, {"start": 9600, "end": 10200}, {"start": 11000, "end": 12000}, {"start": 12800, "end": 13800}, {"start": 14600, "end": 15200}], "chH": 150});</script>
+    <div class="print-part">
+      <p class="bullet-h" style="font-size:1rem">速度と角速度</p>
+      <div class="eq-blank hide-ans"><span class="eq-q">\(v =\)</span><span class="val fill"><span data-write="v:7">\(r\omega\)</span></span></div>
+    </div>
+    <details class="proof" data-guide data-pose="b" data-pose-open="a"><summary><b>証明：等速でなくても \(v = r\omega\) が成り立つ</b><span class="proof-hint">見たい人は開いてね</span></summary><div class="proof-body">
+      <p>アニメーションでは等速円運動（周期 \(T\)）で考えましたが，\(v = r\omega\) は回る速さが変わるときにも，その瞬間ごとに成り立ちます。</p>
+      <p>回転軸から距離 \(r\) の点が，角度 \(\theta\)〔rad〕だけ回ったときに進む道のり（弧の長さ）\(s\) は，ラジアンの決め方から</p>
+      <div class="eqwrap">\[ s = r\theta \]</div>
+      <p>速さは道のりを時間で微分したものです。半径 \(r\) は一定なので微分の外に出せて，\(\dfrac{d\theta}{dt}\) は角速度 \(\omega\) なので</p>
+      <div class="eqwrap"><div class="eq-wide">\[ v = \frac{ds}{dt} = \frac{d(r\theta)}{dt} = r\frac{d\theta}{dt} = r\omega \]</div><div class="eq-narrow">\[ \begin{aligned} v &= \frac{ds}{dt} \\ &= \frac{d(r\theta)}{dt} \\ &= r\frac{d\theta}{dt} \\ &= r\omega \end{aligned} \]</div></div>
+      <p>この式には周期 \(T\) が出てきません。\(\omega\) が時間とともに変わっていても，各時刻の速さ \(v\) と角速度 \(\omega\) の間に \(v = r\omega\) が成り立ちます。</p>
+    </div></details>
+    <div class="omega-anim wide slide-anim" id="anim-eom">
+    <div class="anim-head"><b>回転の運動方程式の解説</b><span class="anim-ctrl"><span class="anim-count">0 / 0</span><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button><button class="btn anim-btn" type="button" data-act="prev" aria-label="戻る" title="戻る（←キー・右へスワイプ）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2 5 8l5.8 5.8 1.5-1.5L7.9 8l4.4-4.3z"/></svg></button><button class="btn primary anim-btn" type="button" data-act="play" data-state="paused" aria-label="再生" title="自動で再生／一時停止"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="next" aria-label="進む" title="進む（→キー・クリック・左へスワイプ）"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.2 11 8l-5.8 5.8-1.5-1.5L8.1 8 3.7 3.7z"/></svg></button></span></div>
+    <div class="anim-panel"><svg class="slide" viewBox="-125 0 1500 1020" role="img" aria-label="回転軸から距離rの質量mの物体に接線方向の力F⊥。F⊥＝ma⊥＝m dv/dt＝m dωr/dt＝mr dω/dt。両辺にrをかけて r・F⊥＝mr²α（左辺は力のモーメント，mr²は慣性モーメント）">
+<g transform="translate(8.7 87.8) scale(0.7634)"><circle cx="310.0" cy="403.0" r="273.0" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="6 5" /><line x1="310.0" y1="403.0" x2="497.2" y2="207.1" stroke="#a9d18e" stroke-width="5" /><path d="M462.2,220.6 L451.1,232.2 L462.7,243.2" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="477.1,222.4 429.3,176.8 436.9,168.8 397.2,161.3 406.6,200.6 414.1,192.7 461.9,238.3" fill="#f8cbcb" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/><line x1="469.1" y1="214.8" x2="453.9" y2="230.7" stroke="#333" stroke-width="2.5" /><line x1="461.2" y1="207.2" x2="446.0" y2="223.1" stroke="#333" stroke-width="2.5" /><line x1="453.2" y1="199.6" x2="438.0" y2="215.5" stroke="#333" stroke-width="2.5" /><line x1="445.3" y1="192.0" x2="430.1" y2="207.9" stroke="#333" stroke-width="2.5" /><line x1="437.3" y1="184.4" x2="422.1" y2="200.3" stroke="#333" stroke-width="2.5" /><circle cx="497.2" cy="207.1" r="25.0" fill="#fff" stroke="#000" stroke-width="4" /><line x1="494.5" y1="210.0" x2="393.3" y2="113.2" stroke="#f4a04a" stroke-width="13" /><polygon fill="#f4a04a" points="365.8,87.0 412.7,95.8 376.7,133.4"/><circle cx="494.5" cy="210.0" r="11.0" fill="#f4a04a" stroke="none" stroke-width="1.3" /><line x1="528.8" y1="165.3" x2="469.5" y2="108.7" stroke="#4ea5e3" stroke-width="8" /><polygon fill="#4ea5e3" points="450.7,90.7 482.0,98.5 459.9,121.6"/><text class="sm" x="300" y="92" font-size="80" text-anchor="middle" ><tspan>F</tspan><tspan font-style="normal" class="up" dy="16.0" font-size="48.0">⊥</tspan></text><text class="sm" x="345" y="190" font-size="58" text-anchor="middle" ><tspan>a</tspan><tspan font-style="normal" class="up" dy="11.6" font-size="34.8">⊥</tspan></text><text class="sm" x="570" y="152" font-size="66" text-anchor="middle" ><tspan>v</tspan></text><text class="sm" x="553" y="268" font-size="62" text-anchor="middle" ><tspan>m</tspan></text><path d="M336.8,398.1 Q349.1,409.9 360.8,397.6 L413.0,343.0 Q424.7,330.7 437.0,342.5 Q424.7,330.7 436.5,318.4 L488.6,263.9 Q500.4,251.6 488.1,239.8" fill="none" stroke="#000" stroke-width="2.2"/><text class="sm" x="470" y="378" font-size="62" text-anchor="middle" ><tspan>r</tspan></text><path d="M353.3,269.9 A140.0,140.0 0 0 0 170.8,418.1" fill="none" stroke="#000" stroke-width="8"/><polygon fill="#000" points="175.4,441.6 153.5,415.3 185.8,409.0"/><text class="sjn" x="150" y="268" font-size="38" text-anchor="middle">角速度</text><text class="sm" x="150" y="322" font-size="64" text-anchor="middle" ><tspan>ω</tspan></text><path d="M372.9,333.1 A94,94 0 0 0 228.6,356.0 L214.7,348.0 L232.0,403.0 L270.2,380.0 L256.3,372.0 A62,62 0 0 1 351.5,356.9 Z" fill="#f8cbcb" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/><line x1="332.8" y1="345.4" x2="344.6" y2="315.6" stroke="#333" stroke-width="2.2" /><line x1="311.3" y1="341.0" x2="312.0" y2="309.0" stroke="#333" stroke-width="2.2" /><line x1="289.6" y1="344.4" x2="279.1" y2="314.2" stroke="#333" stroke-width="2.2" /><line x1="270.5" y1="355.2" x2="250.1" y2="330.6" stroke="#333" stroke-width="2.2" /><text class="sm" x="205" y="452" font-size="60" text-anchor="middle" ><tspan>α</tspan></text><text class="sjn" x="210" y="504" font-size="38" text-anchor="middle">角加速度</text><circle cx="310.0" cy="403.0" r="15.1" fill="#fff" stroke="#333" stroke-width="2" /><circle cx="310.0" cy="403.0" r="7.6" fill="#333" stroke="none" stroke-width="1.3" /></g>
+<text class="sj" x="92" y="600" font-size="36" text-anchor="start">速度</text><text class="sm" x="142" y="680" font-size="80" text-anchor="start" ><tspan>v</tspan><tspan font-style="normal" class="up"> = </tspan><tspan>ω</tspan><tspan>r</tspan></text>
+<g id="eom-t1"><text class="sj" x="507" y="58" font-size="40" text-anchor="start" fill="#00b050">運動方程式</text></g>
+<g id="eom-e1"><text class="sm" x="559" y="152" font-size="72" text-anchor="start" ><tspan>F</tspan><tspan font-style="normal" class="up" dy="14.4" font-size="43.2">⊥</tspan><tspan font-style="normal" class="up" dy="-14.4"> = </tspan><tspan>m</tspan><tspan>a</tspan><tspan font-style="normal" class="up" dy="14.4" font-size="43.2">⊥</tspan></text></g>
+<g id="eom-e2a"><text class="sm" x="559" y="304" font-size="72" text-anchor="start" ><tspan>F</tspan><tspan font-style="normal" class="up" dy="14.4" font-size="43.2">⊥</tspan><tspan font-style="normal" class="up" dy="-14.4"> = </tspan><tspan>m</tspan></text></g>
+<g id="eom-e2b"><text class="sm" x="872.5" y="262.5" font-size="72" text-anchor="middle" ><tspan>d</tspan><tspan>v</tspan></text><line x1="804.5" y1="280.5" x2="940.5" y2="280.5" stroke="var(--ink)" stroke-width="4.8" /><text class="sm" x="872.5" y="348.9" font-size="72" text-anchor="middle" ><tspan>d</tspan><tspan>t</tspan></text></g>
+<g id="eom-e2c"><text class="sm" x="952" y="304" font-size="72" text-anchor="start" ><tspan font-style="normal" class="up">= </tspan><tspan>m</tspan></text></g>
+<g id="eom-e2d"><text class="sm" x="1181.5" y="262.5" font-size="72" text-anchor="middle" ><tspan>d</tspan><tspan>ω</tspan><tspan>r</tspan></text><line x1="1097.5" y1="280.5" x2="1265.5" y2="280.5" stroke="var(--ink)" stroke-width="4.8" /><text class="sm" x="1181.5" y="348.9" font-size="72" text-anchor="middle" ><tspan>d</tspan><tspan>t</tspan></text></g>
+<g id="eom-e3a"><text class="sm" x="952" y="476" font-size="72" text-anchor="start" ><tspan font-style="normal" class="up">= </tspan><tspan>m</tspan><tspan>r</tspan></text></g>
+<g id="eom-e3b"><text class="sm" x="1200" y="433.7" font-size="72" text-anchor="middle" ><tspan>d</tspan><tspan>ω</tspan></text><line x1="1138.5" y1="451.7" x2="1261.5" y2="451.7" stroke="var(--ink)" stroke-width="4.8" /><text class="sm" x="1200" y="520.1" font-size="72" text-anchor="middle" ><tspan>d</tspan><tspan>t</tspan></text></g>
+<g id="eom-xr"><path d="M548,262 C430,300 420,560 520,604" fill="none" stroke="#92d050" stroke-width="16"/><polygon fill="#92d050" points="560,616 506,628 524,580"/><text class="sm" x="408" y="458" font-size="76" text-anchor="start" ><tspan font-style="normal" class="up">×</tspan><tspan>r</tspan></text><path d="M1208,492 C1268,515 1262,598 1132,606" fill="none" stroke="#92d050" stroke-width="12"/><polygon fill="#92d050" points="1098,607 1136,588 1136,626"/><text class="sm" x="1146" y="580" font-size="64" text-anchor="start" ><tspan font-style="normal" class="up">×</tspan><tspan>r</tspan></text></g>
+<g id="eom-ul"><rect x="537.9" y="632.2" width="219.2" height="15.1" fill="#ffff00"/></g>
+<g id="eom-e4a"><text class="sm" x="559" y="624" font-size="84" text-anchor="start" ><tspan>r</tspan><tspan font-style="normal" class="up">·</tspan><tspan>F</tspan><tspan font-style="normal" class="up" dy="16.8" font-size="50.4">⊥</tspan><tspan font-style="normal" class="up" dy="-16.8"> =</tspan></text></g>
+<g id="eom-e4b"><text class="sm" x="866" y="624" font-size="84" text-anchor="start" ><tspan>m</tspan><tspan>r</tspan><tspan font-style="normal" class="up" dy="-35.3" font-size="52.1">2</tspan></text></g>
+<g id="eom-e4c"><text class="sm" x="1036" y="624" font-size="84" text-anchor="start" ><tspan>α</tspan></text></g>
+<g id="eom-alab"><line x1="1093.6" y1="609.5" x2="1139.0" y2="624.6" stroke="#404040" stroke-width="2" /><text class="sjn" x="1142" y="652" font-size="32" text-anchor="start">角加速度</text></g>
+<g id="eom-mom"><text class="sjn" x="647.6" y="686" font-size="32" text-anchor="middle">力のモーメント</text></g>
+<g id="eom-obox"><rect x="851.7" y="533.9" width="177.7" height="113.4" rx="16" fill="none" stroke="#ffc000" stroke-width="4" stroke-dasharray="10 7"/></g>
+<g id="eom-ine"><text class="sjn" x="942.4" y="686" font-size="32" text-anchor="middle">慣性モーメント</text></g>
+<g id="eom-t2"><text class="sj" x="507" y="516" font-size="40" text-anchor="start" fill="#00b050">回転の運動方程式</text></g>
+<g id="chara-eomFx"><image id="chara-eom" href="../assets/chara/c.png" width="80" height="150" preserveAspectRatio="none"/></g>
+    </svg></div>
+    <div class="anim-narr below">
+      <div class="note narr-bubble" aria-live="polite">
+        <div class="narr-say" data-step="0" data-pose="c">いよいよ<b>回転の運動方程式</b>です。<br>› で進めてください。</div>
+        <div class="narr-say" data-step="1" data-pose="b">回転軸から距離 \(r\) のところに，質量 \(m\) の物体があります。<br>接線方向に力 \(F_\perp\) がはたらき，接線方向の加速度 \(a_\perp\) が生じているとします。</div>
+        <div class="narr-say" data-step="2" data-pose="c">接線方向について運動方程式を立てると，\(F_\perp = ma_\perp\) となりますね。</div>
+        <div class="narr-say" data-step="3" data-pose="b">加速度は，速度 \(v\) を時間で微分したものなので，\(F_\perp = m\dfrac{dv}{dt}\) と書けますね。</div>
+        <div class="narr-say" data-step="4" data-pose="a">ここで，速度と角速度の関係 \(v = \omega r\) を代入すると，\(m\dfrac{d(\omega r)}{dt}\) となりますね。</div>
+        <div class="narr-say" data-step="5" data-pose="c">半径 \(r\) は一定なので，微分の外に出せます。<br>\(mr\dfrac{d\omega}{dt}\) となりますね。</div>
+        <div class="narr-say" data-step="6" data-pose="c">ここで，両辺に \(r\) をかけます。</div>
+        <div class="narr-say" data-step="7" data-pose="c">左辺は \(r \cdot F_\perp\)，右辺は \(mr^2\dfrac{d\omega}{dt}\) となりますね。</div>
+        <div class="narr-say" data-step="8" data-pose="c">\(\dfrac{d\omega}{dt}\) は角加速度 \(\alpha\) なので，\(r \cdot F_\perp = mr^2\alpha\) と書けますね。</div>
+        <div class="narr-say" data-step="9" data-pose="c">左辺の \(r \cdot F_\perp\) は，回転軸からの距離と力をかけたもの，つまり<b>力のモーメント</b>です。</div>
+        <div class="narr-say" data-step="10" data-pose="c">右辺の \(mr^2\) を<b>慣性モーメント</b>といいます。<br>回しにくさを表す量です。</div>
+        <div class="narr-say" data-step="11" data-pose="c">この式を<b>回転の運動方程式</b>といいます。</div>
+        <div class="narr-say" data-step="12" data-pose="c">\(F = ma\) と見比べると，力が力のモーメントに，質量が慣性モーメントに，加速度が角加速度に入れかわった形ですね。</div>
+        <div class="narr-say" data-step="13" data-pose="e">ここの解説は終わり<br>次に進んでね</div>
+      </div>
+    </div>
+  </div>
+<script>(window.ROT_ANIMS = window.ROT_ANIMS || []).push({"key": "eom", "tracks": [{"el": "eom-t1", "fx": "fade", "at": 0, "dur": 500, "t0": 1400}, {"el": "eom-e1", "fx": "appear", "at": 500, "t0": 1900, "dur": 0}, {"el": "eom-e2a", "fx": "appear", "at": 0, "t0": 2800, "dur": 0}, {"el": "eom-e2b", "fx": "appear", "at": 500, "t0": 3300, "dur": 0}, {"el": "eom-e2c", "fx": "appear", "at": 0, "t0": 4200, "dur": 0}, {"el": "eom-e2d", "fx": "appear", "at": 500, "t0": 4700, "dur": 0}, {"el": "eom-e3a", "fx": "appear", "at": 0, "t0": 5600, "dur": 0}, {"el": "eom-e3b", "fx": "appear", "at": 500, "t0": 6100, "dur": 0}, {"el": "eom-xr", "fx": "wipe", "dir": "up", "at": 0, "dur": 500, "t0": 7000}, {"el": "eom-e4a", "fx": "appear", "at": 0, "t0": 8400, "dur": 0}, {"el": "eom-e4b", "fx": "appear", "at": 500, "t0": 8900, "dur": 0}, {"el": "eom-xr", "fx": "out", "at": 0, "dur": 500, "t0": 9800}, {"el": "eom-e4c", "fx": "appear", "at": 500, "t0": 10300, "dur": 0}, {"el": "eom-alab", "fx": "wipe", "dir": "left", "at": 500, "dur": 500, "t0": 10300}, {"el": "eom-ul", "fx": "wipe", "dir": "left", "at": 0, "dur": 500, "t0": 11600}, {"el": "eom-mom", "fx": "wipe", "dir": "left", "at": 500, "dur": 500, "t0": 12100}, {"el": "eom-obox", "fx": "fade", "at": 0, "dur": 1000, "t0": 13400}, {"el": "eom-ine", "fx": "wipe", "dir": "left", "at": 1000, "dur": 500, "t0": 14400}, {"el": "eom-t2", "fx": "fade", "at": 0, "dur": 500, "t0": 15700}], "dur": 19300, "chara": [{"pose": "c", "flip": false, "x": -100, "y": 13, "w": 80.2, "idle": "sway"}, {"pose": "b", "flip": true, "x": 469.2, "y": 244.5, "w": 91.5}, {"pose": "c", "flip": true, "x": 905, "y": 30, "w": 80.2}, {"pose": "b", "flip": false, "x": 669.2, "y": 322.5, "w": 91.5}, {"pose": "a", "flip": true, "x": 468.5, "y": 525.0, "w": 98.2}, {"pose": "b", "flip": false, "x": 429.2, "y": 774.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 429.2, "y": 774.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 429.2, "y": 774.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 429.2, "y": 774.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 429.2, "y": 774.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 429.2, "y": 774.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 429.2, "y": 774.5, "w": 91.5}, {"pose": "b", "flip": false, "x": 429.2, "y": 774.5, "w": 91.5}, {"pose": "e", "flip": false, "x": -110, "y": 830, "w": 97.5, "idle": "sway2"}], "starts": [0, 1400, 2800, 4200, 5600, 7000, 8400, 9800, 11600, 13400, 15700, 17100, 18500], "speak": [600, 600, 600, 600, 600, 0, 0, 0, 0, 0, 0, 0, 600], "steps": [{"start": 0, "end": 600}, {"start": 1400, "end": 2000}, {"start": 2800, "end": 3400}, {"start": 4200, "end": 4800}, {"start": 5600, "end": 6200}, {"start": 7000, "end": 7600}, {"start": 8400, "end": 9000}, {"start": 9800, "end": 10800}, {"start": 11600, "end": 12600}, {"start": 13400, "end": 14900}, {"start": 15700, "end": 16300}, {"start": 17100, "end": 17700}, {"start": 18500, "end": 19100}], "chH": 150});</script>
+    <div class="print-part">
+      <p>固定された軸を中心に質量 \(m\) の質点が半径 \(r\) で回転しているとき，接線方向の力 \(F_{\perp}\)，接線方向の加速度 \(a_{\perp}\) として運動方程式を立てると，</p>
+      <div class="eq-blank"><span class="eq-q">\(F_{\perp} = ma_{\perp}\)</span></div>
+      <p>接線方向の速度 \(v\)，回転の角速度 \(\omega\) とすれば，</p>
+      <div class="eq-blank hide-ans"><span class="eq-q">\(F_{\perp} =\)</span><span class="val fill"><span data-write="eom:3">\(m\dfrac{dv}{dt}\)</span></span><span class="eq-q">\(=\)</span><span class="val fill"><span data-write="eom:4">\(m\dfrac{d(r\omega)}{dt}\)</span></span><span class="eq-q">\(=\)</span><span class="val fill"><span data-write="eom:5">\(mr\dfrac{d\omega}{dt}\)</span></span></div>
+      <p>両辺に \(r\) を掛け，角加速度 \(\alpha\) とすると，</p>
+      <div class="eq-blank hide-ans"><span class="eq-q">\(r \cdot F_{\perp} =\)</span><span class="val fill"><span data-write="eom:8">\(mr^2\alpha\)</span></span></div>
+      <p>この式を<b>回転の運動方程式</b>という。左辺は<b>力のモーメント</b>，右辺は角加速度 \(\alpha\) に \(mr^2\) を掛けた形となっている。この \(mr^2\) の部分を質点の<b>慣性モーメント</b>という。</p>
+    </div>
+  </section>
+
+  <!-- ================= 例題② ================= -->
+  <section class="card" id="ex2">
+    <h2><span class="tag">例題②</span></h2>
+    <div class="fig-row">
+      <div style="flex:1 1 300px;min-width:0">
+        <p class="statement">質量の無視できる長さ 0.50 m の棒の一端に，質量 4.0 kg の小球を固定し，もう一端を回転軸とした。この棒は，水平面内を自由に回転できる。小球ははじめ，回転角 \(\theta = 0\)〔rad〕の位置に静止しており，時刻 \(t = 0\)〔s〕のときから，小球に大きさ 6.0 N の力を円軌道の接線に沿って上から見て，反時計回りに加え続ける。反時計回りを正とする。</p>
+        <ol class="qs">
+          <li>回転の運動方程式を立て，小球の角加速度 \(\alpha\) を求めよ。</li>
+          <li>時刻 \(t\) における，小球の角速度 \(\omega\) を \(t\) の関数で示せ。</li>
+          <li>時刻 \(t = 2.0\)〔s〕における，小球の回転角を求めよ。</li>
+        </ol>
+      </div>
+      <div class="figure small" style="max-width:240px"><svg class="fig" viewBox="0 0 238 161" role="img" aria-label="長さ0.50 mの棒の一端が回転軸，もう一端に4.0 kgの小球。小球に円軌道の接線方向（上向き）に6.0 Nの力"><circle class="aux-ink" cx="77" cy="88" r="65.0"/><line class="ink rod" x1="77" y1="88" x2="142" y2="88"/><circle cx="77.0" cy="88" r="2.6" fill="#000"/><text class="jp small" x="77" y="80" text-anchor="middle">軸</text><line class="force" x1="142" y1="88" x2="142" y2="42" marker-end="url(#ah-force)"/><text class="lbl small m" x="142" y="34" text-anchor="middle"><tspan font-style="normal">6.0 </tspan><tspan font-style="normal" class="g">N</tspan></text><circle cx="142.0" cy="88" r="5.5" fill="#000"/><text class="jp small" x="151" y="80" text-anchor="start">小球</text><text class="lbl small m" x="151" y="94" text-anchor="start"><tspan font-style="normal">4.0 </tspan><tspan font-style="normal" class="g">kg</tspan></text><path class="ink-thin nofill" d="M77.0,91.0 Q77.0,97.0 82.0,97.0 L104.5,97.0 Q109.5,97.0 109.5,103.0 Q109.5,97.0 114.5,97.0 L137.0,97.0 Q142.0,97.0 142.0,91.0"/><text class="lbl m" x="109.5" y="117" text-anchor="middle"><tspan font-style="normal">0.50 </tspan><tspan font-style="normal" class="g">m</tspan></text></svg></div>
+    </div>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <h4><span class="n">(1)</span>回転の運動方程式</h4>
+      <p>回転の運動方程式 \(r \cdot F_{\perp} = mr^2\alpha\) に，\(r = 0.50\) m，\(F_{\perp} = 6.0\) N，\(m = 4.0\) kg を代入する。力は接線に沿っているので，そのまま \(F_{\perp}\) になる。</p>
+      <div class="eqwrap">\[ 0.50 \times 6.0 = 4.0 \times 0.50^2 \times \alpha \]</div>
+      <p>左辺は力のモーメント 3.0 N・m，右辺の \(4.0 \times 0.50^2 = 1.0\) kg・m² は慣性モーメント。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ 3.0 = 1.0 \times \alpha \qquad\Rightarrow\qquad \alpha = \ans{3.0\,\unit{rad/s²}} \]</div><div class="eq-narrow">\[ \begin{aligned} 3.0 &= 1.0 \times \alpha \\ \Rightarrow\ \alpha &= \ans{3.0\,\unit{rad/s²}} \end{aligned} \]</div></div>
+      <h4><span class="n">(2)</span>角速度</h4>
+      <p>角速度は，角加速度を \(t\) で積分すると求まる。(1) より \(\alpha = 3.0\)（一定）なので</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \omega = \int \alpha\,dt = \int 3.0\,dt = 3.0t + C \]</div><div class="eq-narrow">\[ \begin{aligned} \omega &= \int \alpha\,dt \\ &= \int 3.0\,dt \\ &= 3.0t + C \end{aligned} \]</div></div>
+      <p>積分定数 \(C\) は \(t = 0\) のときの角速度。小球ははじめ静止していたので \(\omega(0) = 0\)，よって \(C = 0\)。</p>
+      <div class="eqwrap">\[ \omega = \ans{3.0t\,\unit{rad/s}} \]</div>
+      <h4><span class="n">(3)</span>回転角</h4>
+      <p>回転角は，角速度を \(t\) で積分すると求まる。\(3.0t\) を積分すると \(\dfrac{3.0}{2}t^2 = 1.5t^2\) になる。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \theta = \int \omega\,dt = \int 3.0t\,dt = 1.5t^2 + C' \]</div><div class="eq-narrow">\[ \begin{aligned} \theta &= \int \omega\,dt \\ &= \int 3.0t\,dt \\ &= 1.5t^2 + C' \end{aligned} \]</div></div>
+      <p>積分定数 \(C'\) は \(t = 0\) のときの回転角。はじめ \(\theta = 0\) の位置にいたので \(C' = 0\)，よって \(\theta = 1.5t^2\)。これに \(t = 2.0\) を代入する。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \theta = 1.5 \times 2.0^2 = \ans{6.0\,\unit{rad}} \]</div><div class="eq-narrow">\[ \begin{aligned} \theta &= 1.5 \times 2.0^2 \\ &= \ans{6.0\,\unit{rad}} \end{aligned} \]</div></div>
+    </div></details>
+    <div class="answer-grid cols3 hide-ans">
+      <div><span class="label">(1)</span><span class="val">\(\alpha = 3.0\)〔rad/s²〕</span></div>
+      <div><span class="label">(2)</span><span class="val">\(\omega = 3.0t\)〔rad/s〕</span></div>
+      <div><span class="label">(3)</span><span class="val">6.0〔rad〕</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 例題③ ================= -->
+  <section class="card" id="ex3">
+    <h2><span class="tag">例題③</span></h2>
+    <p class="statement">質量の無視できる長さ 1.0 m の棒の一端を回転軸として，水平面内を自由に回転ようにした。この棒に (1)～(3) のように質量 2.0 kg 小球を固定し，棒の端に大きさ 8.0 N の力を円軌道の接線に沿って，反時計回りに加え続ける。反時計回りを正とし，小球の角加速度を求めよ。</p>
+    <ol class="qs">
+      <li>図１のように，小球を回転軸から 1.0 m の位置に固定した。</li>
+      <li>図２のように，小球を回転軸から 0.50 m の位置に固定した。</li>
+      <li>図３のように，小球を回転軸から 1.0 m と 0.50 m の位置に2つ固定した。</li>
+    </ol>
+    <div class="fig-grid3">
+      <div class="figure small"><b class="q-plain">図１</b><svg class="fig" viewBox="0 0 250 159" role="img" aria-label="図１：長さ1.0 mの棒の端に2.0 kgの小球。棒の端に上向き（接線方向）に8.0 N"><path class="aux-ink" d="M153.7,109.6 A120.0,120.0 0 0 0 94.0,14.0" marker-end="url(#ah-ink)"/><line class="ink rod" x1="34" y1="117.9" x2="154" y2="117.9"/><circle cx="34" cy="117.92304845413263" r="2.6" fill="#000"/><text class="jp small" x="34" y="109.9" text-anchor="middle">軸</text><line class="force" x1="154" y1="117.9" x2="154" y2="71.9" marker-end="url(#ah-force)"/><text class="lbl small m" x="161" y="79.9" text-anchor="start"><tspan font-style="normal">8.0 </tspan><tspan font-style="normal" class="g">N</tspan></text><circle cx="154.0" cy="117.92304845413263" r="5.5" fill="#000"/><text class="jp small" x="163" y="109.9" text-anchor="start">小球</text><text class="lbl small m" x="163" y="123.9" text-anchor="start"><tspan font-style="normal">2.0 </tspan><tspan font-style="normal" class="g">kg</tspan></text><path class="ink-thin nofill" d="M34.0,120.9 Q34.0,126.9 39.0,126.9 L89.0,126.9 Q94.0,126.9 94.0,132.9 Q94.0,126.9 99.0,126.9 L149.0,126.9 Q154.0,126.9 154.0,120.9"/><text class="lbl m" x="94" y="146.9" text-anchor="middle"><tspan font-style="normal">1.0 </tspan><tspan font-style="normal" class="g">m</tspan></text></svg></div>
+      <div class="figure small"><b class="q-plain">図２</b><svg class="fig" viewBox="0 0 250 159" role="img" aria-label="図２：回転軸から0.50 mの位置に2.0 kgの小球。力8.0 Nは棒の端（1.0 m）に上向き"><path class="aux-ink" d="M153.7,109.6 A120.0,120.0 0 0 0 94.0,14.0" marker-end="url(#ah-ink)"/><line class="ink rod" x1="34" y1="117.9" x2="154" y2="117.9"/><circle cx="34" cy="117.92304845413263" r="2.6" fill="#000"/><text class="jp small" x="34" y="109.9" text-anchor="middle">軸</text><line class="force" x1="154" y1="117.9" x2="154" y2="71.9" marker-end="url(#ah-force)"/><circle class="dot-force" cx="154" cy="117.9" r="3"/><text class="lbl small m" x="161" y="79.9" text-anchor="start"><tspan font-style="normal">8.0 </tspan><tspan font-style="normal" class="g">N</tspan></text><circle cx="94.0" cy="117.92304845413263" r="4.5" fill="#000"/><text class="jp small" x="94" y="95.9" text-anchor="middle">小球</text><text class="lbl small m" x="94" y="109.9" text-anchor="middle"><tspan font-style="normal">2.0 </tspan><tspan font-style="normal" class="g">kg</tspan></text><path class="ink-thin nofill" d="M34.0,120.9 Q34.0,126.9 39.0,126.9 L59.0,126.9 Q64.0,126.9 64.0,132.9 Q64.0,126.9 69.0,126.9 L89.0,126.9 Q94.0,126.9 94.0,120.9"/><text class="lbl m" x="64" y="146.9" text-anchor="middle"><tspan font-style="normal">0.50 </tspan><tspan font-style="normal" class="g">m</tspan></text></svg></div>
+      <div class="figure small"><b class="q-plain">図３</b><svg class="fig" viewBox="0 0 250 159" role="img" aria-label="図３：回転軸から0.50 mと1.0 mの位置に2.0 kgの小球を1つずつ。力8.0 Nは棒の端に上向き"><path class="aux-ink" d="M153.7,109.6 A120.0,120.0 0 0 0 94.0,14.0" marker-end="url(#ah-ink)"/><line class="ink rod" x1="34" y1="117.9" x2="154" y2="117.9"/><circle cx="34" cy="117.92304845413263" r="2.6" fill="#000"/><text class="jp small" x="34" y="109.9" text-anchor="middle">軸</text><line class="force" x1="154" y1="117.9" x2="154" y2="71.9" marker-end="url(#ah-force)"/><text class="lbl small m" x="161" y="79.9" text-anchor="start"><tspan font-style="normal">8.0 </tspan><tspan font-style="normal" class="g">N</tspan></text><circle cx="94.0" cy="117.92304845413263" r="4.5" fill="#000"/><text class="jp small" x="94" y="95.9" text-anchor="middle">小球</text><text class="lbl small m" x="94" y="109.9" text-anchor="middle"><tspan font-style="normal">2.0 </tspan><tspan font-style="normal" class="g">kg</tspan></text><circle cx="154.0" cy="117.92304845413263" r="5.5" fill="#000"/><text class="jp small" x="163" y="109.9" text-anchor="start">小球</text><text class="lbl small m" x="163" y="123.9" text-anchor="start"><tspan font-style="normal">2.0 </tspan><tspan font-style="normal" class="g">kg</tspan></text><path class="ink-thin nofill" d="M34.0,120.9 Q34.0,126.9 39.0,126.9 L89.0,126.9 Q94.0,126.9 94.0,132.9 Q94.0,126.9 99.0,126.9 L149.0,126.9 Q154.0,126.9 154.0,120.9"/><text class="lbl m" x="94" y="146.9" text-anchor="middle"><tspan font-style="normal">1.0 </tspan><tspan font-style="normal" class="g">m</tspan></text></svg></div>
+    </div>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <p>どれも，力は棒の端（回転軸から 1.0 m）に 8.0 N なので，左辺の力のモーメントは \(1.0 \times 8.0 = 8.0\) N・m で同じ。小球の位置で変わるのは右辺の<b>慣性モーメント</b>だけ。</p>
+      <h4><span class="n">(1)</span>小球が 1.0 m の位置</h4>
+      <p>小球の慣性モーメントは \(mr^2 = 2.0 \times 1.0^2 = 2.0\) kg・m²。回転の運動方程式は</p>
+      <div class="eqwrap"><div class="eq-wide">\[ 1.0 \times 8.0 = 2.0 \times 1.0^2 \times \alpha_1 \qquad\Rightarrow\qquad \alpha_1 = \ans{4.0\,\unit{rad/s²}} \]</div><div class="eq-narrow">\[ \begin{aligned} 1.0 \times 8.0 &= 2.0 \times 1.0^2 \times \alpha_1 \\ \Rightarrow\ \alpha_1 &= \ans{4.0\,\unit{rad/s²}} \end{aligned} \]</div></div>
+      <h4><span class="n">(2)</span>小球が 0.50 m の位置</h4>
+      <p>力のモーメントの腕は力の作用点までの 1.0 m のまま，慣性モーメントは小球の位置の 0.50 m で計算する。\(2.0 \times 0.50^2 = 0.50\) kg・m² なので</p>
+      <div class="eqwrap"><div class="eq-wide">\[ 1.0 \times 8.0 = 2.0 \times 0.50^2 \times \alpha_2 \qquad\Rightarrow\qquad \alpha_2 = \frac{8.0}{0.50} = \ans{16\,\unit{rad/s²}} \]</div><div class="eq-narrow">\[ \begin{aligned} 1.0 \times 8.0 &= 2.0 \times 0.50^2 \times \alpha_2 \\ \Rightarrow\ \alpha_2 &= \frac{8.0}{0.50} \\ &= \ans{16\,\unit{rad/s²}} \end{aligned} \]</div></div>
+      <h4><span class="n">(3)</span>小球が2つ</h4>
+      <p>慣性モーメントは，小球1つ1つの \(mr^2\) の<b>和</b>になる。\(2.0 \times 0.50^2 + 2.0 \times 1.0^2 = 0.50 + 2.0 = 2.5\) kg・m² なので</p>
+      <div class="eqwrap"><div class="eq-wide">\[ 1.0 \times 8.0 = (2.0 \times 0.50^2 + 2.0 \times 1.0^2)\,\alpha_3 \qquad\Rightarrow\qquad \alpha_3 = \frac{8.0}{2.5} = \ans{3.2\,\unit{rad/s²}} \]</div><div class="eq-narrow">\[ \begin{aligned} 1.0 \times 8.0 &= (2.0 \times 0.50^2 + 2.0 \times 1.0^2)\,\alpha_3 \\ \Rightarrow\ \alpha_3 &= \frac{8.0}{2.5} \\ &= \ans{3.2\,\unit{rad/s²}} \end{aligned} \]</div></div>
+      <h4>3つを同時に回してみると</h4>
+      <p>同じ 8.0 N で回しはじめたときの回り方を並べた（時間の進み方は 1/4 倍にしてある）。慣性モーメントが小さい図２がいちばん速く回りはじめ，小球が2つの図３がいちばんゆっくり回る。</p>
+      <div class="omega-anim" id="rot3-anim" style="max-width:560px">
+        <div class="anim-head"><b>図１・図２・図３を同時に回したときの解説</b>
+          <span class="anim-ctrl"><button class="btn primary anim-btn" type="button" data-act="play" data-state="paused" aria-label="再生" title="一時停止／再生"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx=".6"/><rect x="9.3" y="2.5" width="3.2" height="11" rx=".6"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button><button class="btn anim-btn" type="button" data-act="reset" aria-label="最初から" title="最初から"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="2.4" height="11" rx=".5"/><path d="M13.5 2.5v11L5.6 8z"/></svg></button></span></div>
+        <div class="anim-panel"><svg class="fig" id="rot3-svg" viewBox="0 0 480 190" role="img" aria-label="図１（α=4.0），図２（α=16），図３（α=3.2）の棒を同時に回すアニメーション。図２がいちばん速く，図３がいちばん遅く回る"></svg></div>
+        <div class="anim-cap" id="rot3-t" style="text-align:right">t = 0.00 s</div>
+      </div>
+      <p class="note" data-pose="b"><b>ポイント</b>　同じ 2.0 kg でも，回転軸に近い (2) は慣性モーメントが (1) の \(\dfrac{1}{4}\) になり，4倍回しやすい。小球を増やした (3) は回しにくくなる。</p>
+    </div></details>
+    <div class="answer-grid cols3 hide-ans">
+      <div><span class="label">(1)</span><span class="val">4.0〔rad/s²〕</span></div>
+      <div><span class="label">(2)</span><span class="val">16〔rad/s²〕</span></div>
+      <div><span class="label">(3)</span><span class="val">3.2〔rad/s²〕</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 練習問題① ================= -->
+  <section class="card" id="pr1">
+    <h2><span class="tag practice">練習問題①</span></h2>
+    <div class="fig-row">
+      <div style="flex:1 1 300px;min-width:0">
+        <p class="statement">半径 0.30 m の車輪があり，外周に点 P をとる。はじめ，車輪は反時計回りに一定の角速度で回転しており，点 P の速さは 1.8 m/s であった。点 P が図の位置（12時の位置）のときに車輪に一定の力でブレーキをかけて減速したところ，2.0 s 後に車輪が停止した。反時計回りを正とする。</p>
+        <ol class="qs">
+          <li>一定の角速度で回転していたときの車輪の角速度を求めよ。</li>
+          <li>車輪が減速しているときの角加速度を求めよ。</li>
+        </ol>
+      </div>
+      <div class="figure small" style="max-width:220px"><svg class="fig" viewBox="0 0 200 160" role="img" aria-label="半径0.30 mの車輪。12時の位置に点P，Pの速さは1.8 m/s（左向き），車輪は反時計回りに回る"><line class="aux-thin" x1="146" y1="86" x2="38" y2="86"/><line class="aux-thin" x1="138.8" y1="59" x2="45.2" y2="113"/><line class="aux-thin" x1="119" y1="39.2" x2="65" y2="132.8"/><line class="aux-thin" x1="92" y1="32" x2="92" y2="140"/><line class="aux-thin" x1="65" y1="39.2" x2="119" y2="132.8"/><line class="aux-thin" x1="45.2" y1="59" x2="138.8" y2="113"/><circle class="ink nofill disk" cx="92" cy="86" r="54"/><path class="ink-thin nofill" d="M128.0,86.0 A36,36 0 1 0 64.4,109.1" marker-end="url(#ah-ink)"/><circle cx="92" cy="86" r="2" fill="#000"/><text class="jp small" x="92" y="155" text-anchor="middle">車輪</text><path class="ink-thin nofill" d="M148,86 Q158,86 158,94 L158,109.0 Q158,113.0 163,113.0 Q158,113.0 158,117.0 L158,132 Q158,140 94,140"/><text class="lbl small m" x="166" y="117" text-anchor="start"><tspan font-style="normal">0.30 </tspan><tspan font-style="normal" class="g">m</tspan></text><circle cx="92.0" cy="32.0" r="4.5" fill="#000"/><text class="lbl m" x="92" y="23" text-anchor="middle"><tspan font-style="normal" class="g">P</tspan></text><line class="vel" x1="89" y1="32" x2="56" y2="32" marker-end="url(#ah-vel)"/><text class="lbl small m" x="52" y="24" text-anchor="end"><tspan font-style="normal">1.8 </tspan><tspan font-style="normal" class="g">m/s</tspan></text></svg></div>
+    </div>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <h4><span class="n">(1)</span>角速度</h4>
+      <p>点 P の速さ \(v\) と角速度 \(\omega\) の関係 \(v = r\omega\) に，\(v = 1.8\) m/s，\(r = 0.30\) m を代入する。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ 1.8 = \omega \times 0.30 \qquad\Rightarrow\qquad \omega = \frac{1.8}{0.30} = \ans{6.0\,\unit{rad/s}} \]</div><div class="eq-narrow">\[ \begin{aligned} 1.8 &= \omega \times 0.30 \\ \Rightarrow\ \omega &= \frac{1.8}{0.30} \\ &= \ans{6.0\,\unit{rad/s}} \end{aligned} \]</div></div>
+      <h4><span class="n">(2)</span>角加速度</h4>
+      <p>一定の力でブレーキをかけたので，角速度は一様に変化する。角速度は 6.0 rad/s から 2.0 s で 0 になったので</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \alpha = \frac{0 - 6.0}{2.0} = \ans{-3.0\,\unit{rad/s²}} \]</div><div class="eq-narrow">\[ \begin{aligned} \alpha &= \frac{0 - 6.0}{2.0} \\ &= \ans{-3.0\,\unit{rad/s²}} \end{aligned} \]</div></div>
+      <p class="note" data-pose="b">マイナスは，正の向き（反時計回り）と逆向きの角加速度，つまり回転が遅くなっていることを表す。</p>
+    </div></details>
+    <div class="answer-grid hide-ans">
+      <div><span class="label">(1)</span><span class="val">6.0〔rad/s〕</span></div>
+      <div><span class="label">(2)</span><span class="val">−3.0〔rad/s²〕</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 練習問題② ================= -->
+  <section class="card" id="pr2">
+    <h2><span class="tag practice">練習問題②</span></h2>
+    <p class="statement">練習問題①において，時刻 \(t = 0\)〔s〕のときにブレーキをかけはじめたとする。また，12時の位置を回転角 \(\theta = 0\)〔rad〕とし，反時計回りを正とする。</p>
+    <ol class="qs">
+      <li>ブレーキをかけてから車輪が停止するまでの角速度 \(\omega\) を \(t\) の関数で示せ。</li>
+      <li>ブレーキをかけてから車輪が停止するまでの回転角 \(\theta\) を \(t\) の関数で示せ。</li>
+      <li>車輪が停止したときの点 P の位置は何時から何時の間か。</li>
+    </ol>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <h4><span class="n">(1)</span>角速度</h4>
+      <p>練習問題① (2) より \(\alpha = -3.0\)（一定）。角速度は角加速度を \(t\) で積分すると求まる。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \omega = \int \alpha\,dt = \int (-3.0)\,dt = -3.0t + C \]</div><div class="eq-narrow">\[ \begin{aligned} \omega &= \int \alpha\,dt \\ &= \int (-3.0)\,dt \\ &= -3.0t + C \end{aligned} \]</div></div>
+      <p>積分定数 \(C\) は \(t = 0\) のときの角速度。ブレーキをかける前は練習問題① (1) の 6.0 rad/s で回っていたので \(\omega(0) = 6.0\)，よって \(C = 6.0\)。</p>
+      <div class="eqwrap">\[ \omega = \ans{-3.0t + 6.0\,\unit{rad/s}} \]</div>
+      <h4><span class="n">(2)</span>回転角</h4>
+      <p>回転角は角速度を \(t\) で積分すると求まる。\(-3.0t\) は \(-\dfrac{3.0}{2}t^2 = -1.5t^2\)，\(6.0\) は \(6.0t\) になる。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \theta = \int \omega\,dt = \int (-3.0t + 6.0)\,dt = -1.5t^2 + 6.0t + C' \]</div><div class="eq-narrow">\[ \begin{aligned} \theta &= \int \omega\,dt \\ &= \int (-3.0t + 6.0)\,dt \\ &= -1.5t^2 + 6.0t + C' \end{aligned} \]</div></div>
+      <p>積分定数 \(C'\) は \(t = 0\) のときの回転角。ブレーキをかけはじめたとき点 P は 12時の位置（\(\theta = 0\)）にいたので \(C' = 0\)。</p>
+      <div class="eqwrap">\[ \theta = \ans{-1.5t^2 + 6.0t\,\unit{rad}} \]</div>
+      <h4><span class="n">(3)</span>停止したときの点 P の位置</h4>
+      <p>車輪は \(t = 2.0\) s で停止する（(1) の式で \(\omega = 0\) とおいても \(t = 2.0\)）。(2) の式に \(t = 2.0\) を代入すると</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \theta = -1.5 \times 2.0^2 + 6.0 \times 2.0 = -6.0 + 12 = 6.0\,\unit{rad} \]</div><div class="eq-narrow">\[ \begin{aligned} \theta &= -1.5 \times 2.0^2 + 6.0 \times 2.0 \\ &= -6.0 + 12 \\ &= 6.0\,\unit{rad} \end{aligned} \]</div></div>
+      <p>1回転は \(2\pi \fallingdotseq 6.28\) rad なので，6.0 rad は1回転より少し手前。度に直すと</p>
+      <div class="eqwrap">\[ 6.0 \times \frac{180^\circ}{\pi} \fallingdotseq 344^\circ \]</div>
+      <p>12時から反時計回りに約 344° 回るので，1回転（360°）まであと約 16°。時計の文字盤の1時間分は 30° なので，点 P は 12時から時計回りに約 16° の位置，つまり<span class="ans-mark">12時から1時の間</span>で止まる。</p>
+      <div class="figure small step-fig" style="max-width:230px;margin:0 auto"><svg class="fig" viewBox="0 0 220 170" role="img" aria-label="12時から反時計回りに6.0 rad（約344°）回ると，点Pは12時から時計回りに約16°の位置，12時と1時の間で止まる"><circle class="ink nofill disk" cx="110" cy="92" r="58"/><line class="ink-thin" x1="110" y1="39" x2="110" y2="34"/><text class="lbl tiny m" x="110" y="27" text-anchor="middle"><tspan font-style="normal">12</tspan></text><line class="ink-thin" x1="136.5" y1="46.1" x2="139" y2="41.8"/><text class="lbl tiny m" x="144.5" y="36.2" text-anchor="middle"><tspan font-style="normal">1</tspan></text><line class="ink-thin" x1="155.9" y1="65.5" x2="160.2" y2="63"/><text class="lbl tiny m" x="169.8" y="61.5" text-anchor="middle"><tspan font-style="normal">2</tspan></text><line class="ink-thin" x1="163" y1="92" x2="168" y2="92"/><text class="lbl tiny m" x="179" y="96" text-anchor="middle"><tspan font-style="normal">3</tspan></text><line class="ink-thin" x1="155.9" y1="118.5" x2="160.2" y2="121"/><text class="lbl tiny m" x="169.8" y="130.5" text-anchor="middle"><tspan font-style="normal">4</tspan></text><line class="ink-thin" x1="136.5" y1="137.9" x2="139" y2="142.2"/><text class="lbl tiny m" x="144.5" y="155.8" text-anchor="middle"><tspan font-style="normal">5</tspan></text><line class="ink-thin" x1="110" y1="145" x2="110" y2="150"/><text class="lbl tiny m" x="110" y="165" text-anchor="middle"><tspan font-style="normal">6</tspan></text><line class="ink-thin" x1="83.5" y1="137.9" x2="81" y2="142.2"/><text class="lbl tiny m" x="75.5" y="155.8" text-anchor="middle"><tspan font-style="normal">7</tspan></text><line class="ink-thin" x1="64.1" y1="118.5" x2="59.8" y2="121"/><text class="lbl tiny m" x="50.2" y="130.5" text-anchor="middle"><tspan font-style="normal">8</tspan></text><line class="ink-thin" x1="57" y1="92" x2="52" y2="92"/><text class="lbl tiny m" x="41" y="96" text-anchor="middle"><tspan font-style="normal">9</tspan></text><line class="ink-thin" x1="64.1" y1="65.5" x2="59.8" y2="63"/><text class="lbl tiny m" x="50.2" y="61.5" text-anchor="middle"><tspan font-style="normal">10</tspan></text><line class="ink-thin" x1="83.5" y1="46.1" x2="81" y2="41.8"/><text class="lbl tiny m" x="75.5" y="36.2" text-anchor="middle"><tspan font-style="normal">11</tspan></text><circle cx="110" cy="92" r="2" fill="#000"/><g class="ans-layer"><path class="ans-thin" d="M110.0,66.0 A26,26 0 1 0 119.0,67.6" marker-end="url(#ah-ans)"/><line class="ans-thin" x1="110" y1="92" x2="126.2" y2="36.3"/><line class="aux-ink" x1="110" y1="92" x2="110" y2="34"/><circle class="dot-ans" cx="126.2" cy="36.3" r="4.5"/><text class="lbl ans-t m" x="130.2" y="52.3" text-anchor="start"><tspan font-style="normal" class="g">P</tspan></text><text class="lbl small ans-t m" x="106" y="136" text-anchor="middle"><tspan font-style="normal">6.0 </tspan><tspan font-style="normal" class="g">rad</tspan></text><path class="ans-thin nofill" d="M121.2,53.6 A40,40 0 0 0 110,52"/><text class="lbl tiny ans-t m" x="115.2" y="64.3" text-anchor="start"><tspan font-style="normal">16°</tspan></text></g></svg></div>
+    </div></details>
+    <div class="answer-grid cols3 hide-ans">
+      <div><span class="label">(1)</span><span class="val">\(\omega = -3.0t + 6.0\)〔rad/s〕</span></div>
+      <div><span class="label">(2)</span><span class="val">\(\theta = -1.5t^2 + 6.0t\)〔rad〕</span></div>
+      <div><span class="label">(3)</span><span class="val">12 時から 1 時</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 練習問題③ ================= -->
+  <section class="card" id="pr3">
+    <h2><span class="tag practice">練習問題③</span></h2>
+    <div class="fig-row">
+      <div style="flex:1 1 300px;min-width:0">
+        <p class="statement">質量の無視できる長さ 0.80 m の棒の一端を回転軸として，水平面内を自由に回転ようにした。この棒に全質量が 8.0 kg の粘土を図１，図２のように固定した。それぞれの粘土は質点として考えてよい。</p>
+        <ol class="qs">
+          <li>図１のように，8.0 kg の粘土を回転軸から 0.80 m の位置に固定した。粘土を含めた棒の慣性モーメントはいくらか。</li>
+          <li>図２のように，粘土を 2.0 kg ずつ回転軸から 0.20 m，0.40 m，0.60 m，0.80 m の位置に4つに分けて固定した。粘土を含めた棒の慣性モーメントはいくらか。</li>
+          <li>図１と図２の棒の回転軸ではないほう端に同じ大きさの力を円軌道の接線に沿って，加え続けたとき，角加速度が大きいのは図１，図２のどちらか。</li>
+        </ol>
+      </div>
+      <div style="flex:0 1 250px;max-width:250px">
+        <div class="figure small" data-draw="力"><b class="q-plain">図１</b><svg class="fig" viewBox="0 0 282 112" role="img" aria-label="図１：長さ0.80 mの棒の端に8 kgの粘土"><line class="ink rod" x1="34" y1="70" x2="186" y2="70"/><circle cx="34" cy="70" r="2.6" fill="#000"/><text class="jp small" x="34" y="62" text-anchor="middle">軸</text><circle cx="186.0" cy="70" r="5.5" fill="#000"/><text class="jp small" x="175" y="48" text-anchor="middle">粘土</text><text class="lbl small m" x="175" y="62" text-anchor="middle"><tspan font-style="normal">8 </tspan><tspan font-style="normal" class="g">kg</tspan></text><g class="ans-layer"><line class="ans" x1="186" y1="70" x2="186" y2="30" marker-end="url(#ah-ans)"/><text class="lbl ans-t m" x="192" y="36" text-anchor="start"><tspan>F</tspan></text></g><path class="ink-thin nofill" d="M34.0,73.0 Q34.0,79.0 39.0,79.0 L105.0,79.0 Q110.0,79.0 110.0,85.0 Q110.0,79.0 115.0,79.0 L181.0,79.0 Q186.0,79.0 186.0,73.0"/><text class="lbl m" x="110" y="99" text-anchor="middle"><tspan font-style="normal">0.80 </tspan><tspan font-style="normal" class="g">m</tspan></text></svg></div>
+        <div class="figure small" data-draw="力"><b class="q-plain">図２</b><svg class="fig" viewBox="0 0 282 112" role="img" aria-label="図２：回転軸から0.20 m，0.40 m，0.60 m，0.80 mの位置に2 kgずつの粘土"><line class="ink rod" x1="34" y1="70" x2="186" y2="70"/><circle cx="34" cy="70" r="2.6" fill="#000"/><text class="jp small" x="34" y="62" text-anchor="middle">軸</text><circle cx="72.0" cy="70" r="4.5" fill="#000"/><text class="jp small" x="72" y="48" text-anchor="middle">粘土</text><text class="lbl small m" x="72" y="62" text-anchor="middle"><tspan font-style="normal">2</tspan><tspan font-style="normal" class="g">kg</tspan></text><circle cx="110.0" cy="70" r="4.5" fill="#000"/><text class="jp small" x="110" y="48" text-anchor="middle">粘土</text><text class="lbl small m" x="110" y="62" text-anchor="middle"><tspan font-style="normal">2</tspan><tspan font-style="normal" class="g">kg</tspan></text><circle cx="148.0" cy="70" r="4.5" fill="#000"/><text class="jp small" x="148" y="48" text-anchor="middle">粘土</text><text class="lbl small m" x="148" y="62" text-anchor="middle"><tspan font-style="normal">2</tspan><tspan font-style="normal" class="g">kg</tspan></text><circle cx="186.0" cy="70" r="5.5" fill="#000"/><text class="jp small" x="175" y="48" text-anchor="middle">粘土</text><text class="lbl small m" x="175" y="62" text-anchor="middle"><tspan font-style="normal">2</tspan><tspan font-style="normal" class="g">kg</tspan></text><g class="ans-layer"><line class="ans" x1="186" y1="70" x2="186" y2="30" marker-end="url(#ah-ans)"/><text class="lbl ans-t m" x="192" y="36" text-anchor="start"><tspan>F</tspan></text></g><path class="ink-thin nofill" d="M34.0,73.0 Q34.0,79.0 39.0,79.0 L105.0,79.0 Q110.0,79.0 110.0,85.0 Q110.0,79.0 115.0,79.0 L181.0,79.0 Q186.0,79.0 186.0,73.0"/><text class="lbl m" x="110" y="99" text-anchor="middle"><tspan font-style="normal">0.80 </tspan><tspan font-style="normal" class="g">m</tspan></text></svg></div>
+      </div>
+    </div>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <h4><span class="n">(1)</span>図１の慣性モーメント</h4>
+      <p>質点の慣性モーメントは \(mr^2\)。棒の質量は無視できるので，粘土の分だけ考える。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I_1 = 8.0 \times 0.80^2 = 5.12 \fallingdotseq \ans{5.1\,\unit{kg・m²}} \]</div><div class="eq-narrow">\[ \begin{aligned} I_1 &= 8.0 \times 0.80^2 \\ &= 5.12 \\ &\fallingdotseq \ans{5.1\,\unit{kg・m²}} \end{aligned} \]</div></div>
+      <h4><span class="n">(2)</span>図２の慣性モーメント</h4>
+      <p>4つの粘土の \(mr^2\) を足す。質量はどれも 2.0 kg なので，2.0 でくくると計算が楽になる。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I_2 = 2.0 \times (0.20^2 + 0.40^2 + 0.60^2 + 0.80^2) = 2.0 \times (0.04 + 0.16 + 0.36 + 0.64) = 2.0 \times 1.2 = \ans{2.4\,\unit{kg・m²}} \]</div><div class="eq-narrow">\[ \begin{aligned} I_2 &= 2.0 \times (0.20^2 + 0.40^2 + 0.60^2 + 0.80^2) \\ &= 2.0 \times (0.04 + 0.16 + 0.36 + 0.64) \\ &= 2.0 \times 1.2 \\ &= \ans{2.4\,\unit{kg・m²}} \end{aligned} \]</div></div>
+      <h4><span class="n">(3)</span>角加速度の比較</h4>
+      <p>どちらも棒の端（0.80 m）に同じ力 \(F\) を加えるので，力のモーメントは \(0.80F\) で等しい。回転の運動方程式をそれぞれ立てると</p>
+      <div class="eqwrap"><div class="eq-wide">\[ 0.80F = 5.12\,\alpha_1, \qquad 0.80F = 2.4\,\alpha_2 \]</div><div class="eq-narrow">\[ \begin{aligned} 0.80F &= 5.12\,\alpha_1 \\ 0.80F &= 2.4\,\alpha_2 \end{aligned} \]</div></div>
+      <p>左辺が同じなので，慣性モーメントが小さい図２のほうが角加速度は大きい（\(\alpha_1 &lt; \alpha_2\)）。答えは<span class="ans-mark">図２</span>。</p>
+      <p class="note" data-pose="b"><b>ポイント</b>　質量の合計は同じ 8.0 kg でも，回転軸の近くに分けて置くと慣性モーメントが小さくなり，回しやすくなる。慣性モーメントは「質量」だけでなく「質量が回転軸からどれだけ離れているか」で決まる。</p>
+    </div></details>
+    <div class="answer-grid cols3 hide-ans">
+      <div><span class="label">(1)</span><span class="val">5.1〔kg・m²〕（5.12）</span></div>
+      <div><span class="label">(2)</span><span class="val">2.4〔kg・m²〕</span></div>
+      <div><span class="label">(3)</span><span class="val">図２</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 直線の運動と回転運動の対応 ================= -->
+  <section class="card" id="corr">
+    <h2 class="bullet-h">直線の運動と回転運動の対応</h2>
+    <p>回転運動の量と式は，直線の運動の量と式を1つずつ置きかえた形になっている。直線の運動で覚えたことが，そのまま回転にも使える。</p>
+    <div style="overflow-x:auto"><table class="data-table wrap-table corr-table">
+      <tr><th></th><th>直線の運動</th><th>回転運動</th><th>つなぐ式</th></tr>
+      <tr><th>位置</th><td>位置 \(x\)〔m〕</td><td>角度 \(\theta\)〔rad〕</td><td>\(x = r\theta\)</td></tr>
+      <tr><th>速さ</th><td>速度 \(v = \dfrac{dx}{dt}\)〔m/s〕</td><td>角速度 \(\omega = \dfrac{d\theta}{dt}\)〔rad/s〕</td><td>\(v = r\omega\)</td></tr>
+      <tr><th>速さの変化</th><td>加速度 \(a = \dfrac{dv}{dt}\)〔m/s²〕</td><td>角加速度 \(\alpha = \dfrac{d\omega}{dt}\)〔rad/s²〕</td><td>\(a_{\perp} = r\alpha\)</td></tr>
+      <tr><th>動かしにくさ</th><td>質量 \(m\)〔kg〕</td><td>慣性モーメント \(mr^2\)〔kg・m²〕</td><td></td></tr>
+      <tr><th>動かすもの</th><td>力 \(F\)〔N〕</td><td>力のモーメント \(rF_{\perp}\)〔N・m〕</td><td></td></tr>
+      <tr><th>運動方程式</th><td>\(F = ma\)</td><td>\(rF_{\perp} = mr^2\alpha\)</td><td></td></tr>
+    </table></div>
+    <p class="note" data-pose="b">「つなぐ式」は，回転軸から \(r\) の点の動きを直線の量で表すときに使う。どれも回転の量に \(r\) をかけると直線の量になる。</p>
+  </section>
+
+</main>
+<script>
+window.addEventListener("DOMContentLoaded", () => Promise.all(["italic 56px KaTeX_Math", "56px KaTeX_Main"].map(f => document.fonts.load(f).catch(() => 0))).then(() => {
+  const NS = "http://www.w3.org/2000/svg", cl = x => Math.max(0, Math.min(1, x)), WALK = 600;
+  (window.ROT_ANIMS || []).forEach(cfg => {
+    const box = document.getElementById("anim-" + cfg.key);
+    const svg = box.querySelector(".anim-panel svg");
+    let defs = svg.querySelector("defs"); if (!defs) { defs = document.createElementNS(NS, "defs"); svg.prepend(defs); }
+    const T = cfg.tracks.map((tr, i) => {
+      const el = document.getElementById(tr.el), o = Object.assign({}, tr, { el });
+      if (tr.fx === "wipe") {
+        const bb = el.getBBox(), m = 16;
+        o.bb = { x: bb.x - m, y: bb.y - m, w: bb.width + 2 * m, h: bb.height + 2 * m };
+        const cp = document.createElementNS(NS, "clipPath"); cp.id = "cw-" + cfg.key + i;
+        o.r = document.createElementNS(NS, "rect"); cp.appendChild(o.r); defs.appendChild(cp);
+        // 回転（スピン）する図形は，回転の内側の要素にクリップを付ける
+        const inner = document.createElementNS(NS, "g"); while (el.firstChild) inner.appendChild(el.firstChild); el.appendChild(inner);
+        inner.setAttribute("clip-path", `url(#${cp.id})`);
+      }
+      return o;
+    });
+    const entrance = new Set(cfg.tracks.filter(t => ["fade", "wipe", "appear"].includes(t.fx)).map(t => t.el));
+    const ease = (p, e) => e === "accdec" ? (p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p)) : p;   // 加速 50%・減速 50%
+    const CH = cfg.chara, ST = cfg.starts, SPK = cfg.speak;
+    const ch = document.getElementById("chara-" + cfg.key), chFx = document.getElementById("chara-" + cfg.key + "Fx");
+    let chNow = null;
+    // スピン：くり返し（スライドの「スライドの終わりまで」）は始まった時刻から時計で回し続ける。
+    // settle は，くり返し回っているものを同じ速さで 0° まで回して止める
+    const reduceM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const SP = {};
+    T.filter(o => o.fx === "spin" || o.fx === "settle").forEach(o => {
+      (SP[o.el.id] = SP[o.el.id] || { el: o.el, ev: [], mode: "static", ang: 0, on: null, cx: o.cx, cy: o.cy }).ev.push(o);
+      if (o.cx != null) SP[o.el.id].cx = o.cx, SP[o.el.id].cy = o.cy;
+    });
+    Object.values(SP).forEach(s => s.ev.sort((a, b) => a.t0 - b.t0));
+    const repPh = (o, now) => reduceM ? 0 : ((now - o.wall) / o.dur) % 1;
+    const spinState = t => Object.values(SP).forEach(s => {
+      const cur = [...s.ev].reverse().find(o => t > 0 && o.t0 <= t);
+      if (!cur) { s.mode = "static"; s.ang = 0; s.on = null; return; }
+      if (cur.fx === "spin" && cur.repeat) {
+        if (s.on !== cur) { s.on = cur; cur.wall = performance.now() - (t - cur.t0); }
+        s.mode = "rep"; return;
+      }
+      if (cur.fx === "settle") {
+        // 同じ速さのまま回り，stop の角度（省略時は 0°）に来たところで止まる
+        if (s.on !== cur) { const r = s.mode === "rep" && s.on && s.on.wall != null ? s.on : null; cur.phi = r ? repPh(r, performance.now()) : 1; cur.per = r ? r.dur : 2000; s.on = cur;
+          const tg = (cur.stop || 0) / 360; cur.fin = r ? (tg > cur.phi + 1e-6 ? tg : tg + 1) : 1 + tg; }
+        s.mode = "static"; s.ang = -360 * Math.min(cur.fin, cur.phi + Math.max(0, t - cur.t0) / cur.per); return;
+      }
+      s.on = cur; s.mode = "static"; s.ang = cur.deg * ease(cl((t - cur.t0) / cur.dur), cur.ease);
+    });
+    const spinLoop = now => Object.values(SP).forEach(s => {
+      const a = s.mode === "rep" ? s.on.deg * ease(repPh(s.on, now), s.on.ease) : s.ang;
+      s.el.setAttribute("transform", a % 360 ? `rotate(${(a % 360).toFixed(2)} ${s.cx} ${s.cy})` : "");
+    });
+    // プリントへの書き込み：data-write="キー:段階" の要素は，その段階まで進むと書かれる
+    const WR = [...document.querySelectorAll(`[data-write^="${cfg.key}:"]`)].map(el => ({ el, k: +el.dataset.write.split(":")[1] }));
+    WR.forEach(w => { const v = w.el.closest(".val"); if (v) v.classList.add("has-write"); });
+    const idle = now => {
+      spinLoop(now);
+      let tf = "";
+      if (chNow && chNow.arrived && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (chNow.idle === "sway") tf = `rotate(${(Math.sin(now / 900 * 2 * Math.PI) * 1).toFixed(3)} ${chNow.fx} ${chNow.fy})`;
+        if (chNow.idle === "sway2") tf = `rotate(${(Math.sin(now / 1600 * 2 * Math.PI) * 2).toFixed(3)} ${chNow.fx} ${chNow.fy})`;   // 左右に 2°
+        if (chNow.idle === "tilt") tf = `rotate(${(-5 * (1 - Math.cos(now / 1400 * 2 * Math.PI)) / 2).toFixed(3)} ${chNow.fx} ${chNow.fy})`;
+        if (chNow.idle === "hop") tf = `translate(0 ${(-Math.abs(Math.sin(now / 900 * 2 * Math.PI)) * 10).toFixed(2)})`;
+      }
+      chFx.setAttribute("transform", tf);
+      requestAnimationFrame(idle);
+    };
+    requestAnimationFrame(idle);
+    const moveChara = t => {
+      const k = ST.filter(s => s < t || (t > 0 && s === t)).length;
+      const to = CH[k], from = CH[Math.max(0, k - 1)];
+      const p = k ? cl((t - ST[k - 1]) / WALK) : 1, e = p * p * (3 - 2 * p);
+      const x = from.x + (to.x - from.x) * e, y = from.y + (to.y - from.y) * e;
+      const hop = Math.sin(Math.PI * p) * 14 * (k && SPK[k - 1] ? 1 : 0);
+      ch.setAttribute("href", "../assets/chara/" + to.pose + ".png");
+      ch.setAttribute("width", to.w);
+      chNow = { arrived: p >= 1, idle: to.idle, fx: x + to.w / 2, fy: y + cfg.chH };
+      const rot = (to.rot || 0) * e + (k ? (from.rot || 0) * (1 - e) : 0), rtf = rot ? `rotate(${rot.toFixed(1)} ${(x + to.w / 2).toFixed(1)} ${(y + cfg.chH / 2).toFixed(1)}) ` : "";
+      ch.setAttribute("transform", rtf + (to.flip ? `translate(${x + to.w} ${y - hop}) scale(-1 1)` : `translate(${x} ${y - hop})`));
+    };
+    const draw = t => {
+      const op = {}, rot = {};
+      T.forEach(o => { op[o.el.id] = entrance.has(o.el.id) ? 0 : 1; });
+      T.forEach(o => {
+        const p = o.dur ? cl((t - o.t0) / o.dur) : (t >= o.t0 ? 1 : 0);
+        if (o.fx === "appear" && t >= o.t0) op[o.el.id] = 1;
+        if (o.fx === "fade" && t >= o.t0) op[o.el.id] = Math.max(op[o.el.id], p);
+        if (o.fx === "out" && t >= o.t0) op[o.el.id] = Math.min(op[o.el.id], 1 - p);   // 消える（フェード・消失）
+        if (o.fx === "wipe") {
+          if (t >= o.t0) op[o.el.id] = 1;
+          const b = o.bb; let x = b.x, y = b.y, w = b.w, h = b.h;
+          if (o.dir === "up") h = b.h * p;
+          if (o.dir === "down") { h = b.h * p; y = b.y + b.h - h; }
+          if (o.dir === "left") w = b.w * p;
+          if (o.dir === "right") { w = b.w * p; x = b.x + b.w - w; }
+          o.r.setAttribute("x", x); o.r.setAttribute("y", y); o.r.setAttribute("width", Math.max(w, 0)); o.r.setAttribute("height", Math.max(h, 0));
+        }
+      });
+      for (const id in op) document.getElementById(id).setAttribute("opacity", op[id]);
+      spinState(t); spinLoop(performance.now());
+      const k = ST.filter(s => s < t || (t > 0 && s === t)).length;
+      WR.forEach(w => w.el.classList.toggle("written", k >= w.k));
+      moveChara(t);
+    };
+    (window.ROT_DEBUG = window.ROT_DEBUG || {})[cfg.key] = { draw, spinLoop, cfg };   // 確認用
+    AnimPlayer(box, { draw, dur: cfg.dur, speaker: ch, speakDelays: SPK, steps: cfg.steps, autoplay: false });
+  });
+}));
+</script>
+</div>
+<script>
+// 例題③：図１・図２・図３を同時に回す（θ = αt²/2，時間は 1/4 倍）
+(() => {
+  const box = document.getElementById("rot3-anim"); if (!box) return;
+  const svg = document.getElementById("rot3-svg"), tl = document.getElementById("rot3-t");
+  const NS = "http://www.w3.org/2000/svg", L = 58, SLOW = 4, TEND = 1.25, HOLD = 1500;
+  const cases = [
+    { name: "図１", a: 4.0, as: "4.0", balls: [1] },
+    { name: "図２", a: 16, as: "16", balls: [0.5] },
+    { name: "図３", a: 3.2, as: "3.2", balls: [0.5, 1] },
+  ];
+  const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); (parent || svg).appendChild(e); return e; };
+  const txt = (x, y, s, cls) => { const e = el("text", { x, y, "text-anchor": "middle", class: cls }); e.textContent = s; return e; };
+  const rods = [], reads = [];
+  cases.forEach((c, i) => {
+    const cx = 80 + i * 160, cy = 92;
+    el("circle", { cx, cy, r: L, class: "aux-ink" });
+    txt(cx, 16, `${c.name}　α = ${c.as} rad/s²`, "jp small");
+    const g = el("g", {});
+    el("line", { x1: cx, y1: cy, x2: cx + L, y2: cy, class: "ink rod" }, g);
+    el("line", { x1: cx + L, y1: cy, x2: cx + L, y2: cy - 30, class: "force", "marker-end": "url(#ah-force)" }, g);
+    c.balls.forEach(b => el("circle", { cx: cx + L * b, cy, r: b === 1 ? 5.5 : 4.5, fill: "#000" }, g));
+    el("circle", { cx, cy, r: 3, fill: "#000" });
+    rods.push({ g, cx, cy, a: c.a });
+    reads.push(txt(cx, 178, "", "jp small"));
+  });
+  let t = 0, last = null, playing = false, holdUntil = 0;   // 手動で始める
+  const btn = box.querySelector('[data-act="play"]');
+  const render = () => {
+    rods.forEach((r, i) => {
+      const th = r.a * t * t / 2;
+      r.g.setAttribute("transform", `rotate(${(-th * 180 / Math.PI).toFixed(2)} ${r.cx} ${r.cy})`);
+      reads[i].textContent = `ω = ${(r.a * t).toFixed(1)} rad/s`;
+    });
+    tl.textContent = `t = ${t.toFixed(2)} s`;
+  };
+  const step = now => {
+    if (!playing) { last = null; return; }
+    if (last !== null) {
+      if (now < holdUntil) { requestAnimationFrame(step); return; }
+      if (t >= TEND) { t = 0; last = now; render(); requestAnimationFrame(step); return; }
+      t = Math.min(TEND, t + (now - last) / 1000 / SLOW);
+      if (t >= TEND) holdUntil = now + HOLD;
+    }
+    last = now; render(); requestAnimationFrame(step);
+  };
+  const setBtn = () => { btn.dataset.state = playing ? "playing" : "paused"; btn.setAttribute("aria-label", playing ? "一時停止" : "再生"); };
+  btn.addEventListener("click", () => { playing = !playing; setBtn(); if (playing) requestAnimationFrame(step); });
+  box.querySelector('[data-act="reset"]').addEventListener("click", () => { t = 0; holdUntil = 0; render(); if (!playing) { playing = true; setBtn(); } last = null; requestAnimationFrame(step); });
+  render();
+})();
+</script>
+</body>
+</html>

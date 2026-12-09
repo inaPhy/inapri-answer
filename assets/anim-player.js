@@ -8,6 +8,7 @@
        steps: [{start, end}, ...],  // クリック1回ぶんの開始・終了時刻（ms）
        speaker: svgのimage要素,      // （任意）スライドの中を動くキャラクター。PC では吹き出しをそのそばに浮かべる
        speakDelays: [ms, ...],      // （任意）クリックごとに，吹き出しを出すまでの時間（キャラクターが歩く時間。動かない段階は 0）
+       autoplay: true,              // （任意）見えたときに自動再生する。既定は false（先生の指示：すべて手動で始める）。false のときは最初の状態（0 / N）から始まる
      });
    箱の中に置くもの：
      .anim-panel（図）／ボタン data-act="reset|prev|play|next"／.anim-count（「3 / 12」）／.mo-steps li[data-at]
@@ -22,7 +23,7 @@
   let active = null;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  window.AnimPlayer = (box, { draw, dur, steps, hold = 3000, speaker = null, speakDelay = 600, speakDelays = null }) => {
+  window.AnimPlayer = (box, { draw, dur, steps, hold = 3000, speaker = null, speakDelay = 600, speakDelays = null, autoplay = false }) => {
     const N = steps.length;
     const btn = box.querySelector('[data-act="play"]');
     const cnt = box.querySelector(".anim-count");
@@ -75,7 +76,7 @@
       const head = { x: C.left + C.width * 0.5, y: C.top + C.height * 0.2 };
       // しっぽの辺：頭が吹き出しのどちら側にあるか（上下左右で一番はみ出している側）
       const sideOf = R => { const o = { "t-left": R.left - head.x, "t-right": head.x - R.right, "t-up": R.top - head.y, "t-down": head.y - R.bottom }; return Object.keys(o).reduce((a, b) => o[b] > o[a] ? b : a); };
-      const Cin = { left: C.left + C.width * 0.08, right: C.right - C.width * 0.08, top: C.top + C.height * 0.03, bottom: C.bottom - C.height * 0.03 };   // 画像の透明なふちを除いた体
+      const Cin = { left: C.left - 12, right: C.right + 12, top: C.top - 4, bottom: C.bottom };   // キャラクターの体＋吹き出しのしっぽの長さ（しっぽが顔にかからないように。10 で先生から指摘）
       // 吹き出しの幅も 3 通り試す（せまい場所なら細長くして入れる）
       const W0 = Math.min(330, P.width * 0.42), g = 10;
       let best = null;
@@ -135,8 +136,8 @@
       const side = floating() ? (row.dataset.side || "t-left") : "t-up";
       row.animate([{ clipPath: WIPE[side] }, { clipPath: "inset(-40px -40px -40px -40px)" }], { duration: 420, easing: "ease-out" });
     };
-    let t = dur, mode = "stop", target = 0, last = null, raf = 0;   // mode: stop / auto / step
-    let cur = N;                                 // いま何回目のクリックまで進んだか（0〜N）
+    let t = autoplay ? dur : 0, mode = "stop", target = 0, last = null, raf = 0;   // mode: stop / auto / step
+    let cur = autoplay ? N : 0;                                 // いま何回目のクリックまで進んだか（0〜N）
     let touched = false;                         // 先生・生徒が操作したら，自動再生を勝手に始めない
 
     // 始まったクリックの数（t=0 は何も始まっていない。時間 0 の段階（薄くするだけ など）は開始時刻ちょうどで数える）
@@ -207,12 +208,12 @@
     box.addEventListener("pointerdown", () => { active = p; });
 
     setMode();
-    render();                                    // 最初は完成形
+    render();                                    // 最初は完成形（autoplay: false のときは最初の状態）
     const replace = () => { setMode(); place(cur, t); render(); };
     wide.addEventListener("change", replace);
     window.addEventListener("resize", () => { clearTimeout(p._rz); p._rz = setTimeout(replace, 150); });
     players.push(p);
-    if (!reduce && "IntersectionObserver" in window) {
+    if (autoplay && !reduce && "IntersectionObserver" in window) {
       let started = false;
       new IntersectionObserver(es => { if (!started && es[0].isIntersecting) { started = true; p.autoStart(); } }, { threshold: .4 }).observe(box);
     }

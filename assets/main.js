@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
       s.insertAdjacentHTML("beforeend", `<span class="guide-sum"><span class="g-say g-closed">まず自分で解いてみよう</span><span class="g-say g-open">解説するよ！</span>${img("d", "g-closed")}${img("c", "g-open")}</span>`);
     });
     // data-guide を付けた要素（開閉式の証明など）にも，同じようにキャラクターを左に立たせる
-    document.querySelectorAll(".note, [data-guide]").forEach(n => {
+    document.querySelectorAll(".note:not(.narr-bubble), [data-guide]").forEach(n => {   // アニメーションの吹き出し（.narr-bubble）は anim-player.js が扱う
       const pose = n.dataset.pose || "b";
       const row = document.createElement("div");
       row.className = "guide-row pose-" + pose;
@@ -130,6 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ansBtn.addEventListener("click", () => {
       shown = !shown;
       document.querySelectorAll(".hide-ans .val").forEach(v => v.classList.toggle("shown", shown));
+      document.body.classList.toggle("ans-all", shown);   // アニメーションで書き込む答え（data-write）も表示する
       ansBtn.setAttribute("aria-pressed", shown);
       ansBtn.textContent = shown ? "答えを隠す" : "答えをすべて表示";
     });
