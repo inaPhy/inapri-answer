@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", setHdr);
 
   // ---- 目次のハイライト ----
-  const links = [...document.querySelectorAll(".toc a")];
+  const links = [...document.querySelectorAll('.toc a[href^="#"]')];   // 「← 一覧に戻る」（../index.html）は除く
   const targets = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   if (targets.length && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => {

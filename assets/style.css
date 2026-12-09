@@ -746,6 +746,12 @@ svg.fig .vh-b { fill: #00b0f0; }
 svg.fig .vh-g { fill: #00b050; }
 svg.fig .proj { stroke: #777; stroke-width: .8; stroke-dasharray: 2 2; fill: none; }
 svg.fig .rms-hi { fill: #ffc000; fill-opacity: .45; stroke: none; }
+svg.fig .curve-pink { stroke: #f99; stroke-width: 2.2; fill: none; }
+svg.fig .pink-t { fill: #e06666; }
+svg.fig .lift { fill: #ffff66; stroke: #999; stroke-width: .8; }
+svg.fig .avg-solid { stroke: #002060; stroke-width: 2.4; fill: none; }
+svg.fig .navy-t { fill: #002060; }
+svg.fig .fill-o { fill: #ffc000; stroke: none; }
 svg.fig .rms-lo { fill: #ffc000; fill-opacity: .12; stroke: #c99a00; stroke-width: .8; stroke-dasharray: 3 2; }
 .figure > b.q-plain:first-child { font-weight: 400; font-size: 1rem; }
 /* 17：角速度のアニメーション */
@@ -811,3 +817,66 @@ svg.fig .b-t { fill: #1f6fd1; }
 .anim-btn[data-state="playing"] .i-play, .anim-btn[data-state="paused"] .i-pause { display: none; }
 svg.fig .b-brace { stroke: #1f6fd1; stroke-width: 1.3; fill: none; }
 svg.fig .pivot-mk { fill: none; stroke: #1f6fd1; stroke-width: 2; }
+/* 進む・戻るつきのアニメーション（assets/anim-player.js） */
+.anim-count { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; align-self: center; margin-right: 2px; white-space: nowrap; }
+.omega-anim .anim-head > b { min-width: 0; }
+@media (max-width: 420px) { .anim-btn { min-width: 34px; padding: 6px 8px; } }
+/* アニメーションのクリックに合わせて，キャラクターが解説する（assets/anim-player.js） */
+.anim-narr { margin: 10px 0 2px; }
+.anim-narr .narr-bubble { min-height: 4.6em; display: grid; align-items: center; }
+.anim-narr .narr-say { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .35s; line-height: 1.75; }
+.anim-narr .narr-say.on { opacity: 1; visibility: visible; }
+/* 吹き出しをスライドの上に置くとき（キャラクターはスライドの中を動く） */
+.anim-narr.top { margin: 4px 0 8px; }
+.anim-narr.top .narr-bubble { margin: 0; border-radius: 12px; position: relative; }
+.anim-narr.top .narr-bubble::after { content: ""; position: absolute; left: 50%; bottom: -10px; border: 8px solid transparent; border-bottom: 0; border-top: 10px solid var(--accent-soft); }
+/* 吹き出し：PC はスライドの中のキャラクターのそばに浮かべる（.float），スマホはスライドの下（anim-player.js が切りかえる） */
+.anim-panel { position: relative; }
+.anim-narr .narr-bubble { position: relative; padding-right: 1.9em; }
+.narr-close { position: absolute; top: 3px; right: 5px; border: 0; background: none; color: var(--muted); font-size: 1.05rem; line-height: 1; padding: 2px 5px; cursor: pointer; border-radius: 6px; }
+.narr-close:hover { background: rgba(0,0,0,.08); color: var(--ink); }
+.anim-narr.closed, .anim-narr.walking { opacity: 0; visibility: hidden; }
+.anim-narr { transition: opacity .3s, visibility .3s; }
+.anim-narr.walking { transition: none; }   /* 歩き出したらすぐ隠す（出すときは anim-player.js がワイプ） */
+.anim-narr.below { margin: 12px 0 2px; }
+.anim-narr.below .narr-bubble::after { content: ""; position: absolute; left: 50%; top: -10px; border: 8px solid transparent; border-top: 0; border-bottom: 10px solid var(--accent-soft); }
+.anim-narr.float { position: absolute; z-index: 3; margin: 0; }
+.anim-narr.float .narr-bubble { margin: 0; min-height: 0; display: block; font-size: .88rem; box-shadow: none; border-radius: 12px; }
+/* 吹き出しを浮き出させる：影はしっぽごと付けたいので，box-shadow ではなく外側の箱に drop-shadow を重ねる */
+.anim-narr.float { filter: drop-shadow(0 4px 7px rgba(31,95,174,.20)) drop-shadow(0 1px 2px rgba(31,95,174,.18)); }   /* 影は黒にせず，吹き出しの青（--accent）で */
+.anim-narr.float .narr-bubble::after { content: ""; position: absolute; border: 8px solid transparent; top: auto; left: auto; }   /* .below のしっぽの位置・色を消してから，向きごとに付けなおす */
+.anim-narr.float .narr-say { display: none; }
+.anim-narr.float .narr-say.on { display: block; opacity: 1; visibility: visible; }
+.anim-narr.float.t-left .narr-bubble::after { left: -10px; top: calc(var(--tail-y) - 8px); border-left: 0; border-right: 10px solid var(--accent-soft); }
+.anim-narr.float.t-right .narr-bubble::after { right: -10px; top: calc(var(--tail-y) - 8px); border-right: 0; border-left: 10px solid var(--accent-soft); }
+.anim-narr.float.t-down .narr-bubble::after { top: auto; bottom: -10px; left: calc(var(--tail-x) - 8px); border-bottom: 0; border-top: 10px solid var(--accent-soft); }
+.anim-narr.float.t-up .narr-bubble::after { top: -10px; left: calc(var(--tail-x) - 8px); border-top: 0; border-bottom: 10px solid var(--accent-soft); }
+
+/* ---------- 18 交流回路の基本：電圧＝赤（プリントの #e00），電流＝青，ベクトル図 ---------- */
+svg.fig .curve-red { stroke: #e00; stroke-width: 2; fill: none; }
+svg.fig .red-t { fill: #e00; }
+svg.fig .vec-r { stroke: #e00; stroke-width: 3; stroke-linecap: round; }
+svg.fig .vh-r { fill: #e00; }
+svg.fig .vec-ax { stroke: var(--axis); stroke-width: 3; stroke-linecap: round; }
+svg.fig .vh-ax { fill: var(--axis); }
+svg.fig .avg-line { stroke: var(--ans); stroke-width: 1.4; stroke-dasharray: 6 4; fill: none; }
+.omega-anim .c-red { color: #e00; } .omega-anim .c-ax { color: var(--axis); }
+.ph-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: center; }
+.ph-row > .figure { flex: 0 1 190px; max-width: 190px; margin: 0; }
+.ph-row > .omega-anim { flex: 1 1 340px; margin: 0; }
+.data-table.compact th, .data-table.compact td { padding: 4px 6px; } @media (max-width: 420px) { .data-table.compact { font-size: .88rem; } .data-table.compact th, .data-table.compact td { padding: 3px 4px; } }
+svg.fig .split-line { stroke: #555; stroke-width: .8; stroke-dasharray: 2 2; }
+.ph-step { display: flex; gap: 6px 14px; align-items: center; margin: 4px 0 10px; }
+.ph-step > .figure { flex: 0 0 180px; max-width: 180px; margin: 0; }
+.ph-step > p { flex: 1 1 auto; margin: 0; }
+@media (max-width: 420px) { .ph-step { flex-direction: column; align-items: stretch; } .ph-step > .figure { align-self: center; } }
+/* 説明文の空欄：プリントに印刷されている式はそのまま，空欄の答えだけぼかす（枠なし） */
+.eq-blank { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3em .45em; margin: 10px 0 10px 1.5em; font-size: 1.12em; }
+.eq-blank .eq-no { margin-left: auto; font-size: .85em; }
+.eq-blank .val.fill { padding: 0 .4em 2px; }
+@media (max-width: 420px) { .eq-blank { margin-left: .5em; } }
+svg.fig .vec-k { stroke: #333; stroke-width: 3; stroke-linecap: round; }
+svg.fig .vh-k { fill: #333; }
+.dir-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
+.dir-btns .btn { min-width: 74px; font-family: var(--serif), serif; }
+.dir-btns .btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
