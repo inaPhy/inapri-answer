@@ -926,3 +926,16 @@ svg.slide text.sjn { font-family: var(--font); font-weight: 400; }
 .hero .overview .ov-kw-h::after { content: "："; }
 .hero .overview .kw { padding: 1px 10px; border-radius: 999px; border: 1px solid var(--line, #ddd); }
 @media (max-width: 560px) { .hero .overview { gap: 10px; } .hero .overview .ov-chara { height: 42px; } }
+
+/* ===== ページの下：前の授業・次の授業へのリンク（キャラクターが外側の上を指す） ===== */
+.unit-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0 8px; }
+.unit-nav-link { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); padding: 8px 4px; border-radius: 12px; }
+.unit-nav-link.prev { justify-content: flex-end; text-align: right; }
+.unit-nav-link.next { justify-content: flex-start; text-align: left; }
+a.unit-nav-link:hover .un-go, a.unit-nav-link:focus-visible .un-go { text-decoration: underline; }
+.unit-nav .un-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.unit-nav .un-name { color: var(--muted); font-size: .85rem; }
+.unit-nav .un-go { font-weight: 700; color: var(--accent, #1f5fae); }
+.unit-nav .un-chara { height: 76px; width: auto; flex: none; }
+.unit-nav .prev .un-chara { transform: scaleX(-1); }   /* 左を向いて左上（前の授業）を指す */
+@media (max-width: 560px) { .unit-nav { gap: 4px; margin: 20px 8px 4px; } .unit-nav-link { gap: 6px; } .unit-nav .un-chara { height: 42px; } .unit-nav .un-go { font-size: .9rem; } .unit-nav .un-name { font-size: .78rem; } }
