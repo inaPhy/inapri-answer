@@ -787,6 +787,13 @@ svg.fig .mo-ext { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 4 3; }
 svg.fig .mo-red line { stroke: #e60012; stroke-width: 3; }
 svg.fig .mo-red polygon, svg.fig .mo-red-f { fill: #e60012; }
 svg.fig .mo-dash { stroke: var(--ink); stroke-width: 1.1; stroke-dasharray: 4 3; }
+/* 11 慣性モーメント：分割した1つ分（緑）・平行軸の定理の板・点線の軸・回転の矢印 */
+svg.fig .seg-green { fill: #a9d18e; stroke: none; }
+svg.fig .plate-top { fill: #e2f0d9; stroke: var(--ink); stroke-width: 1.1; }
+svg.fig .plate-side { fill: #a9d18e; stroke: var(--ink); stroke-width: 1.1; }
+svg.fig .axis-dot { stroke: var(--ink); stroke-width: 2.6; stroke-dasharray: 2 2.4; fill: none; }
+svg.fig .rot-g { stroke: #999; stroke-width: 2.6; fill: none; }
+svg.fig .rot-g-head { fill: #999; stroke: none; }
 svg.fig .mo-ra { stroke: #1f3a6e; stroke-width: 2; fill: none; }
 svg.fig .mo-arm line { stroke: var(--ans); stroke-width: 2.2; }
 svg.fig .mo-arm polygon { fill: var(--ans); }

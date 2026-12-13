@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 慣性モーメント（質点と棒） 解答解説</title>
+<meta name="description" content="イナプリ 応用物理11「慣性モーメント（質点と棒）」の例題・練習問題の解答解説">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css?v=0b321ce6">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/main.js?v=95b3abd2"></script>
+</head>
+<body class="guide">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-ink" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-gray" d="M0,0.5 L10,5 L0,9.5 z"/></marker>
+<marker id="ah-ans" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-ans" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-axis" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-force" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-force" d="M1.5,1.2 L8.6,5 L1.5,8.8"/></marker>
+<marker id="ah-vel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-vel" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-volt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-volt" d="M0,1 L10,5 L0,9 z"/></marker>
+<marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-red" d="M0,1 L10,5 L0,9 z"/></marker>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><rect class="dots-bg" width="4" height="4"/><circle class="dots-st" cx="1" cy="1" r=".5"/><circle class="dots-st" cx="3" cy="3" r=".5"/></pattern>
+<pattern id="dots-g" width="3" height="3" patternUnits="userSpaceOnUse"><rect class="dotsg-bg" width="3" height="3"/><circle class="dotsg-st" cx="1" cy="1" r=".45"/></pattern>
+<pattern id="dots-d" width="2" height="2" patternUnits="userSpaceOnUse"><rect class="dotsg-bg" width="2" height="2"/><circle class="dotsd-st" cx="1" cy="1" r=".6"/></pattern>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect class="hatch-bg" width="7" height="7"/><rect class="hatch-st" width="3" height="7"/></pattern>
+</defs>
+</svg>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="dot"></span><span class="brand-sub">応用物理 </span>解答解説 <small>イナプリ 11</small></a>
+    <div class="tools">
+      <button class="btn" id="show-answers" type="button" aria-pressed="false">答えをすべて表示</button>
+      <button class="btn primary" id="toggle-all" type="button">解説をすべて開く</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="目次">
+    <a class="toc-back" href="../index.html">← 一覧に戻る</a>
+    <div class="toc-title">11 慣性モーメント（質点と棒）</div>
+    <ol>
+      <li><a href="#point">質点の慣性モーメント</a></li>
+      <li><a href="#ex1">例題①</a></li>
+      <li><a href="#rod">棒の慣性モーメント</a></li>
+      <li><a href="#pr1">練習問題①</a></li>
+      <li><a href="#pr2">練習問題②</a></li>
+      <li><a href="#parallel">平行軸の定理</a></li>
+    </ol>
+  </nav>
+
+<main>
+  <section class="hero">
+    <div class="kicker">イナプリ 応用物理 11</div>
+    <h1>慣性モーメント（質点と棒）</h1>
+    <div class="overview">
+      <img class="ov-chara" src="../assets/chara/b.png" alt="" aria-hidden="true">
+      <div class="ov-body">
+      <p class="ov-title">こんなことが学べる</p>
+      <ul class="ov-q">
+        <li>質点がいくつもあるとき，慣性モーメントはどう求めるの？</li>
+        <li>質量が切れ目なく続いている棒の慣性モーメントは，どう求めるの？</li>
+        <li>回転軸の位置をずらすと，慣性モーメントはどう変わるの？</li>
+      </ul>
+      <p class="ov-kw"><span class="ov-kw-h">キーワード</span><span class="kw">慣性モーメント</span><span class="kw">線密度</span><span class="kw">積分</span><span class="kw">平行軸の定理</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 質点の慣性モーメント ================= -->
+  <section class="card" id="point">
+    <h2 class="bullet-h">質点の慣性モーメント</h2>
+    <div class="print-part">
+      <div class="fig-row">
+        <div style="flex:1 1 300px;min-width:0">
+          <p>慣性モーメント（moment of Inertia）の記号は \(I\) で表される。図１のように，質点の質量を \(m\)，回転軸からの距離を \(r\) とすると，慣性モーメント \(I\) は，次式となる。</p>
+          <div class="eq-blank"><span class="eq-q">\(I = mr^2\)</span></div>
+        </div>
+        <div class="figure small" style="max-width:190px"><b class="q-plain">図１</b><svg class="fig" viewBox="0 0 170 135" role="img" aria-label="回転軸から距離rのところを回る質量mの質点（図１）"><circle class="aux-dot" cx="72" cy="64" r="58"/><circle cx="72.0" cy="64.0" r="2.4" fill="#000"/><text class="jp tiny" x="72" y="58" text-anchor="middle">軸</text><circle cx="130.0" cy="64.0" r="4.2" fill="#000"/><text class="jp tiny" x="124" y="55" text-anchor="middle">質点</text><text class="lbl m" x="138" y="69" text-anchor="start"><tspan>m</tspan></text><path class="ink-thin nofill" d="M72.0,67.0 Q72.0,73.0 77.0,73.0 L96.0,73.0 Q101.0,73.0 101.0,79.0 Q101.0,73.0 106.0,73.0 L125.0,73.0 Q130.0,73.0 130.0,67.0"/><text class="lbl m" x="101" y="93" text-anchor="middle"><tspan>r</tspan></text></svg></div>
+      </div>
+      <div class="fig-row">
+        <div style="flex:1 1 300px;min-width:0">
+          <p>例えば，図２のように，回転軸から距離 \(a\)，\(2a\)，\(3a\) に質量 \(m\) の質点があるときの慣性モーメント \(I\) は，次式となる。</p>
+          <div class="eq-blank hide-ans"><span class="eq-q">\(I =\)</span><span class="val fill">\(ma^2 + m(2a)^2 + m(3a)^2 = 14ma^2\)</span></div>
+        </div>
+        <div class="figure small" style="max-width:220px"><b class="q-plain">図２</b><svg class="fig" viewBox="0 0 180 78" role="img" aria-label="回転軸から距離 a，2a，3a の位置にある質量 m の3つの質点（図２）"><line class="ink-thin" x1="14" y1="30" x2="164" y2="30"/><circle cx="14.0" cy="30.0" r="2.4" fill="#000"/><text class="jp tiny" x="14" y="23" text-anchor="middle">軸</text><circle cx="64.0" cy="30.0" r="4.2" fill="#000"/><text class="lbl m" x="64" y="21" text-anchor="middle"><tspan>m</tspan></text><path class="ink-thin nofill" d="M15.0,33.0 Q15.0,39.0 20.0,39.0 L34.0,39.0 Q39.0,39.0 39.0,45.0 Q39.0,39.0 44.0,39.0 L58.0,39.0 Q63.0,39.0 63.0,33.0"/><text class="lbl m" x="39" y="59" text-anchor="middle"><tspan>a</tspan></text><circle cx="114.0" cy="30.0" r="4.2" fill="#000"/><text class="lbl m" x="114" y="21" text-anchor="middle"><tspan>m</tspan></text><path class="ink-thin nofill" d="M65.0,33.0 Q65.0,39.0 70.0,39.0 L84.0,39.0 Q89.0,39.0 89.0,45.0 Q89.0,39.0 94.0,39.0 L108.0,39.0 Q113.0,39.0 113.0,33.0"/><text class="lbl m" x="89" y="59" text-anchor="middle"><tspan>a</tspan></text><circle cx="164.0" cy="30.0" r="4.2" fill="#000"/><text class="lbl m" x="164" y="21" text-anchor="middle"><tspan>m</tspan></text><path class="ink-thin nofill" d="M115.0,33.0 Q115.0,39.0 120.0,39.0 L134.0,39.0 Q139.0,39.0 139.0,45.0 Q139.0,39.0 144.0,39.0 L158.0,39.0 Q163.0,39.0 163.0,33.0"/><text class="lbl m" x="139" y="59" text-anchor="middle"><tspan>a</tspan></text></svg></div>
+      </div>
+      <p>このように，質点が複数ある場合，それぞれの質点の慣性モーメントを足せばよい。一般に，\(n\) 個の質点からなる系で，\(i\) 番目の質点の質量を \(m_i\)，回転軸からの垂直距離を \(r_i\) とすると，慣性モーメント \(I\) は次の和となる。<small>Σとか使ってなんかかっこよいでしょ。早い話，全部足しゃぁえぇ。</small></p>
+      <div class="eq-blank"><span class="eq-q">\(I = \displaystyle\sum_{i=1}^{n} m_i r_i^{\,2}\)</span></div>
+    </div>
+    <details class="sol"><summary>図２の解説</summary><div class="body">
+      <p>3つの質点の \(mr^2\) を1つずつ求めて足す。回転軸からの距離は \(a\)，\(2a\)，\(3a\) なので</p>
+      <div class="eqwrap">\[ I = ma^2 + m(2a)^2 + m(3a)^2 \]</div>
+      <p>\((2a)^2 = 4a^2\)，\((3a)^2 = 9a^2\) なので，\(ma^2\) でくくると</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I = ma^2(1 + 4 + 9) = \ans{14ma^2} \]</div><div class="eq-narrow">\[ \begin{aligned} I &= ma^2(1 + 4 + 9) \\ &= \ans{14ma^2} \end{aligned} \]</div></div>
+      <p class="note" data-pose="b">いちばん外の質点（\(3a\)）だけで \(9ma^2\) と，全体の半分以上をしめています。慣性モーメントは距離の2乗で効くので，回転軸から遠い質量ほど大きくききます。</p>
+    </div></details>
+  </section>
+
+  <!-- ================= 例題① ================= -->
+  <section class="card" id="ex1">
+    <h2><span class="tag">例題①</span></h2>
+    <div class="fig-row">
+      <div style="flex:1 1 300px;min-width:0">
+        <p class="statement">質量の無視できる長さ \(L\) の棒の一端を回転軸とした。図のように，回転軸から \(L\) を4等分した位置に，質量 \(M\) の粘土を4等分（1つ質量が \(M/4\)）して棒に固定した。粘土を含めた棒の慣性モーメント \(I\) はいくらか。ただし，それぞれの粘土は質点として考えてよい。</p>
+      </div>
+      <div class="figure small" style="max-width:250px"><svg class="fig" viewBox="0 0 190 132" role="img" aria-label="質量の無視できる長さLの棒の一端が回転軸。Lを4等分した位置に質量M/4の粘土が4つ"><line class="ink" x1="16" y1="44" x2="176" y2="44"/><circle cx="16.0" cy="44.0" r="2.4" fill="#000"/><text class="jp tiny" x="16" y="36" text-anchor="middle">軸</text><circle cx="56.0" cy="44.0" r="3.8" fill="#000"/><text class="lbl m" x="56" y="25" text-anchor="middle" font-size="11"><tspan>M</tspan></text><line class="ink-thin" x1="50.5" y1="28" x2="61.5" y2="28" style="stroke-width:0.9"/><text class="lbl m" x="56" y="38" text-anchor="middle" font-size="11"><tspan font-style="normal">4</tspan></text><text class="jp tiny" x="56" y="61" text-anchor="middle">粘</text><text class="jp tiny" x="56" y="72" text-anchor="middle">土</text><circle cx="96.0" cy="44.0" r="3.8" fill="#000"/><text class="lbl m" x="96" y="25" text-anchor="middle" font-size="11"><tspan>M</tspan></text><line class="ink-thin" x1="90.5" y1="28" x2="101.5" y2="28" style="stroke-width:0.9"/><text class="lbl m" x="96" y="38" text-anchor="middle" font-size="11"><tspan font-style="normal">4</tspan></text><text class="jp tiny" x="96" y="61" text-anchor="middle">粘</text><text class="jp tiny" x="96" y="72" text-anchor="middle">土</text><circle cx="136.0" cy="44.0" r="3.8" fill="#000"/><text class="lbl m" x="136" y="25" text-anchor="middle" font-size="11"><tspan>M</tspan></text><line class="ink-thin" x1="130.5" y1="28" x2="141.5" y2="28" style="stroke-width:0.9"/><text class="lbl m" x="136" y="38" text-anchor="middle" font-size="11"><tspan font-style="normal">4</tspan></text><text class="jp tiny" x="136" y="61" text-anchor="middle">粘</text><text class="jp tiny" x="136" y="72" text-anchor="middle">土</text><circle cx="176.0" cy="44.0" r="3.8" fill="#000"/><text class="lbl m" x="176" y="25" text-anchor="middle" font-size="11"><tspan>M</tspan></text><line class="ink-thin" x1="170.5" y1="28" x2="181.5" y2="28" style="stroke-width:0.9"/><text class="lbl m" x="176" y="38" text-anchor="middle" font-size="11"><tspan font-style="normal">4</tspan></text><text class="jp tiny" x="176" y="61" text-anchor="middle">粘</text><text class="jp tiny" x="176" y="72" text-anchor="middle">土</text><line class="aux-ink" x1="16" y1="48" x2="16" y2="100"/><line class="aux-ink" x1="176" y1="78" x2="176" y2="100"/><path class="ink-thin nofill" d="M16.0,100.0 Q16.0,106.0 21.0,106.0 L91.0,106.0 Q96.0,106.0 96.0,112.0 Q96.0,106.0 101.0,106.0 L171.0,106.0 Q176.0,106.0 176.0,100.0"/><text class="lbl m" x="96" y="126" text-anchor="middle"><tspan>L</tspan></text></svg></div>
+    </div>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <p>4つの粘土を質点と考えて，それぞれの \(mr^2\) を足す。粘土1つの質量は \(\dfrac{M}{4}\)，回転軸からの距離は近いほうから \(\dfrac{L}{4}\)，\(\dfrac{2L}{4}\)，\(\dfrac{3L}{4}\)，\(\dfrac{4L}{4}\) である。</p>
+      <div class="figure small step-fig" style="max-width:320px;margin:0 auto"><svg class="fig" viewBox="0 0 230 108" role="img" aria-label="4つの粘土の回転軸からの距離は，L/4，2L/4，3L/4，4L/4（＝L）"><line class="ink" x1="16" y1="26" x2="184" y2="26"/><circle cx="16.0" cy="26.0" r="2.4" fill="#000"/><text class="jp tiny" x="16" y="18" text-anchor="middle">軸</text><circle cx="58.0" cy="26.0" r="3.8" fill="#000"/><line class="aux-dot" x1="58" y1="31" x2="58" y2="42"/><line class="ans" x1="16" y1="42" x2="58" y2="42" style="stroke-width:1.3" marker-end="url(#ah-ans)" marker-start="url(#ah-ans)"/><text class="lbl ans-t m" x="62" y="46" text-anchor="start" font-size="11"><tspan>L</tspan><tspan font-style="normal">/4</tspan></text><circle cx="100.0" cy="26.0" r="3.8" fill="#000"/><line class="aux-dot" x1="100" y1="31" x2="100" y2="59"/><line class="ans" x1="16" y1="59" x2="100" y2="59" style="stroke-width:1.3" marker-end="url(#ah-ans)" marker-start="url(#ah-ans)"/><text class="lbl ans-t m" x="104" y="63" text-anchor="start" font-size="11"><tspan font-style="normal">2</tspan><tspan>L</tspan><tspan font-style="normal">/4</tspan></text><circle cx="142.0" cy="26.0" r="3.8" fill="#000"/><line class="aux-dot" x1="142" y1="31" x2="142" y2="76"/><line class="ans" x1="16" y1="76" x2="142" y2="76" style="stroke-width:1.3" marker-end="url(#ah-ans)" marker-start="url(#ah-ans)"/><text class="lbl ans-t m" x="146" y="80" text-anchor="start" font-size="11"><tspan font-style="normal">3</tspan><tspan>L</tspan><tspan font-style="normal">/4</tspan></text><circle cx="184.0" cy="26.0" r="3.8" fill="#000"/><line class="aux-dot" x1="184" y1="31" x2="184" y2="93"/><line class="ans" x1="16" y1="93" x2="184" y2="93" style="stroke-width:1.3" marker-end="url(#ah-ans)" marker-start="url(#ah-ans)"/><text class="lbl ans-t m" x="188" y="97" text-anchor="start" font-size="11"><tspan font-style="normal">4</tspan><tspan>L</tspan><tspan font-style="normal">/4</tspan></text></svg></div>
+      <p>質量がどれも \(\dfrac{M}{4}\)，距離がどれも \(\dfrac{L}{4}\) の何倍かなので，\(\dfrac{M}{4}\left(\dfrac{L}{4}\right)^2\) でくくると計算が楽になる。</p>
+      <div class="eqwrap">\[ \begin{aligned} I &= \frac{M}{4}\left(\frac{L}{4}\right)^2 + \frac{M}{4}\left(\frac{2L}{4}\right)^2 \\ &\qquad + \frac{M}{4}\left(\frac{3L}{4}\right)^2 + \frac{M}{4}\left(\frac{4L}{4}\right)^2 \end{aligned} \]</div>
+      <div class="eqwrap"><div class="eq-wide">\[ = \frac{M}{4} \cdot \frac{L^2}{16}\,(1^2 + 2^2 + 3^2 + 4^2) = \frac{ML^2}{64} \times 30 \]</div><div class="eq-narrow">\[ \begin{aligned}  &= \frac{M}{4} \cdot \frac{L^2}{16}\,(1^2 + 2^2 + 3^2 + 4^2) \\ &= \frac{ML^2}{64} \times 30 \end{aligned} \]</div></div>
+      <p>\(\dfrac{30}{64}\) を約分すると \(\dfrac{15}{32}\) なので</p>
+      <div class="eqwrap">\[ I = \ans{\frac{15}{32}ML^2} \]</div>
+      <p class="note" data-pose="b">全部の粘土を棒の先（\(L\)）にまとめると \(ML^2\) です。4つに分けると，回転軸に近い粘土ができる分だけ小さくなり，約半分（\(\frac{15}{32} \fallingdotseq 0.47\) 倍）になりました。</p>
+    </div></details>
+    <div class="answer-box hide-ans"><div><span class="label">\(I =\)</span><span class="val">\(\dfrac{15}{32}ML^2\)</span></div></div>
+  </section>
+
+  <!-- ================= 棒の慣性モーメント ================= -->
+  <section class="card" id="rod">
+    <h2 class="bullet-h">棒（一次元剛体）の慣性モーメント</h2>
+    <div class="print-part">
+      <p>一次元剛体とは，すべての質点が一直線上に並び，外力が加わっても質点間の距離が一切変化しない理想的な物体のことだが…，単に，<b>細くて変形しない棒</b> だと思えばよし！</p>
+      <div class="figure" style="max-width:520px"><svg class="fig" viewBox="0 0 440 112" role="img" aria-label="質量M，長さLの棒の左端が回転軸。棒を細かく分け，回転軸からrの位置の1つ分の質量dm，長さdr（緑）。回転軸を原点Oとして棒に沿ってr軸をとる"><rect class="seg-green" x="212.0" y="42" width="7.12" height="13"/><rect class="ink-thin nofill" x="34" y="42" width="356" height="13"/><path class="aux-thin" d="M41.1,42 v13 M48.2,42 v13 M55.4,42 v13 M62.5,42 v13 M69.6,42 v13 M76.7,42 v13 M83.8,42 v13 M91.0,42 v13 M98.1,42 v13 M105.2,42 v13 M112.3,42 v13 M119.4,42 v13 M126.6,42 v13 M133.7,42 v13 M140.8,42 v13 M147.9,42 v13 M155.0,42 v13 M162.2,42 v13 M169.3,42 v13 M176.4,42 v13 M183.5,42 v13 M190.6,42 v13 M197.8,42 v13 M204.9,42 v13 M212.0,42 v13 M219.1,42 v13 M226.2,42 v13 M233.4,42 v13 M240.5,42 v13 M247.6,42 v13 M254.7,42 v13 M261.8,42 v13 M269.0,42 v13 M276.1,42 v13 M283.2,42 v13 M290.3,42 v13 M297.4,42 v13 M304.6,42 v13 M311.7,42 v13 M318.8,42 v13 M325.9,42 v13 M333.0,42 v13 M340.2,42 v13 M347.3,42 v13 M354.4,42 v13 M361.5,42 v13 M368.6,42 v13 M375.8,42 v13 M382.9,42 v13"/><circle class="ink-thin body" cx="34" cy="48.5" r="7.5"/><circle cx="34.0" cy="48.5" r="3.4" fill="#000"/><text class="jp tiny" x="26" y="30" text-anchor="middle">回転軸</text><text class="jp tiny" x="215.6" y="14" text-anchor="middle">１つ分の質量（微小質量）</text><text class="lbl m" x="215.6" y="34" text-anchor="middle"><tspan>dm</tspan></text><rect class="aux-thin" x="211.2" y="56" width="8.7" height="4" fill="none"/><path class="aux-thin" d="M217.6,60 L237.6,77"/><text class="jp tiny" x="241.6" y="73" text-anchor="start">１つ分の長さ（微小長さ）</text><text class="lbl m" x="239.6" y="87" text-anchor="start"><tspan>dr</tspan></text><line class="ink" x1="30" y1="92" x2="432" y2="92" marker-end="url(#ah-ink)"/><text class="lbl m" x="438" y="94" text-anchor="start"><tspan>r</tspan></text><line class="aux-dot" x1="34" y1="55" x2="34" y2="92"/><line class="aux-dot" x1="215.6" y1="55" x2="215.6" y2="92"/><line class="aux-dot" x1="390" y1="55" x2="390" y2="92"/><text class="lbl m" x="34" y="107" text-anchor="middle" font-size="11"><tspan font-style="normal">O</tspan></text><text class="lbl m" x="215.6" y="107" text-anchor="middle"><tspan>r</tspan></text><text class="lbl m" x="390" y="107" text-anchor="middle"><tspan>L</tspan></text></svg></div>
+      <p>質量 \(M\)，長さ \(L\) の一様な棒の一端を回転軸とする慣性モーメントを考える。このとき，棒を細かく分割して，質点の集合だとして考えると，それらの質点の慣性モーメントの和が棒の慣性モーメントとなる。上図のように，回転軸に原点をとり，棒に沿って \(r\) 座標を定める。分割した1つ分の質量を \(dm\) とし，その回転軸からの距離を \(r\) とすると，分割した1つ分の慣性モーメント \(I_{1つ}\) は，\(I_{1つ} = dm \cdot r^2\) となり，これを原点 O から長さ \(L\) まで足していけばよいので，この棒の慣性モーメント \(I\) は，</p>
+      <div class="eq-blank hide-ans"><span class="eq-q">\(I =\)</span><span class="val fill">\(\displaystyle\int_0^L r^2\,dm\)</span><span class="eq-no">…(a)</span></div>
+      <p>…と表すことができる。このままでは積分できないので，ちょっと工夫する。仮に，棒を \(N\) 分割すると，1つ分の微小質量 \(dm\) は，棒の質量が \(M\) なので，</p>
+      <div class="eq-blank hide-ans"><span class="eq-q">\(dm =\)</span><span class="val fill">\(\dfrac{M}{N}\)</span><span class="eq-no">…(b)</span></div>
+      <p>また，1つ分の微小長さを \(dr\) とすると，棒の長さ \(L\) を \(N\) 分割しているので，</p>
+      <div class="eq-blank hide-ans"><span class="eq-q">\(dr =\)</span><span class="val fill">\(\dfrac{L}{N}\)</span><span class="eq-no">…(c)</span></div>
+      <p>式(b)，式(c)より，\(N\) を消去して，\(dm\) と \(dr\) の関係式をつくると，</p>
+      <div class="eq-blank hide-ans"><span class="eq-q">\(dm =\)</span><span class="val fill">\(\dfrac{M}{L}\,dr\)</span><span class="eq-no">…(d)</span></div>
+      <p>となる。このとき，\(M/L\) を<b>線密度</b>という。式(a)に式(d)を代入して，積分すると，</p>
+      <div class="eq-blank hide-ans"><span class="eq-q">\(I =\)</span><span class="val fill">\(\displaystyle\int_0^L r^2\,\frac{M}{L}\,dr = \frac{1}{3}ML^2\)</span></div>
+      <p>これで，この棒の慣性モーメントが求められた。</p>
+    </div>
+    <details class="sol"><summary>空欄の解説</summary><div class="body">
+      <h4><span class="n">(a)</span>足し合わせを積分で書く</h4>
+      <p>1つ分の慣性モーメント \(r^2\,dm\) を，回転軸（\(r = 0\)）から棒の先（\(r = L\)）まで足し合わせる。細かく分けたものを足し合わせるのが積分なので</p>
+      <div class="eqwrap">\[ I = \ans{\int_0^L r^2\,dm} \]</div>
+      <h4><span class="n">(b)(c)</span>\(N\) 分割したときの1つ分</h4>
+      <p>質量 \(M\) を \(N\) 等分，長さ \(L\) を \(N\) 等分するので</p>
+      <div class="eqwrap"><div class="eq-wide">\[ dm = \ans{\frac{M}{N}}, \qquad dr = \ans{\frac{L}{N}} \]</div><div class="eq-narrow">\[ \begin{aligned} dm &= \ans{\frac{M}{N}} \\ dr &= \ans{\frac{L}{N}} \end{aligned} \]</div></div>
+      <h4><span class="n">(d)</span>\(N\) を消す</h4>
+      <p>(c) を \(N\) について解くと \(N = \dfrac{L}{dr}\)。これを (b) に代入すると</p>
+      <div class="eqwrap"><div class="eq-wide">\[ dm = \frac{M}{\dfrac{L}{dr}} = \ans{\frac{M}{L}\,dr} \]</div><div class="eq-narrow">\[ \begin{aligned} dm &= \frac{M}{\dfrac{L}{dr}} \\ &= \ans{\frac{M}{L}\,dr} \end{aligned} \]</div></div>
+      <p class="note" data-pose="b">(b) を (c) でわって \(\dfrac{dm}{dr} = \dfrac{M}{L}\) としても同じです。線密度 \(\dfrac{M}{L}\) は「長さ 1 m あたりの質量」で，一様な棒ではどこでも同じ値です。</p>
+      <h4>積分する</h4>
+      <p>(a) の \(dm\) を (d) で置きかえると，\(r\) で積分できる形になる。\(\dfrac{M}{L}\) は定数なので積分の外に出す。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I = \int_0^L r^2\,\frac{M}{L}\,dr = \frac{M}{L}\int_0^L r^2\,dr \]</div><div class="eq-narrow">\[ \begin{aligned} I &= \int_0^L r^2\,\frac{M}{L}\,dr \\ &= \frac{M}{L}\int_0^L r^2\,dr \end{aligned} \]</div></div>
+      <p>\(r^2\) を積分すると \(\dfrac{1}{3}r^3\) になる。これに上端 \(L\) と下端 \(0\) を入れて引くと</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I = \frac{M}{L}\left[\frac{1}{3}r^3\right]_0^L = \frac{M}{L}\left(\frac{L^3}{3} - \frac{0^3}{3}\right) = \ans{\frac{1}{3}ML^2} \]</div><div class="eq-narrow">\[ \begin{aligned} I &= \frac{M}{L}\left[\frac{1}{3}r^3\right]_0^L \\ &= \frac{M}{L}\left(\frac{L^3}{3} - \frac{0^3}{3}\right) \\ &= \ans{\frac{1}{3}ML^2} \end{aligned} \]</div></div>
+      <h4>積分しない求め方：例題①の分け方を無限に細かくする</h4>
+      <p>例題①では棒の質量を4つの粘土に分けた。これを \(n\) 個に分けて，\(n\) をどんどん大きくしていくと棒に近づく。積分を使わずに，この考え方でも \(\dfrac{1}{3}ML^2\) が求まる。</p>
+      <p><b>1. 棒を \(n\) 個の質点に分ける</b>　質量 \(M\) を \(n\) 等分すると1つの質量は \(\dfrac{M}{n}\)。長さ \(L\) を \(n\) 等分した位置に置くので，回転軸からの距離は \(\dfrac{L}{n}\)，\(\dfrac{2L}{n}\)，\(\dfrac{3L}{n}\)，…，\(\dfrac{nL}{n}\)。</p>
+      <p><b>2. 慣性モーメントを総和で表す</b>　質点の慣性モーメント \(mr^2\) を全部足すと</p>
+      <div class="eqwrap">\[ \begin{aligned} I_n &= \frac{M}{n}\left(\frac{L}{n}\right)^2 + \frac{M}{n}\left(\frac{2L}{n}\right)^2 \\ &\qquad + \frac{M}{n}\left(\frac{3L}{n}\right)^2 + \cdots + \frac{M}{n}\left(\frac{nL}{n}\right)^2 \end{aligned} \]</div>
+      <p>どの項にも \(\dfrac{M}{n} \cdot \dfrac{L^2}{n^2} = \dfrac{ML^2}{n^3}\) があるので，くくり出して総和の記号で書くと</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I_n = \frac{ML^2}{n^3}\,(1^2 + 2^2 + 3^2 + \cdots + n^2) = \frac{ML^2}{n^3}\sum_{k=1}^{n} k^2 \]</div><div class="eq-narrow">\[ \begin{aligned} I_n &= \frac{ML^2}{n^3}\,(1^2 + 2^2 + 3^2 + \cdots + n^2) \\ &= \frac{ML^2}{n^3}\sum_{k=1}^{n} k^2 \end{aligned} \]</div></div>
+      <p><b>3. 自然数の2乗の和の公式を使う</b>　数学で学習する公式</p>
+      <div class="eqwrap">\[ \sum_{k=1}^{n} k^2 = \frac{1}{6}n(n+1)(2n+1) \]</div>
+      <p>を使うと</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I_n = \frac{ML^2}{n^3} \cdot \frac{n(n+1)(2n+1)}{6} = \frac{ML^2}{6} \cdot \frac{n+1}{n} \cdot \frac{2n+1}{n} = \frac{ML^2}{6}\left(1 + \frac{1}{n}\right)\left(2 + \frac{1}{n}\right) \]</div><div class="eq-narrow">\[ \begin{aligned} I_n &= \frac{ML^2}{n^3} \cdot \frac{n(n+1)(2n+1)}{6} \\ &= \frac{ML^2}{6} \cdot \frac{n+1}{n} \cdot \frac{2n+1}{n} \\ &= \frac{ML^2}{6}\left(1 + \frac{1}{n}\right)\left(2 + \frac{1}{n}\right) \end{aligned} \]</div></div>
+      <p class="note" data-pose="b">\(n = 4\) を入れると \(\dfrac{ML^2}{6} \cdot \dfrac{5}{4} \cdot \dfrac{9}{4} = \dfrac{15}{32}ML^2\)。例題①の答えと一致します。</p>
+      <p><b>4. 分け方を無限に細かくする</b>　\(n\) を限りなく大きくすると，\(\dfrac{1}{n}\) は限りなく 0 に近づくので</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I = \lim_{n \to \infty} \frac{ML^2}{6}\left(1 + \frac{1}{n}\right)\left(2 + \frac{1}{n}\right) = \frac{ML^2}{6} \times 1 \times 2 = \frac{1}{3}ML^2 \]</div><div class="eq-narrow">\[ \begin{aligned} I &= \lim_{n \to \infty} \frac{ML^2}{6}\left(1 + \frac{1}{n}\right)\left(2 + \frac{1}{n}\right) \\ &= \frac{ML^2}{6} \times 1 \times 2 \\ &= \frac{1}{3}ML^2 \end{aligned} \]</div></div>
+      <p class="note" data-pose="b">積分で求めた値と同じになりました。積分は「細かく分けて足し合わせる」ことを，分け方を無限に細かくして行う計算です。</p>    </div></details>
+  </section>
+
+  <!-- ================= 練習問題① ================= -->
+  <section class="card" id="pr1">
+    <h2><span class="tag practice">練習問題①</span></h2>
+    <p class="statement">以下の文章の空欄に適切な数式を入れて，質量 \(M\)，長さ \(L\) の一様な棒の重心を回転軸とした慣性モーメントを求めよ。</p>
+    <div class="figure" style="max-width:520px"><svg class="fig" viewBox="0 0 440 112" role="img" aria-label="質量M，長さLの棒の中心（重心）が回転軸。回転軸を原点Oとして棒に沿ってr軸をとり，棒は r = −L/2 から L/2 まで。位置rの1つ分の質量dm，長さdr（緑）"><rect class="seg-green" x="283.2" y="42" width="7.12" height="13"/><rect class="ink-thin nofill" x="34" y="42" width="356" height="13"/><path class="aux-thin" d="M41.1,42 v13 M48.2,42 v13 M55.4,42 v13 M62.5,42 v13 M69.6,42 v13 M76.7,42 v13 M83.8,42 v13 M91.0,42 v13 M98.1,42 v13 M105.2,42 v13 M112.3,42 v13 M119.4,42 v13 M126.6,42 v13 M133.7,42 v13 M140.8,42 v13 M147.9,42 v13 M155.0,42 v13 M162.2,42 v13 M169.3,42 v13 M176.4,42 v13 M183.5,42 v13 M190.6,42 v13 M197.8,42 v13 M204.9,42 v13 M212.0,42 v13 M219.1,42 v13 M226.2,42 v13 M233.4,42 v13 M240.5,42 v13 M247.6,42 v13 M254.7,42 v13 M261.8,42 v13 M269.0,42 v13 M276.1,42 v13 M283.2,42 v13 M290.3,42 v13 M297.4,42 v13 M304.6,42 v13 M311.7,42 v13 M318.8,42 v13 M325.9,42 v13 M333.0,42 v13 M340.2,42 v13 M347.3,42 v13 M354.4,42 v13 M361.5,42 v13 M368.6,42 v13 M375.8,42 v13 M382.9,42 v13"/><circle class="ink-thin body" cx="212" cy="48.5" r="7.5"/><circle cx="212.0" cy="48.5" r="3.4" fill="#000"/><text class="jp tiny" x="212" y="30" text-anchor="middle">回転軸</text><text class="lbl m" x="286.8" y="30" text-anchor="middle"><tspan>dm</tspan></text><rect class="aux-thin" x="282.4" y="56" width="8.7" height="4" fill="none"/><path class="aux-thin" d="M288.8,60 L308.8,77"/><text class="lbl m" x="310.8" y="83" text-anchor="start"><tspan>dr</tspan></text><line class="ink" x1="20" y1="92" x2="432" y2="92" marker-end="url(#ah-ink)"/><text class="lbl m" x="438" y="94" text-anchor="start"><tspan>r</tspan></text><line class="aux-dot" x1="34" y1="55" x2="34" y2="92"/><line class="aux-dot" x1="212" y1="55" x2="212" y2="92"/><line class="aux-dot" x1="286.8" y1="55" x2="286.8" y2="92"/><line class="aux-dot" x1="390" y1="55" x2="390" y2="92"/><text class="lbl m" x="34" y="97" text-anchor="middle" font-size="11"><tspan>L</tspan></text><line class="ink-thin" x1="28.5" y1="100" x2="39.5" y2="100" style="stroke-width:0.9"/><text class="lbl m" x="34" y="110" text-anchor="middle" font-size="11"><tspan font-style="normal">2</tspan></text><text class="lbl m" x="25" y="104" text-anchor="middle" font-size="12"><tspan font-style="normal">−</tspan></text><text class="lbl m" x="212" y="106" text-anchor="middle" font-size="11"><tspan font-style="normal">O</tspan></text><text class="lbl m" x="286.8" y="107" text-anchor="middle"><tspan>r</tspan></text><text class="lbl m" x="390" y="97" text-anchor="middle" font-size="11"><tspan>L</tspan></text><line class="ink-thin" x1="384.5" y1="100" x2="395.5" y2="100" style="stroke-width:0.9"/><text class="lbl m" x="390" y="110" text-anchor="middle" font-size="11"><tspan font-style="normal">2</tspan></text></svg></div>
+    <p class="statement">上図のように，回転軸に原点をとり，棒に沿って \(r\) 座標を定める。棒を分割した微小質量を \(dm\) とし，この分割した1つ分の慣性モーメントを <span class="boxed">(1)</span> から <span class="boxed">(2)</span> まで積分すればよいので，この棒の慣性モーメント \(I\) を，積分記号と \(L\)，\(r\)，\(dm\) を用いて表すと，\(I =\) <span class="boxed">(3)</span> となる。棒の線密度 \(\lambda\) を \(M\)，\(L\) を用いて表すと，\(\lambda =\) <span class="boxed">(4)</span> となるので，棒を分割した1つ分の微小長さを \(dr\) とし，\(dm\) を \(M\)，\(L\)，\(dr\) を用いて表すと，\(dm =\) <span class="boxed">(5)</span> となる。式(3)に式(5)を代入して，積分して，\(I\) を \(M\)，\(L\) を用いて表すと，\(I =\) <span class="boxed">(6)</span></p>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <h4><span class="n">(1)(2)</span>積分の範囲</h4>
+      <p>回転軸（重心）は棒の真ん中なので，原点 O から左右に \(\dfrac{L}{2}\) ずつ棒がある。棒の左端は \(r = -\dfrac{L}{2}\)，右端は \(r = \dfrac{L}{2}\)。棒全体を足し合わせるので，左端から右端まで積分する。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ \text{(1)}\ \ans{-\frac{L}{2}}, \qquad \text{(2)}\ \ans{\frac{L}{2}} \]</div><div class="eq-narrow">\[ \begin{aligned} &\text{(1)}\ \ans{-\frac{L}{2}} \\ &\text{(2)}\ \ans{\frac{L}{2}} \end{aligned} \]</div></div>
+      <h4><span class="n">(3)</span>慣性モーメントを積分で表す</h4>
+      <p>1つ分の慣性モーメントは \(r^2\,dm\)。これを (1) から (2) まで足し合わせるので</p>
+      <div class="eqwrap">\[ I = \ans{\int_{-\frac{L}{2}}^{\frac{L}{2}} r^2\,dm} \]</div>
+      <p class="note" data-pose="b">原点の左側（\(r &lt; 0\)）でも \(r^2\) は正なので，左側の部分の慣性モーメントもちゃんとプラスで足されます。</p>
+      <h4><span class="n">(4)</span>線密度</h4>
+      <p>線密度は長さ 1 m あたりの質量。質量 \(M\) を長さ \(L\) でわる。</p>
+      <div class="eqwrap">\[ \lambda = \ans{\frac{M}{L}} \]</div>
+      <h4><span class="n">(5)</span>\(dm\) を \(dr\) で表す</h4>
+      <p>長さ \(dr\) の部分の質量は，線密度に長さをかけたものなので</p>
+      <div class="eqwrap"><div class="eq-wide">\[ dm = \lambda\,dr = \ans{\frac{M}{L}\,dr} \]</div><div class="eq-narrow">\[ \begin{aligned} dm &= \lambda\,dr \\ &= \ans{\frac{M}{L}\,dr} \end{aligned} \]</div></div>
+      <h4><span class="n">(6)</span>積分する</h4>
+      <p>(3) の \(dm\) を (5) で置きかえ，定数 \(\dfrac{M}{L}\) を積分の外に出す。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I = \int_{-\frac{L}{2}}^{\frac{L}{2}} r^2\,\frac{M}{L}\,dr = \frac{M}{L}\left[\frac{1}{3}r^3\right]_{-\frac{L}{2}}^{\frac{L}{2}} \]</div><div class="eq-narrow">\[ \begin{aligned} I &= \int_{-\frac{L}{2}}^{\frac{L}{2}} r^2\,\frac{M}{L}\,dr \\ &= \frac{M}{L}\left[\frac{1}{3}r^3\right]_{-\frac{L}{2}}^{\frac{L}{2}} \end{aligned} \]</div></div>
+      <p>上端 \(\dfrac{L}{2}\) と下端 \(-\dfrac{L}{2}\) を入れて引く。\(\left(\dfrac{L}{2}\right)^3 = \dfrac{L^3}{8}\)，\(\left(-\dfrac{L}{2}\right)^3 = -\dfrac{L^3}{8}\) なので</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I = \frac{M}{L} \cdot \frac{1}{3}\left\{\frac{L^3}{8} - \left(-\frac{L^3}{8}\right)\right\} = \frac{M}{L} \cdot \frac{1}{3} \cdot \frac{L^3}{4} = \ans{\frac{1}{12}ML^2} \]</div><div class="eq-narrow">\[ \begin{aligned} I &= \frac{M}{L} \cdot \frac{1}{3}\left\{\frac{L^3}{8} - \left(-\frac{L^3}{8}\right)\right\} \\ &= \frac{M}{L} \cdot \frac{1}{3} \cdot \frac{L^3}{4} \\ &= \ans{\frac{1}{12}ML^2} \end{aligned} \]</div></div>
+      <p class="note" data-pose="b">一端が回転軸のとき（\(\frac{1}{3}ML^2\)）の \(\frac{1}{4}\) になりました。回転軸を真ん中にすると，棒のどの部分も回転軸から \(\frac{L}{2}\) 以内に収まるので，回しやすくなります。</p>
+    </div></details>
+    <div class="answer-grid cols3 hide-ans">
+      <div><span class="label">(1)</span><span class="val">\(-\dfrac{L}{2}\)</span></div>
+      <div><span class="label">(2)</span><span class="val">\(\dfrac{L}{2}\)</span></div>
+      <div><span class="label">(3)</span><span class="val">\(\displaystyle\int_{-\frac{L}{2}}^{\frac{L}{2}} r^2\,dm\)</span></div>
+      <div><span class="label">(4)</span><span class="val">\(\dfrac{M}{L}\)</span></div>
+      <div><span class="label">(5)</span><span class="val">\(\dfrac{M}{L}\,dr\)</span></div>
+      <div><span class="label">(6)</span><span class="val">\(\dfrac{1}{12}ML^2\)</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 練習問題② ================= -->
+  <section class="card" id="pr2">
+    <h2><span class="tag practice">練習問題②</span></h2>
+    <div class="fig-row">
+      <div style="flex:1 1 300px;min-width:0">
+        <p class="statement">質量 \(M\)，長さ \(L\) の一様な棒の回転軸を (1)～(3) としたときの慣性モーメントをそれぞれ求めよ。</p>
+        <ol class="qs">
+          <li>棒の両端を 1：3 に内分する点</li>
+          <li>棒の両端を 1：3 に外分する点</li>
+          <li>棒の重心から棒に垂直に \(\dfrac{L}{2}\) 離れた点</li>
+        </ol>
+      </div>
+      <div style="flex:0 1 270px;max-width:270px">
+        <div class="figure small"><b class="q-plain">(1)</b><svg class="fig" viewBox="0 0 200 62" role="img" aria-label="回転軸が棒の両端を1：3に内分する点にある"><line class="plate" x1="20" y1="42" x2="180" y2="42"/><path class="ink-thin nofill" d="M20.0,40 C20.0,18.0 60.0,18.0 60.0,40"/><circle class="ink-thin body" cx="40" cy="23.5" r="6.5"/><text class="lbl m" x="40" y="27.5" text-anchor="middle" font-size="10"><tspan font-style="normal">1</tspan></text><path class="ink-thin nofill" d="M60.0,40 C60.0,10.0 180.0,10.0 180.0,40"/><circle class="ink-thin body" cx="120" cy="17.5" r="6.5"/><text class="lbl m" x="120" y="21.5" text-anchor="middle" font-size="10"><tspan font-style="normal">3</tspan></text><circle cx="60.0" cy="42.0" r="3" fill="#000"/><text class="jp tiny" x="60" y="56" text-anchor="middle">軸</text></svg></div>
+        <div class="figure small"><b class="q-plain">(2)</b><svg class="fig" viewBox="0 0 270 82" role="img" aria-label="回転軸が棒の両端を1：3に外分する点にある（棒の左端の外側）"><line class="aux-ink" x1="18" y1="42" x2="98" y2="42"/><line class="plate" x1="98" y1="42" x2="258" y2="42"/><path class="ink-thin nofill" d="M18.0,40 C18.0,14.0 98.0,14.0 98.0,40"/><circle class="ink-thin body" cx="58" cy="20.5" r="6.5"/><text class="lbl m" x="58" y="24.5" text-anchor="middle" font-size="10"><tspan font-style="normal">1</tspan></text><path class="ink-thin nofill" d="M18.0,44 C18.0,70.0 258.0,70.0 258.0,44"/><circle class="ink-thin body" cx="138" cy="63.5" r="6.5"/><text class="lbl m" x="138" y="67.5" text-anchor="middle" font-size="10"><tspan font-style="normal">3</tspan></text><circle cx="18.0" cy="42.0" r="3" fill="#000"/><text class="jp tiny" x="18" y="56" text-anchor="middle">軸</text></svg></div>
+        <div class="figure small"><b class="q-plain">(3)</b><svg class="fig" viewBox="0 0 200 100" role="img" aria-label="回転軸が棒の重心から棒に垂直にL/2はなれた点にある"><line class="plate" x1="20" y1="18" x2="180" y2="18"/><line class="aux-ink" x1="100" y1="20" x2="100" y2="82"/><path class="aux-thin" d="M100.0,27 h-7 v-7"/><path class="ink-thin nofill" d="M102.0,21 C118.0,38 118.0,64 102.0,80"/><text class="lbl m" x="124" y="48" text-anchor="middle" font-size="11"><tspan>L</tspan></text><line class="ink-thin" x1="118.5" y1="51" x2="129.5" y2="51" style="stroke-width:0.9"/><text class="lbl m" x="124" y="61" text-anchor="middle" font-size="11"><tspan font-style="normal">2</tspan></text><circle cx="100.0" cy="82.0" r="3" fill="#000"/><text class="jp tiny" x="100" y="96" text-anchor="middle">軸</text></svg></div>
+      </div>
+    </div>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <p>練習問題①と同じように，回転軸を原点として棒に沿って \(r\) 座標をとり，\(dm = \dfrac{M}{L}\,dr\) を使って \(r^2\,dm\) を棒の端から端まで積分する。棒が \(r\) 座標のどこからどこまであるかが，(1)～(3) で変わる。</p>
+      <h4><span class="n">(1)</span>1：3 に内分する点</h4>
+      <p>棒の長さ \(L\) を 1：3 に分けるので，回転軸から左端までが \(\dfrac{L}{4}\)，右端までが \(\dfrac{3L}{4}\)。棒は \(r = -\dfrac{L}{4}\) から \(r = \dfrac{3L}{4}\) まである。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I_1 = \int_{-\frac{L}{4}}^{\frac{3L}{4}} r^2\,\frac{M}{L}\,dr = \frac{M}{L}\left[\frac{1}{3}r^3\right]_{-\frac{L}{4}}^{\frac{3L}{4}} \]</div><div class="eq-narrow">\[ \begin{aligned} I_1 &= \int_{-\frac{L}{4}}^{\frac{3L}{4}} r^2\,\frac{M}{L}\,dr \\ &= \frac{M}{L}\left[\frac{1}{3}r^3\right]_{-\frac{L}{4}}^{\frac{3L}{4}} \end{aligned} \]</div></div>
+      <p>\(\left(\dfrac{3L}{4}\right)^3 = \dfrac{27L^3}{64}\)，\(\left(-\dfrac{L}{4}\right)^3 = -\dfrac{L^3}{64}\) なので</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I_1 = \frac{M}{3L}\left(\frac{27L^3}{64} + \frac{L^3}{64}\right) = \frac{M}{3L} \cdot \frac{28L^3}{64} = \ans{\frac{7}{48}ML^2} \]</div><div class="eq-narrow">\[ \begin{aligned} I_1 &= \frac{M}{3L}\left(\frac{27L^3}{64} + \frac{L^3}{64}\right) \\ &= \frac{M}{3L} \cdot \frac{28L^3}{64} \\ &= \ans{\frac{7}{48}ML^2} \end{aligned} \]</div></div>
+      <h4><span class="n">(2)</span>1：3 に外分する点</h4>
+      <p>回転軸は棒の外（左端の外側）にあり，回転軸から左端までと右端までの長さの比が 1：3。左端までを \(x\) とすると右端までは \(3x\) で，その差が棒の長さ \(L\) になる。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ 3x - x = L \qquad\Rightarrow\qquad x = \frac{L}{2} \]</div><div class="eq-narrow">\[ \begin{aligned} 3x - x &= L \\ \Rightarrow\ x &= \frac{L}{2} \end{aligned} \]</div></div>
+      <p>よって棒は \(r = \dfrac{L}{2}\) から \(r = \dfrac{3L}{2}\) まである。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I_2 = \int_{\frac{L}{2}}^{\frac{3L}{2}} r^2\,\frac{M}{L}\,dr = \frac{M}{3L}\left\{\left(\frac{3L}{2}\right)^3 - \left(\frac{L}{2}\right)^3\right\} \]</div><div class="eq-narrow">\[ \begin{aligned} I_2 &= \int_{\frac{L}{2}}^{\frac{3L}{2}} r^2\,\frac{M}{L}\,dr \\ &= \frac{M}{3L}\left\{\left(\frac{3L}{2}\right)^3 - \left(\frac{L}{2}\right)^3\right\} \end{aligned} \]</div></div>
+      <div class="eqwrap"><div class="eq-wide">\[ = \frac{M}{3L}\left(\frac{27L^3}{8} - \frac{L^3}{8}\right) = \frac{M}{3L} \cdot \frac{26L^3}{8} = \ans{\frac{13}{12}ML^2} \]</div><div class="eq-narrow">\[ \begin{aligned}  &= \frac{M}{3L}\left(\frac{27L^3}{8} - \frac{L^3}{8}\right) \\ &= \frac{M}{3L} \cdot \frac{26L^3}{8} \\ &= \ans{\frac{13}{12}ML^2} \end{aligned} \]</div></div>
+      <h4><span class="n">(3)</span>重心から棒に垂直に \(\dfrac{L}{2}\) 離れた点</h4>
+      <p>回転軸は棒の上にない。棒に沿った \(r\) 座標（原点は重心，棒は \(r = -\dfrac{L}{2}\) から \(\dfrac{L}{2}\)）をとると，位置 \(r\) の部分から回転軸までの距離は，三平方の定理より \(\sqrt{r^2 + \left(\dfrac{L}{2}\right)^2}\)。慣性モーメントにはこの距離の2乗を使うので，1つ分は \(\left(r^2 + \dfrac{L^2}{4}\right)dm\) になる。</p>
+      <div class="figure small step-fig" style="max-width:320px;margin:0 auto"><svg class="fig" viewBox="0 0 300 158" role="img" aria-label="重心Gから棒に沿ってrの位置にある1つ分dm。重心から回転軸までL/2。dmから回転軸までの距離は直角三角形の斜辺で，√(r²+(L/2)²)"><line class="plate" x1="30" y1="34" x2="230" y2="34"/><rect class="seg-green" x="188.0" y="30" width="8" height="8" stroke="#000" stroke-width=".8"/><text class="lbl m" x="192" y="25" text-anchor="middle" font-size="12"><tspan>dm</tspan></text><line class="aux-ink" x1="130" y1="34" x2="130" y2="134"/><path class="aux-thin" d="M130.0,43 h9 v-9"/><circle cx="130.0" cy="34" r="2.6" fill="#000"/><text class="lbl m" x="126" y="26" text-anchor="end" font-size="12"><tspan font-style="normal" class="g">G</tspan></text><circle cx="130.0" cy="134.0" r="3" fill="#000"/><text class="jp tiny" x="130" y="149" text-anchor="middle">軸</text><path class="ink-thin nofill" d="M131.0,30.0 Q131.0,26.0 136.0,26.0 L156.0,26.0 Q161.0,26.0 161.0,22.0 Q161.0,26.0 166.0,26.0 L186.0,26.0 Q191.0,26.0 191.0,30.0"/><text class="lbl m" x="161" y="16" text-anchor="middle"><tspan>r</tspan></text><text class="lbl m" x="124" y="86" text-anchor="end" font-size="12"><tspan>L</tspan><tspan font-style="normal">/2</tspan></text><line class="ans" x1="192" y1="34" x2="130" y2="134" style="stroke-width:1.6"/><text class="lbl ans-t m" x="188" y="108" text-anchor="start" font-size="12"><tspan>r</tspan><tspan dy="-6" font-size="70%" font-style="normal">2</tspan><tspan dy="6" font-style="normal">+(</tspan><tspan>L</tspan><tspan font-style="normal">/2)</tspan><tspan dy="-6" font-size="70%" font-style="normal">2</tspan></text><path class="ans-thin" d="M175.0,103.0 l3,-2 l4,8 l5,-18 H251.0"/><text class="lbl m" x="30" y="52" text-anchor="middle" font-size="11"><tspan font-style="normal">−</tspan><tspan>L</tspan><tspan font-style="normal">/2</tspan></text><text class="lbl m" x="230" y="52" text-anchor="middle" font-size="11"><tspan>L</tspan><tspan font-style="normal">/2</tspan></text></svg></div>
+      <p>\(dm = \dfrac{M}{L}\,dr\) を使って，\(r = -\dfrac{L}{2}\) から \(\dfrac{L}{2}\) まで積分する。\(r^2\) を積分すると \(\dfrac{r^3}{3}\)，定数 \(\dfrac{L^2}{4}\) を積分すると \(\dfrac{L^2}{4}r\) になる。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I_3 = \int_{-\frac{L}{2}}^{\frac{L}{2}} \left(r^2 + \frac{L^2}{4}\right)\frac{M}{L}\,dr = \frac{M}{L}\left[\frac{r^3}{3} + \frac{L^2}{4}r\right]_{-\frac{L}{2}}^{\frac{L}{2}} \]</div><div class="eq-narrow">\[ \begin{aligned} I_3 &= \int_{-\frac{L}{2}}^{\frac{L}{2}} \left(r^2 + \frac{L^2}{4}\right)\frac{M}{L}\,dr \\ &= \frac{M}{L}\left[\frac{r^3}{3} + \frac{L^2}{4}r\right]_{-\frac{L}{2}}^{\frac{L}{2}} \end{aligned} \]</div></div>
+      <p>上端 \(r = \dfrac{L}{2}\) と下端 \(r = -\dfrac{L}{2}\) を代入して引く。</p>
+      <div class="eqwrap">\[ I_3 = \frac{M}{L}\left\{\left(\frac{L^3}{24} + \frac{L^3}{8}\right) - \left(-\frac{L^3}{24} - \frac{L^3}{8}\right)\right\} \]</div>
+      <div class="eqwrap"><div class="eq-wide">\[ = \frac{M}{L}\left(\frac{L^3}{12} + \frac{L^3}{4}\right) = \frac{M}{L} \cdot \frac{L^3}{3} = \ans{\frac{1}{3}ML^2} \]</div><div class="eq-narrow">\[ \begin{aligned}  &= \frac{M}{L}\left(\frac{L^3}{12} + \frac{L^3}{4}\right) \\ &= \frac{M}{L} \cdot \frac{L^3}{3} \\ &= \ans{\frac{1}{3}ML^2} \end{aligned} \]</div></div>
+      <h4>別解</h4>
+      <p>このページの最後の<a href="#parallel">平行軸の定理</a> \(I' = I_\text{G} + Md^2\) を使うと，積分しなくても求まる（平行軸の定理の解説で解いている）。</p>
+    </div></details>
+    <div class="answer-grid cols3 hide-ans">
+      <div><span class="label">(1)</span><span class="val">\(\dfrac{7}{48}ML^2\)</span></div>
+      <div><span class="label">(2)</span><span class="val">\(\dfrac{13}{12}ML^2\)</span></div>
+      <div><span class="label">(3)</span><span class="val">\(\dfrac{1}{3}ML^2\)</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 平行軸の定理 ================= -->
+  <section class="card" id="parallel">
+    <h2 class="bullet-h">平行軸の定理（シュタイナーの定理）</h2>
+    <div class="print-part">
+      <div class="fig-row">
+        <div style="flex:1 1 300px;min-width:0">
+          <p>質量 \(M\) の物体の重心を通る軸まわりの慣性モーメント \(I_\text{G}\) と，その軸と平行に距離 \(d\) だけ離れた軸まわりの慣性モーメント \(I'\) の関係は次式となる。</p>
+          <div class="eq-blank hide-ans"><span class="eq-q">\(I' =\)</span><span class="val fill">\(I_\text{G} + Md^2\)</span></div>
+        </div>
+        <div class="figure small" style="max-width:260px"><svg class="fig" viewBox="0 0 230 215" role="img" aria-label="質量Mの板。重心Gを通る回転軸のまわりの慣性モーメントI_G。その軸と平行に距離dだけはなれた回転軸（点線）のまわりの慣性モーメントI′"><rect class="ink-thin body" x="126.5" y="141" width="7" height="68" rx="3"/><path class="plate-side" transform="translate(0,9)" d="M18,140 C14,118 70,110 118,113 C168,104 214,116 212,138 C210,160 168,170 118,166 C62,172 22,162 18,140 Z"/><path class="plate-side" d="M18,140 L18,149 M212,138 L212,147"/><path class="plate-top" d="M18,140 C14,118 70,110 118,113 C168,104 214,116 212,138 C210,160 168,170 118,166 C62,172 22,162 18,140 Z"/><line class="axis-dot" x1="62" y1="50" x2="62" y2="210"/><path class="aux-ink" d="M62,139 L126,141"/><path class="aux-thin" d="M62,132 h7 v8"/><path class="aux-thin" d="M126,133 h-7 v8"/><rect class="ink-thin body" x="126.5" y="58" width="7" height="83" rx="3"/><ellipse class="ink-thin body" cx="130" cy="58" rx="3.5" ry="1.6"/><circle cx="130" cy="141" r="3.4" fill="#000"/><text class="lbl m" x="138" y="147" text-anchor="start" font-size="14"><tspan font-style="normal" class="g">G</tspan></text><path class="rot-g" d="M71,42 A11,4 0 1 1 53,40"/><path class="rot-g-head" d="M49,37 l5,6 l3,-6 z"/><path class="rot-g" d="M139,72 A11,4 0 1 1 121,70"/><path class="rot-g-head" d="M117,67 l5,6 l3,-6 z"/><text class="lbl m" x="38" y="46" text-anchor="end" font-size="15"><tspan>I</tspan></text><line class="ink" x1="41" y1="34" x2="39" y2="40" style="stroke-width:1.3"/><text class="lbl m" x="144" y="82" text-anchor="start" font-size="15"><tspan>I</tspan><tspan dy="4" font-size="70%" font-style="normal" class="g">G</tspan></text><line class="ink" x1="65" y1="76" x2="125" y2="92" marker-end="url(#ah-ink)" marker-start="url(#ah-ink)"/><text class="lbl m" x="92" y="76" text-anchor="middle" font-size="16"><tspan>d</tspan></text><text class="jp tiny" x="56" y="12" text-anchor="middle">平行移動させた</text><text class="jp tiny" x="56" y="24" text-anchor="middle">回転軸</text><text class="jp tiny" x="138" y="36" text-anchor="middle">重心Gの</text><text class="jp tiny" x="138" y="48" text-anchor="middle">回転軸</text></svg></div>
+      </div>
+    </div>
+    <details class="sol"><summary>解説</summary><div class="body">
+      <p>回転軸を重心からずらすと，慣性モーメントは「全質量 \(M\) が重心に集まった質点の慣性モーメント \(Md^2\)」の分だけ大きくなる。</p>
+      <div class="eqwrap">\[ I' = \ans{I_\text{G} + Md^2} \]</div>
+      <details class="proof" data-guide data-pose="b" data-pose-open="a"><summary><b>証明：平行軸の定理の導き方</b><span class="proof-hint">見たい人は開いてね</span></summary><div class="proof-body">
+        <p>回転軸の方向から物体を見る。重心 G を原点に，回転軸に垂直な面内で \(x\) 軸と \(y\) 軸をとり，平行移動した軸は \(x\) 軸上の \(x = d\) の点を通るようにとる。物体を細かい質点に分け，\(i\) 番目の質点の質量を \(m_i\)，位置を \((x_i,\ y_i)\) とする。</p>
+        <div class="figure small" style="max-width:320px;margin:0 auto"><svg class="fig" viewBox="0 0 300 178" role="img" aria-label="回転軸の方向から見た物体。重心Gを原点にx軸とy軸をとる。平行移動した軸はx軸上のx=dの点。物体の中の質点m_iの位置は(x_i, y_i)，Gからの距離r_i，平行移動した軸からの距離r_i′"><path class="ghost" d="M20,118 C18,70 70,22 150,26 C230,30 268,80 262,122 C256,160 200,170 140,166 C70,164 22,150 20,118 Z"/><line class="axis" x1="50" y1="118" x2="285" y2="118" marker-end="url(#ah-axis)"/><text class="lbl axis-t m" x="290" y="122" text-anchor="start"><tspan>x</tspan></text><line class="axis" x1="90" y1="158" x2="90" y2="10" marker-end="url(#ah-axis)"/><text class="lbl axis-t m" x="96" y="14" text-anchor="start"><tspan>y</tspan></text><line class="aux-ink" x1="150" y1="46" x2="150" y2="118"/><line class="aux-ink" x1="150" y1="46" x2="90" y2="46"/><line class="ink-thin" x1="90" y1="118" x2="150" y2="46"/><line class="ans" x1="210" y1="118" x2="150" y2="46" style="stroke-width:1.6"/><circle cx="150.0" cy="46.0" r="4" fill="#000"/><text class="lbl m" x="158" y="42" text-anchor="start"><tspan>m</tspan><tspan dy="4" font-size="70%">i</tspan></text><text class="lbl m" x="154" y="112" text-anchor="start" font-size="12"><tspan>x</tspan><tspan dy="4" font-size="70%">i</tspan></text><text class="lbl m" x="85" y="50" text-anchor="end" font-size="12"><tspan>y</tspan><tspan dy="4" font-size="70%">i</tspan></text><text class="lbl m" x="112" y="82" text-anchor="end" font-size="12"><tspan>r</tspan><tspan dy="4" font-size="70%">i</tspan></text><text class="lbl ans-t m" x="188" y="82" text-anchor="start" font-size="12"><tspan>r</tspan><tspan dy="4" font-size="70%">i</tspan></text><line class="ans-thin" x1="197.5" y1="69" x2="196" y2="74" style="stroke-width:1.2"/><circle class="ink-thin body" cx="90" cy="118" r="6"/><circle cx="90" cy="118" r="2.6" fill="#000"/><circle class="ink-thin body" cx="210" cy="118" r="6"/><circle cx="210" cy="118" r="2.6" fill="#000"/><text class="lbl m" x="81" y="134" text-anchor="end" font-size="12"><tspan font-style="normal" class="g">G</tspan></text><text class="jp tiny" x="210" y="106" text-anchor="middle">平行移動した軸</text><path class="ink-thin nofill" d="M91.0,127.0 Q91.0,132.0 96.0,132.0 L145.0,132.0 Q150.0,132.0 150.0,137.0 Q150.0,132.0 155.0,132.0 L204.0,132.0 Q209.0,132.0 209.0,127.0"/><text class="lbl m" x="150" y="151" text-anchor="middle"><tspan>d</tspan></text></svg></div>
+        <p>重心 G を通る軸から質点までの距離を \(r_i\) とすると，三平方の定理より \(r_i^{\,2} = x_i^{\,2} + y_i^{\,2}\)。よって</p>
+        <div class="eqwrap">\[ I_\text{G} = \sum_i m_i\,(x_i^{\,2} + y_i^{\,2}) \]</div>
+        <p>平行移動した軸（点 \((d,\ 0)\)）から質点までの距離を \(r_i'\) とすると，\(x\) 方向の差が \(x_i - d\)，\(y\) 方向の差が \(y_i\) なので \(r_i'^{\,2} = (x_i - d)^2 + y_i^{\,2}\)。展開すると</p>
+        <div class="eqwrap">\[ r_i'^{\,2} = x_i^{\,2} - 2dx_i + d^2 + y_i^{\,2} \]</div>
+        <p>これに \(m_i\) をかけて全部の質点について足すと，項ごとに分けて</p>
+        <div class="eqwrap">\[ \begin{aligned} I' &= \sum_i m_i\,(x_i^{\,2} + y_i^{\,2}) \\ &\qquad - 2d\sum_i m_i x_i + d^2\sum_i m_i \end{aligned} \]</div>
+        <p>1つ目の項は \(I_\text{G}\)，3つ目の \(\sum m_i\) は全質量 \(M\)。2つ目の \(\sum m_i x_i\) は，重心の \(x\) 座標の式 \(x_\text{G} = \dfrac{\sum m_i x_i}{M}\)（08 重心）の分子である。いまは重心を原点にとったので \(x_\text{G} = 0\)，つまり \(\sum m_i x_i = 0\)。よって</p>
+        <div class="eqwrap"><div class="eq-wide">\[ I' = I_\text{G} - 2d \times 0 + Md^2 = I_\text{G} + Md^2 \]</div><div class="eq-narrow">\[ \begin{aligned} I' &= I_\text{G} - 2d \times 0 + Md^2 \\ &= I_\text{G} + Md^2 \end{aligned} \]</div></div>
+        <p>重心を原点にとったおかげで真ん中の項が消える。これが「重心を通る軸」から平行移動するときだけこの式が使える理由である。</p>
+      </div></details>
+      <h4>確かめ：棒の一端を回転軸にする</h4>
+      <p>棒の重心のまわりの慣性モーメントは，練習問題①より \(I_\text{G} = \dfrac{1}{12}ML^2\)。回転軸を棒の一端に平行移動すると，重心からの距離は \(d = \dfrac{L}{2}\) なので</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I' = \frac{1}{12}ML^2 + M\left(\frac{L}{2}\right)^2 = \frac{1}{12}ML^2 + \frac{3}{12}ML^2 = \frac{1}{3}ML^2 \]</div><div class="eq-narrow">\[ \begin{aligned} I' &= \frac{1}{12}ML^2 + M\left(\frac{L}{2}\right)^2 \\ &= \frac{1}{12}ML^2 + \frac{3}{12}ML^2 \\ &= \frac{1}{3}ML^2 \end{aligned} \]</div></div>
+      <p>「棒の慣性モーメント」で積分して求めた \(\dfrac{1}{3}ML^2\) と一致する。</p>
+      <h4>練習問題②を平行軸の定理で解く</h4>
+      <p>重心 G のまわりの慣性モーメントは練習問題①より \(I_\text{G} = \dfrac{1}{12}ML^2\)。あとは回転軸から重心までの距離 \(d\) を読みとれば，積分しなくても求まる。</p>
+      <div class="fig-grid3">
+        <div class="figure small"><b class="q-plain">(1)</b><svg class="fig" viewBox="0 0 200 76" role="img" aria-label="重心Gは棒の中央。回転軸から重心までの距離 d = L/4"><line class="plate" x1="20" y1="42" x2="180" y2="42"/><path class="ink-thin nofill" d="M20.0,40 C20.0,18.0 60.0,18.0 60.0,40"/><circle class="ink-thin body" cx="40" cy="23.5" r="6.5"/><text class="lbl m" x="40" y="27.5" text-anchor="middle" font-size="10"><tspan font-style="normal">1</tspan></text><path class="ink-thin nofill" d="M60.0,40 C60.0,10.0 180.0,10.0 180.0,40"/><circle class="ink-thin body" cx="120" cy="17.5" r="6.5"/><text class="lbl m" x="120" y="21.5" text-anchor="middle" font-size="10"><tspan font-style="normal">3</tspan></text><circle cx="60.0" cy="42.0" r="3" fill="#000"/><text class="jp tiny" x="60" y="56" text-anchor="middle">軸</text><g class="ans-layer"><circle cx="100.0" cy="42" r="3.2" class="dot-ans"/><text class="lbl ans-t m" x="100" y="58" text-anchor="middle" font-size="12"><tspan font-style="normal" class="g">G</tspan></text><line class="ans" x1="63" y1="68" x2="98" y2="68" style="stroke-width:1.3" marker-end="url(#ah-ans)" marker-start="url(#ah-ans)"/><text class="lbl ans-t m" x="80" y="64" text-anchor="middle"><tspan>d</tspan></text></g></svg></div>
+        <div class="figure small"><b class="q-plain">(2)</b><svg class="fig" viewBox="0 0 270 82" role="img" aria-label="重心Gは棒の中央。回転軸から重心までの距離 d = L"><line class="aux-ink" x1="18" y1="42" x2="98" y2="42"/><line class="plate" x1="98" y1="42" x2="258" y2="42"/><path class="ink-thin nofill" d="M18.0,40 C18.0,14.0 98.0,14.0 98.0,40"/><circle class="ink-thin body" cx="58" cy="20.5" r="6.5"/><text class="lbl m" x="58" y="24.5" text-anchor="middle" font-size="10"><tspan font-style="normal">1</tspan></text><path class="ink-thin nofill" d="M18.0,44 C18.0,70.0 258.0,70.0 258.0,44"/><circle class="ink-thin body" cx="138" cy="63.5" r="6.5"/><text class="lbl m" x="138" y="67.5" text-anchor="middle" font-size="10"><tspan font-style="normal">3</tspan></text><circle cx="18.0" cy="42.0" r="3" fill="#000"/><text class="jp tiny" x="18" y="56" text-anchor="middle">軸</text><g class="ans-layer"><circle cx="178.0" cy="42" r="3.2" class="dot-ans"/><text class="lbl ans-t m" x="178" y="34" text-anchor="middle" font-size="12"><tspan font-style="normal" class="g">G</tspan></text><line class="ans" x1="21" y1="12" x2="178" y2="12" style="stroke-width:1.3" marker-end="url(#ah-ans)" marker-start="url(#ah-ans)"/><text class="lbl ans-t m" x="128" y="7" text-anchor="middle"><tspan>d</tspan></text></g></svg></div>
+        <div class="figure small"><b class="q-plain">(3)</b><svg class="fig" viewBox="0 0 200 100" role="img" aria-label="重心Gは棒の中央。回転軸から重心までの距離 d = L/2"><line class="plate" x1="20" y1="18" x2="180" y2="18"/><line class="aux-ink" x1="100" y1="20" x2="100" y2="82"/><path class="aux-thin" d="M100.0,27 h-7 v-7"/><path class="ink-thin nofill" d="M102.0,21 C118.0,38 118.0,64 102.0,80"/><text class="lbl m" x="124" y="48" text-anchor="middle" font-size="11"><tspan>L</tspan></text><line class="ink-thin" x1="118.5" y1="51" x2="129.5" y2="51" style="stroke-width:0.9"/><text class="lbl m" x="124" y="61" text-anchor="middle" font-size="11"><tspan font-style="normal">2</tspan></text><circle cx="100.0" cy="82.0" r="3" fill="#000"/><text class="jp tiny" x="100" y="96" text-anchor="middle">軸</text><g class="ans-layer"><circle cx="100.0" cy="18" r="3.2" class="dot-ans"/><text class="lbl ans-t m" x="94" y="14" text-anchor="end" font-size="12"><tspan font-style="normal" class="g">G</tspan></text></g></svg></div>
+      </div>
+      <p>(1) 重心は左端から \(\dfrac{L}{2}\)，回転軸は左端から \(\dfrac{L}{4}\) なので \(d = \dfrac{L}{4}\)。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I_1 = \frac{1}{12}ML^2 + M\left(\frac{L}{4}\right)^2 = \frac{4}{48}ML^2 + \frac{3}{48}ML^2 = \frac{7}{48}ML^2 \]</div><div class="eq-narrow">\[ \begin{aligned} I_1 &= \frac{1}{12}ML^2 + M\left(\frac{L}{4}\right)^2 \\ &= \frac{4}{48}ML^2 + \frac{3}{48}ML^2 \\ &= \frac{7}{48}ML^2 \end{aligned} \]</div></div>
+      <p>(2) 回転軸は左端の外側 \(\dfrac{L}{2}\)，重心は左端から \(\dfrac{L}{2}\) なので \(d = L\)。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I_2 = \frac{1}{12}ML^2 + ML^2 = \frac{13}{12}ML^2 \]</div><div class="eq-narrow">\[ \begin{aligned} I_2 &= \frac{1}{12}ML^2 + ML^2 \\ &= \frac{13}{12}ML^2 \end{aligned} \]</div></div>
+      <p>(3) \(d = \dfrac{L}{2}\)。</p>
+      <div class="eqwrap"><div class="eq-wide">\[ I_3 = \frac{1}{12}ML^2 + M\left(\frac{L}{2}\right)^2 = \frac{1}{12}ML^2 + \frac{3}{12}ML^2 = \frac{1}{3}ML^2 \]</div><div class="eq-narrow">\[ \begin{aligned} I_3 &= \frac{1}{12}ML^2 + M\left(\frac{L}{2}\right)^2 \\ &= \frac{1}{12}ML^2 + \frac{3}{12}ML^2 \\ &= \frac{1}{3}ML^2 \end{aligned} \]</div></div>
+      <p class="note" data-pose="b">(3) は，一端が回転軸のとき（\(\frac{1}{3}ML^2\)）と同じ値になりました。どちらも重心から回転軸までの距離が \(\frac{L}{2}\) だからです。平行軸の定理では，回転軸が重心からどの向きにずれているかは関係なく，距離 \(d\) だけで決まります。</p>
+      <p class="note" data-pose="b">\(Md^2\) はいつもプラスなので，重心を通る軸のまわりの慣性モーメントが，平行な軸の中でいちばん小さくなります。物体は重心のまわりがいちばん回しやすい，ということです。</p>
+    </div></details>
+  </section>
+
+<nav class="unit-nav" aria-label="前後の授業">
+  <a class="unit-nav-link prev" href="10_rotational_motion.html"><span class="un-text"><span class="un-name">10 回転運動の基礎</span><span class="un-go">前の授業に戻る ←</span></span><img class="un-chara" src="../assets/chara/b.png" alt="" aria-hidden="true"></a>
+  <span class="unit-nav-link next empty"></span>
+</nav>
+</main>
+</div>
+</body>
+</html>
