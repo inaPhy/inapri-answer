@@ -3,7 +3,7 @@
 name: 予約公開
 on:
   schedule:
-    - cron: "0 22 16 11 *"   # UTC 11/16 22:00 ＝ 日本時間 2026-11-17（火）7:00（GitHub の都合で数分〜30分遅れることがある）
+    - cron: "0 22 21 12 *"   # UTC 12/21 22:00 ＝ 日本時間 2026-12-22（火）7:00（GitHub の都合で数分〜30分遅れることがある）
   workflow_dispatch:
     inputs:
       dry_run:
@@ -17,8 +17,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      BRANCH: scheduled-16
-      MSG: 電気電子工学 16 コンデンサの過渡現象 を予約公開
+      BRANCH: scheduled-18
+      MSG: 電気電子工学 18 交流回路の基本 を予約公開
       DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
       GH_TOKEN: ${{ github.token }}
     steps:
