@@ -10,7 +10,7 @@
   --soft: #efede6;
   --accent: #1f5fae;        /* 見出し・リンク */
   --accent-soft: #e6eef8;
-  --ans: #d6362b;           /* 解答で描き込む力（赤） */
+  --ans: #e64a19;           /* 解答の色（朱色。2026-12 に赤 #d6362b から変更） */
   --ans-soft: #fdecea;
   --axis: #1f6fd1;          /* 座標軸（青） */
   --gray-force: #b3b3b3;    /* プリントの灰色の力矢印 */
@@ -27,13 +27,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #17181b; --paper: #202226; --ink: #ececec; --muted: #a2a3a8; --line: #3a3c42; --soft: #2a2c31;
-    --accent: #7fb0ec; --accent-soft: #24344a; --ans: #ff7a6e; --ans-soft: #3d2523; --axis: #6fa8f0;
+    --accent: #7fb0ec; --accent-soft: #24344a; --ans: #ff8a5c; --ans-soft: #3d2523; --axis: #6fa8f0;
     --gray-force: #8a8a8a; --smooth: #4a4a4a; --ok: #6cc77f; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #17181b; --paper: #202226; --ink: #ececec; --muted: #a2a3a8; --line: #3a3c42; --soft: #2a2c31;
-  --accent: #7fb0ec; --accent-soft: #24344a; --ans: #ff7a6e; --ans-soft: #3d2523; --axis: #6fa8f0;
+  --accent: #7fb0ec; --accent-soft: #24344a; --ans: #ff8a5c; --ans-soft: #3d2523; --axis: #6fa8f0;
   --gray-force: #8a8a8a; --smooth: #4a4a4a; --ok: #6cc77f; color-scheme: dark;
 }
 
@@ -946,3 +946,21 @@ a.unit-nav-link:hover .un-go, a.unit-nav-link:focus-visible .un-go { text-decora
 .unit-nav .un-chara { height: 76px; width: auto; flex: none; }
 .unit-nav .prev .un-chara { transform: scaleX(-1); }   /* 左を向いて左上（前の授業）を指す */
 @media (max-width: 560px) { .unit-nav { gap: 4px; margin: 20px 8px 4px; } .unit-nav-link { gap: 6px; } .unit-nav .un-chara { height: 42px; } .unit-nav .un-go { font-size: .9rem; } .unit-nav .un-name { font-size: .78rem; } }
+
+/* プリントの黄色いマーカー（19 RL交流回路「電流 i が等しい」など） */
+.hl-y { background: rgba(255, 240, 0, .38); padding: 0 .15em; border-radius: 2px; }
+
+/* プリントの灰色の枠の空欄（左上に番号，右下に単位）と，解説で空欄を引用する四角つき番号（19 RL交流回路） */
+.wbox { display: inline-flex; flex-direction: column; justify-content: space-between; position: relative; vertical-align: middle;
+  min-width: 4.6em; max-width: 100%; margin: .15em .2em; padding: 1.05em .45em .2em; box-sizing: border-box;
+  border: 1.3px solid #a6a6a6; border-radius: 2px; background: var(--paper); line-height: 1.3; }
+.wbox.wide { min-width: min(13em, 100%); }
+.wbox.nounit { min-width: 5.4em; padding-bottom: .45em; }
+.wbox-no, .wbox-unit, .bref { font-family: var(--font); font-style: normal; font-weight: 400; color: var(--ink); }
+.wbox-no { position: absolute; top: .18em; left: .3em; font-size: .68em; line-height: 1; }
+.wbox .val { color: var(--ans); font-weight: 700; text-align: center; padding: 0 .2em; }
+.wbox-unit { align-self: flex-end; font-size: .72em; line-height: 1.1; margin-top: .1em; }
+.eq-blank .wbox { margin-left: 0; }
+.bref { display: inline-block; position: relative; vertical-align: -.2em; width: 1.75em; height: 1.4em; margin: 0 .15em;
+  border: 1.2px solid var(--ink); border-radius: 1px; font-size: .95em; }
+.bref > span { position: absolute; top: .1em; left: .22em; font-size: .78em; line-height: 1; }
